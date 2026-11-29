@@ -511,8 +511,13 @@ quantum measure over histories. One possible bridge to Program 1 is to ask
 whether the BDG action can weight legal histories through an amplitude such as
 `exp(iS)`.
 
-This direction currently consists of questions and comparisons—not a proposed
-fundamental rule. See:
+The [split-diamond gluing test](notes/diamond-gluing.md) asks what a cut must
+retain to recover the BDG action of a history from its two pieces. In a round flat 4D
+diamond, the intervals straddling the widest slice contribute minus its rim
+area in the limit of the normalized **mean** action. The test reconstructs the
+finite-order correction from crossing links; it does not define an amplitude.
+
+This direction does not yet propose a fundamental rule. See:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
 - [Viewing notes from the Fay Dowker / Curt Jaimungal conversation](notes/fay-dowker-interview-notes.md)
