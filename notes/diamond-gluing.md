@@ -143,6 +143,13 @@ restricted to $`\rho R^4\le256`$: subtracting large layer means at high
 density is not a reliable limit test. The limit above follows from the two
 analytic inputs, not from these numbers.
 
+The website's “What gets lost when you cut a causal diamond?” panel
+(`index.html#split-diamond`) lets the reader switch the link in the three-event
+example and plots the reproduced mean differences. The numerical table and
+link switch also work without JavaScript. To exercise the panel locally, serve
+`site/` and run `node scripts/check-diamond-gluing-browser.mjs SITE_URL` with
+Playwright installed (or set `PLAYWRIGHT_MODULE` to its module path).
+
 ## Next test for histories
 
 With three consecutive slabs and their full crossing data, repairing the

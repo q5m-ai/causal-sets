@@ -1,5 +1,8 @@
 import math
+from pathlib import Path
+import re
 import unittest
+import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -98,6 +101,19 @@ class PoissonGluingTests(unittest.TestCase):
         self.assertAlmostEqual(whole / area, 1, delta=0.002)
         self.assertAlmostEqual(half / area, 1, delta=0.002)
         self.assertAlmostEqual((whole - 2*half) / area, -1, delta=0.002)
+
+    def test_homepage_plot_uses_reproducible_mean_differences(self):
+        html = (Path(__file__).parent / 'site/index.html').read_text()
+        table = re.search(r'<details id="gluing-values"[^>]*>.*?(<table>.*?</table>)', html, re.S)
+        self.assertIsNotNone(table)
+        points = [(float(row.find('th/data').attrib['value']), float(row.findtext('td').replace('−', '-')))
+                  for row in ET.fromstring(table[1]).findall('tbody/tr')]
+        self.assertEqual([nu for nu, _ in points], [1, 16, 100, 1e4, 1e8, 1e12])
+        cap = SineMixedCap(T=1, epsilon=0)
+        for nu, ratio in points:
+            whole = float(null_cap_action(nu, 2, 2))
+            half = cap.action(nu, angular_order=8)
+            self.assertAlmostEqual(ratio, (whole - 2*half)/(4*math.pi), delta=5.1e-9)
 
     def test_dilute_pairs_and_direct_evaluator_domain(self):
         # At nu=0 the bare ordered cross-pair volume is 2*pi^2/105 (R=1).

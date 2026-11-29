@@ -419,6 +419,27 @@ section + section { border-top: 1px solid hsl(var(--border)); }
 .chart-card { padding: 20px; background: #f5f1e8; }
 .chart-card h3 { color: #17201e; font-size: 18px; }
 
+#split-diamond { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 32px; }
+#split-diamond .section-head p { margin-top: 10px; }
+.gluing-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+.gluing-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: hsl(var(--card)); }
+.gluing-card h3 { margin: 0; font-size: 21px; }
+.gluing-card p, #split-diamond > p { font-size: 15px; }
+.gluing-card .gluing-note { color: var(--muted); font-size: 13px; }
+.gluing-choice { min-width: 0; margin: 0; padding: 8px 12px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.gluing-choice legend, .gluing-plot figcaption { font-weight: 600; font-size: 14px; }
+.gluing-choice input { accent-color: var(--teal); }
+.gluing-choice label { display: inline-block; padding: 8px 12px 8px 4px; cursor: pointer; }
+.gluing-view svg, .gluing-plot svg { display: block; width: 100%; height: auto; }
+#glue-a:checked ~ .gluing-view .from-b, #glue-b:checked ~ .gluing-view .from-a { display: none; }
+.gluing-plot { margin: 16px 0 0; }
+.gluing-plot text { fill: currentColor; font-size: 14px; }
+#gluing-values { margin-top: 8px; font-size: 14px; }
+#gluing-values summary { cursor: pointer; color: var(--teal); padding-block: 5px; }
+#gluing-values table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#gluing-values th, #gluing-values td { padding: 4px; border-bottom: 1px solid var(--line); text-align: right; }
+#gluing-values th:first-child { text-align: left; }
+
 footer { border-color: hsl(var(--border)); }
 .sitefoot {
   display: flex;

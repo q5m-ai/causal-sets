@@ -27,6 +27,14 @@ class Page(HTMLParser):
             self.links.append(attrs.get("href", ""))
 
 
+def snapshot_and_addendum(text):
+    # Only the named later assessment may cite a different revision.
+    match = re.search(r'<aside id="curved-addendum"[^>]*>.*?</aside>', text, re.S)
+    if not match:
+        raise AssertionError("missing dated curved addendum")
+    return text[:match.start()] + text[match.end():], match.group()
+
+
 class ProofSpineTests(unittest.TestCase):
     def test_project_rename_contract(self):
         for name, suffix in (("index", ""), ("dimensions", "dimensions.html"), ("proof-spine", "proof-spine.html")):
@@ -60,7 +68,8 @@ class ProofSpineTests(unittest.TestCase):
 
     def test_source_references_are_pinned_and_exist_at_assessed_main(self):
         text = (ROOT / "site/proof-spine.html").read_text()
-        refs = Page(text).links
+        snapshot, addendum = snapshot_and_addendum(text)
+        refs = Page(snapshot).links
         source_count = 0
         for ref in refs:
             if "/blob/" not in ref:
@@ -79,7 +88,12 @@ class ProofSpineTests(unittest.TestCase):
                 self.assertIn(fragment, slugs, ref)
             source_count += 1
         self.assertGreater(source_count, 35)
-        self.assertIn('datetime="2026-10-03"', text)
+        self.assertIn('datetime="2026-10-03"', snapshot)
+        self.assertIn('datetime="2026-11-29"', addendum)
+        self.assertIn('limit not Lean-checked', addendum)
+        revision, file = 'd41a062aba04552f1db42e9f3d59cb242ec6ed09', 'notes/curved-assembly.md'
+        self.assertEqual(Page(addendum).links, [f'https://github.com/q5m-ai/causal-sets/blob/{revision}/{file}'])
+        subprocess.run(['git', 'cat-file', '-e', f'{revision}:{file}'], cwd=ROOT, check=True)
 
     def test_page_contract_and_navigation(self):
         text = (ROOT / "site/proof-spine.html").read_text()
@@ -105,10 +119,12 @@ class ProofSpineTests(unittest.TestCase):
 
     def test_math_is_not_parsed_as_html(self):
         text = (ROOT / "site/proof-spine.html").read_text()
-        expressions = re.findall(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", text.split("<main")[1], re.S)
-        self.assertEqual(len(expressions), 121)
-        for expression in expressions:
-            self.assertNotIn("<", "".join(expression), expression)
+        snapshot, addendum = snapshot_and_addendum(text.split("<main")[1])
+        for section, count in ((snapshot, 121), (addendum, 2)):
+            expressions = re.findall(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", section, re.S)
+            self.assertEqual(len(expressions), count)
+            for expression in expressions:
+                self.assertNotIn("<", "".join(expression), expression)
 
     def test_visual_math_model(self):
         subprocess.run(["node", "--test", "scripts/test-proof-spine.mjs"], cwd=ROOT, check=True, capture_output=True, text=True)
