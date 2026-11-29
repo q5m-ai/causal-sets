@@ -5,7 +5,10 @@
 The page at [`site/proof-spine.html`](../site/proof-spine.html) assesses main
 revision [`8b05befffd4a24fea3724f2d5ed41d33684b9fc5`](https://github.com/q5m-ai/causal-set-emergence/tree/8b05befffd4a24fea3724f2d5ed41d33684b9fc5),
 using sources inspected on **2026-10-03**. It is a dated reading guide, not a
-live issue-status feed. Research links are pinned to that revision. The Python
+live issue-status feed. The original assessment's research links are pinned to
+that revision. A separate 29 November addendum under “Curved spacetime” links
+the [5 October written curved-pilot assembly](https://github.com/q5m-ai/causal-sets/blob/d41a062aba04552f1db42e9f3d59cb242ec6ed09/notes/curved-assembly.md)
+at its own merge revision; it does not relabel the historical proof steps. The Python
 CI checkout retains history so the source-link audit can read that exact revision,
 rather than silently substituting current files. No existing research claims,
 Lean sources, checker inputs, dependencies, or image/build configuration are changed. This website pass did **not** rerun the full Lean audit; the

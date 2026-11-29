@@ -169,7 +169,7 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
-  <link rel="stylesheet" href="site.css?v=hero2">
+  <link rel="stylesheet" href="site.css?v=split-diamond">
 </head>
 <body>
   <nav aria-label="Page navigation">
@@ -324,6 +324,65 @@
         <div><div class="eyebrow">Research connection</div><h2>From discrete action to a smooth boundary</h2><p>This repository studies one precise emergence question. Average the four-dimensional causal-set action over Poisson sprinklings, then increase the density ρ. For restricted flat-spacetime regions, the calculation approaches a continuum joint-area term.</p><p>It is the bridge in miniature: <strong>order and counting at finite density</strong> recover a quantity expressed through <strong>continuum geometry</strong>.</p><div class="equation"><span>Continuum limit</span><strong>lim<sub>ρ→∞</sub> 𝒜<sub>ρ</sub>(M) = ∫<sub>J</sub> coth(θ) dA</strong></div><a class="repo-link" href="https://github.com/q5m-ai/causal-sets">Explore the research repository ↗</a></div>
         <figure class="chart-card"><h3>A continuum limit appearing</h3><p>Null-plane-truncated diamond · predicted limit 3π/4</p><svg id="limitChart" viewBox="0 0 560 340" role="img" aria-label="Action ratio converging toward one as sprinkling density increases"></svg></figure>
       </div>
+      <article id="split-diamond" class="wrap" aria-labelledby="gluing-title">
+        <div class="section-head">
+          <div class="eyebrow">Research connection · Gluing</div>
+          <h2 id="gluing-title">What gets lost when you cut a causal diamond?</h2>
+          <p>Counting events in the two pieces misses nothing. Counting causal intervals is different: some start on one side and end on the other. The four-dimensional Benincasa–Dowker–Glaser (BDG) action gives these intervals different weights depending on how many events lie inside.</p>
+        </div>
+        <div class="gluing-panels">
+          <div class="gluing-card">
+            <h3>1. Move one link</h3>
+            <p>Keep <i>a</i> before <i>b</i> in the past half, and <i>c</i> alone in the future. Change only which past event links directly to <i>c</i>.</p>
+            <fieldset class="gluing-choice">
+              <legend>Crossing link</legend>
+              <input type="radio" name="gluing-link" id="glue-a" aria-describedby="glue-a-copy" checked><label for="glue-a">a → c</label>
+              <input type="radio" name="gluing-link" id="glue-b" aria-describedby="glue-b-copy"><label for="glue-b">b → c</label>
+              <div class="gluing-view">
+                <svg viewBox="0 0 340 158" aria-hidden="true">
+                  <path d="M12 72 H328" stroke="currentColor" stroke-dasharray="4 5" opacity=".6"/>
+                  <g fill="currentColor" font-size="13"><text x="14" y="62">future</text><text x="14" y="90">past</text></g>
+                  <path d="M112 139 L219 104" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <g fill="none" stroke="var(--teal)" stroke-width="4">
+                    <path class="from-a" d="M112 139 L185 23"/><path class="from-b" d="M219 104 L185 23"/>
+                  </g>
+                  <g fill="currentColor"><circle cx="112" cy="139" r="6"/><circle cx="219" cy="104" r="6"/><circle cx="185" cy="23" r="6"/>
+                    <text x="94" y="146">a</text><text x="231" y="111">b</text><text x="198" y="30">c</text></g>
+                </svg>
+                <p class="from-a" id="glue-a-copy"><strong>Crossing score: −1.</strong> The only crossing interval is a → c. It has no event inside, so it contributes −1.</p>
+                <p class="from-b" id="glue-b-copy"><strong>Crossing score: +8.</strong> The link b → c contributes −1. Now a also precedes c, with exactly one event (b) between them: that contributes +9.</p>
+              </div>
+            </fieldset>
+            <p class="gluing-note">Lines show direct links, not every related pair. Both choices have one crossing link; their actions differ. Scores omit the common 4D BDG factor 4/√(6ρ).</p>
+          </div>
+          <div class="gluing-card">
+            <h3>2. Measure the missing term</h3>
+            <p>Cut a round diamond in flat 4D spacetime across its widest slice, a ball of radius <i>R</i>. As sprinkling density increases, the normalized <em>mean</em> action of the whole and of <em>each</em> half tends to the rim area <i>A</i> = 4π<i>R</i>². Whole minus both halves therefore tends to <strong>−A</strong>.</p>
+            <figure class="gluing-plot" id="gluing-plot" hidden>
+              <figcaption>Mean crossing contribution / rim area</figcaption>
+              <svg id="gluing-chart" viewBox="0 0 400 208" role="img" aria-labelledby="gluing-chart-title gluing-chart-desc">
+                <title id="gluing-chart-title">Whole minus both halves, in units of waist area</title>
+                <desc id="gluing-chart-desc">Six finite-density values approach the dashed line at minus one. The horizontal scale is logarithmic. Exact plotted values are in the data table below.</desc>
+              </svg>
+            </figure>
+            <details id="gluing-values" open><summary>Finite-density values</summary>
+              <table><caption class="sr-only">Dimensionless density and the mean difference divided by rim area</caption>
+                <thead><tr><th scope="col">Density ρR⁴</th><th scope="col">(whole − both halves) / A</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><data value="1">1</data></th><td>−0.01984949</td></tr>
+                  <tr><th scope="row"><data value="16">16</data></th><td>−0.30783539</td></tr>
+                  <tr><th scope="row"><data value="100">100</data></th><td>−0.62603671</td></tr>
+                  <tr><th scope="row"><data value="1e4">10⁴</data></th><td>−0.94348754</td></tr>
+                  <tr><th scope="row"><data value="1e8">10⁸</data></th><td>−0.99907462</td></tr>
+                  <tr><th scope="row"><data value="1e12">10¹²</data></th><td>−0.99998716</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <p class="gluing-note">These are averages over Poisson sprinklings at fixed radius, not six individual samples. The limit follows from the whole- and half-diamond results, not a fit to these points.</p>
+          </div>
+        </div>
+        <p>Inspired by <a href="https://arxiv.org/html/2611.34924v1#S4.E29">Chandrasekaran’s composition of amplitudes</a>, this tests what a cut must retain for a <em>classical action</em>. It is not a quantum amplitude or a universal rule for cuts. <a href="https://github.com/q5m-ai/causal-sets/blob/82119ef43a72f32691ee2bf9f8d3bf44ea506438/notes/diamond-gluing.md">Derivation and reproducible data →</a></p>
+      </article>
     </section>
   </main>
 
@@ -594,6 +653,29 @@
   });
   chart.append(svgEl("text",{x:x1,y:y(1)-9,"text-anchor":"end",fill:"#e35d43","font-size":"11","font-weight":"700"},"CONTINUUM PREDICTION"));
   chart.append(svgEl("text",{x:(x0+x1)/2,y:334,"text-anchor":"middle",fill:"#66716d","font-size":"11","letter-spacing":"1"},"SPRINKLING DENSITY ρ"));
+
+  // Progressive enhancement: plot the same numbers as the accessible table.
+  const values = document.getElementById("gluing-values");
+  const plot = document.getElementById("gluing-chart");
+  const gx = nu => 45 + 330 * Math.log10(nu) / 12;
+  const gy = ratio => 18 - 136 * ratio;
+  for (const tick of [0, -0.5, -1]) {
+    const y = gy(tick);
+    plot.append(svgEl("line", {x1:gx(1), x2:gx(1e12), y1:y, y2:y, stroke:"currentColor",
+      "stroke-opacity":tick === -1 ? 1 : 0.3, "stroke-dasharray":tick === -1 ? "5 4" : "none"}));
+    plot.append(svgEl("text", {x:36, y:y+4, "text-anchor":"end"}, String(tick).replace("-", "−")));
+  }
+  for (const [nu, label] of [[1,"1"], [1e4,"10⁴"], [1e8,"10⁸"], [1e12,"10¹²"]]) {
+    plot.append(svgEl("text", {x:gx(nu), y:176, "text-anchor":"middle"}, label));
+  }
+  plot.append(svgEl("text", {x:210, y:201, "text-anchor":"middle"}, "Density ρR⁴ · log scale"));
+  for (const row of values.querySelectorAll("tbody tr")) {
+    const nu = Number(row.querySelector("data").value);
+    const ratio = Number(row.cells[1].textContent.replace("−", "-"));
+    plot.append(svgEl("circle", {cx:gx(nu), cy:gy(ratio), r:4.5, fill:"var(--teal)"}));
+  }
+  document.getElementById("gluing-plot").hidden = false;
+  values.open = false;
 })();
 </script>
 </body>
