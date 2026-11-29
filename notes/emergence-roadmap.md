@@ -215,7 +215,10 @@ The public discussion thread for references and criticism is
 
 - Calculate BDG action changes under elementary legal growth steps.
 - Determine whether those increments depend only on covariantly available
-  information.
+  information. The [split-diamond gluing test](diamond-gluing.md), motivated
+  by Chandrasekaran's null-cone composition law, gives a first check: can a
+  cut record recover the signed action of intervals straddling it? Even with
+  the two induced orders, the number of crossing links alone is insufficient.
 - Compare rule-first ensembles with action-weighted ensembles.
 
 ### Stage D — continuum and quantum questions
