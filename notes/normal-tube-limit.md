@@ -8,6 +8,8 @@ no finite-sheet, regular-contact, or even existence-of-area-density premise.
 The metric can be any smooth positive conformal rescaling of Minkowski space,
 in any integer spacetime dimension at least two. The answer is an **if and
 only if** in terms of geometry, not a presupposed expansion of the pair integral.
+Section 7 removes the global strict graph requirement, in particular for the
+smooth spacelike core in this ambient spacetime.
 
 The two ideas are to measure a joint by the first variation of a strip on
 one face, and to average over scales to undo a signed cancellation. The
@@ -389,6 +391,88 @@ exclusive interval volume. Containment and atomlessness identify it with the
 whole weighted diamond. The one-point mean and finite layer sum give exactly
 the deterministic action at each positive density, so (N2) and the failure
 example transfer to expectations. No individual-sprinkling limit follows.
+
+## 7. Only a smooth germ on the actual lower face is needed
+
+**Extension of N2.** In the same conformally Minkowski ambient space, start
+instead with any nonempty bounded open **ambient-causally-convex** M. Let O
+be its spatial projection. Require that its lower endpoint function on O
+admit smooth spacelike germs near every point of the closed projection,
+including the boundary. No global strictly Lipschitz extension is required.
+In (N1) use the graph over O with its intrinsic area, stopping each normal
+at the first exit from M or at the fixed cap. Then (N2) still holds.
+
+**Derive the graphs.** Vertical sections over O are open intervals by
+containment. Both endpoint functions f and b are 1-Lipschitz on O, even
+across components. For example, if two upper values differed by more than
+the spatial distance, take interior points just below each. The smaller
+upper endpoint itself lies in their closed causal interval, a contradiction.
+Reverse time for f. The extensions to the closure agree on its boundary:
+a positive gap there would put a point on that boundary vertical line in
+the timelike interval of two interior points on a nearby line. Extend b
+1-Lipschitz to all space by the infimum of its cones, and set f equal to
+that extension off O. The latter function is also 1-Lipschitz by splitting
+a segment at the first exit from O. Consequently M is exactly the same
+future/past intersection as before. The extended f need **not** be smooth.
+In contrast, a finite partition of unity on the given germs gives a smooth
+function on a neighborhood of the compact closure, agreeing with f there
+on the closure and with a uniform strict slope bound on a smaller neighborhood.
+Do not use that smooth extension as a new causal envelope.
+
+**The far estimate survives.** For q in M and every past causal direction
+of §2, the ray stays in P. It therefore stays in M until it hits the floor;
+it must leave since M is bounded. At exit it is still in the open P, so the
+exit projects into O, not a joint or an exterior zero. The gap along the
+ray decreases strictly at the exit and is nonincreasing everywhere by the
+1-Lipschitz bound. There is a unique root. In the far estimate of §3 one
+can first invert the phase at fixed lag, then integrate the smooth amplitude
+on the far side of this root. For precision, restrict lags to a fixed
+compact positive interval with the far cutoff supported in its interior.
+For each small phase the rays now have direction depending on lag. Their
+spatial lag derivative differs from the unit direction by uniformly
+$`O(w)`$, by smooth phase inversion away from zero lag. Any root is still
+at an earlier causal point of q and hence projects into O. Every root has
+strictly negative gap derivative bounded away from zero by the germ slope
+margin, so there is at most one. All phase derivatives of the moving endpoint
+needed in §3 are uniformly bounded by implicit differentiation, even as its
+projection approaches the rim. When the root leaves the lag interval the
+cutoff vanishes on a buffer. This gives the same integrated Taylor bound
+without differentiating a nonsmooth extension or presuming a uniform distance
+of the exits from the rim.
+
+**The collar survives.** Use normal coordinates of the smooth germ. A short
+future timelike normal segment ending in M cannot have its base outside O:
+it would pass over a boundary point of O strictly above the germ, hence
+above b there, although the whole segment is in P. Here and below choose
+the fixed collar and small-lag support so these segments stay in the germ
+neighborhood. The same argument along any short past causal segment from q
+in M shows that an earlier point above the germ projects into O; even a
+nonconstant null segment increases the germ gap strictly in the future
+direction. Thus in the near calculation the actual indicator can be replaced
+by the smooth-germ indicator for these q. Along each normal from O the
+positive part in M is the initial interval up to the exit from P or the cap.
+
+Use (N3) only below this exit and set the error to zero above it. The shell
+bound is unchanged. For every fixed base point over O and fixed u, the
+scaled point eventually lies strictly below the exit, so the pointwise limit
+exists as before. The adjoint test of §4 needs only smooth functions supported
+in small patches across the **interior** floor, whose positive side lies in M.
+Green's formula there uses only the germ. Such patches exhaust the floor
+over O, giving the zero integral of E for almost every base point. The same
+integrable envelope permits dominated convergence on the whole domain; no
+uniform positive exit height is used. This proves the extension, including
+the converse and the original-law transfer.
+
+In particular this covers the [smooth G-SS core](general-contract.md#3-a-precise-non-vacuous-general-core-candidate)
+in an ambient space globally conformal to Minkowski space. Indeed each compact
+achronal spacelike face projects injectively (a vertical separation is timelike)
+and with invertible differential. Its relative interior gives the corresponding
+vertical endpoints by the past/future side designation. No joint point can
+lie over O: it would be timelike separated from another endpoint on one of
+its two achronal faces. Thus the closures of the endpoint graphs are the two
+faces. Smooth local extensions through the boundary follow from the graph
+charts for embedded manifolds with boundary. Transversality gives a regular
+zero of their gap, and §1 coarea gives the full intrinsic joint integral.
 
 This argument does not supply a smooth floor for two null faces, a conformal
 chart for general metrics, or control of multiple physical routes on quotients.

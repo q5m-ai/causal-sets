@@ -491,9 +491,10 @@ or individual-sprinkling convergence is implied.
 ### A geometric test for rough joints
 
 The [normal-tube argument](notes/normal-tube-limit.md) treats a different
-class in every dimension from two up: smooth conformally Minkowski metrics,
-one smooth uniformly spacelike graph and **any** achronal opposite graph,
-with bounded intersection. A finite mean limit exists exactly when the area
+class in every dimension from two up: bounded causally convex regions in
+smooth conformally Minkowski spacetime, with one smooth spacelike face and
+**any** achronal opposite graph. Only smooth spacelike germs on the closed
+projection of the first face are required. A finite mean limit exists exactly when the area
 of the thin exit strip on the smooth face has a finite linear density. That
 density adds to the half-curvature bulk; at regular contacts it gives the
 angle-weighted joint or null screen area. A fixed roof with accumulating
