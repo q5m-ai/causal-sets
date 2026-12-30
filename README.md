@@ -488,6 +488,19 @@ independent human review. The coverage comparison leaves #81/#24/#86 open for
 general metrics, dimensions and strata; no rate, shrinking-cutoff uniformity
 or individual-sprinkling convergence is implied.
 
+### A geometric test for rough joints
+
+The [normal-tube argument](notes/normal-tube-limit.md) treats a different
+class in every dimension from two up: smooth conformally Minkowski metrics,
+one smooth uniformly spacelike graph and **any** achronal opposite graph,
+with bounded intersection. A finite mean limit exists exactly when the area
+of the thin exit strip on the smooth face has a finite linear density. That
+density adds to the half-curvature bulk; at regular contacts it gives the
+angle-weighted joint or null screen area. A fixed roof with accumulating
+null creases has finite rim area but no finite limit. These are written
+arguments with [finite checks](test_normal_tube.py), not new Lean theorems,
+independent review, or a resolution for two null faces or general metrics.
+
 ## Program 2 — dynamics and automaton-like growth
 
 The exploratory question is whether causal-set dynamics can be represented as
