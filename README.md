@@ -501,6 +501,18 @@ null creases has finite rim area but no finite limit. These are written
 arguments with [finite checks](test_normal_tube.py), not new Lean theorems,
 independent review, or a resolution for two null faces or general metrics.
 
+### Timelike boundaries: a different scaling
+
+The [timelike perimeter argument](notes/timelike-boundary.md) addresses
+Conjecture 2 in Minkowski space. In every dimension from two up it derives
+the leading mean coefficient for bounded finite-perimeter regions in the
+**embedded** regime, and a strictly larger **isolated** coefficient for
+rectangular boxes whose spatial widths are at least their duration. The
+[3D cube diagnostic](timelike_cube.py) tests why fitting four finite densities
+can underestimate the limiting coefficient. These are written arguments and
+numerical checks, not new Lean proofs, independent review, or a general
+isolated-wall theorem.
+
 ## Program 2 — dynamics and automaton-like growth
 
 The exploratory question is whether causal-set dynamics can be represented as
