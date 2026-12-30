@@ -1,0 +1,139 @@
+/* The diagrams keep a dark plotting surface in either site theme. */
+.wrap { width: min(1000px, calc(100% - 48px)); }
+header { padding: 4px 0 22px; }
+header .eyebrow { text-transform: uppercase; }
+h1 { max-width: none; }
+.lede { max-width: 78ch; margin: 0; }
+main p a { text-decoration: underline; text-underline-offset: 3px; }
+h2 { font-size: clamp(26px, 4vw, 34px); line-height: 1.15; letter-spacing: -.025em; margin: 6px 0 12px; }
+p { max-width: 78ch; margin: 12px 0; color: var(--muted); }
+p strong { color: var(--ink); }
+:focus-visible, .fields input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 3px; }
+button, input { font: inherit; cursor: pointer; }
+button { color: inherit; border: 0; background: transparent; }
+input[type=range] { margin: 0; width: 100%; min-width: 0; min-height: 34px; accent-color: var(--teal); }
+[hidden] { display: none !important; }
+figure { margin: 0; scroll-margin-top: 14px; }
+.instrument {
+  --teal: #70cafc; --grid: #27384e; --soft: #b0c2d9;
+  background: #060d1b; color: #f3f8ff; border: 1px solid var(--grid);
+  border-radius: 14px 14px 0 0; overflow: hidden;
+}
+.toolbar, .fields, .fields > div, .views, .views button, .shift { display: flex; align-items: center; }
+.toolbar {
+  padding: 14px 22px; gap: 12px; flex-wrap: wrap; justify-content: space-between;
+  background: #0c1628; border-bottom: 1px solid var(--grid); font-size: 14px;
+}
+.fields { border: 0; margin: 0; padding: 0; gap: 14px; min-width: 0; }
+.fields legend { float: left; padding: 0; font-weight: 500; }
+.fields > div { gap: 4px; }
+.fields label { position: relative; cursor: pointer; }
+.fields input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; }
+.fields span, .views button {
+  min-height: 36px; border-radius: 6px; color: var(--soft); font-weight: 600;
+}
+.fields span { display: grid; min-width: 36px; place-items: center; border: 1px solid #33455f; }
+.fields input:checked + span { background: #e8f4ff; border-color: #e8f4ff; color: #08111f; }
+.fields label:hover span { border-color: #acc5ea; }
+.views { border-radius: 8px; background: #050b17; padding: 3px; border: 1px solid #2c3c55; }
+.views button { padding: 0 12px; gap: 7px; justify-content: center; }
+.views button:hover { color: #fff; }
+.views button[aria-pressed=true] { background: #233754; color: #fff; }
+.views svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.minus { --tone: #64d3ff; --shade: #1763c3; }
+.plus { --tone: #ffa384; --shade: #c34b37; box-shadow: inset 1px 0 var(--grid); }
+.region {
+  display: flex; flex-direction: column; padding: 16px 0; color: var(--tone);
+  background: radial-gradient(ellipse at 52% 48%, color-mix(in srgb, var(--shade) 14%, transparent), transparent 72%);
+}
+.region h2, .coefficient { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 0 24px; }
+.region h2 { color: var(--tone); font-size: 22px; margin: 0 0 auto; letter-spacing: 0; }
+.widths, .coefficient, .shift, .view-note { color: var(--soft); font-weight: 400; font-size: 14px; }
+.widths, .coefficient strong, .shift output, dd, .key strong, #count-label, #prime-summary b { font-variant-numeric: tabular-nums; }
+.drawing { width: 100%; display: block; max-height: 288px; }
+.drawing text { font: 14px Outfit, system-ui, sans-serif; fill: #c4d4e8; }
+.drawing .tick { font-size: 12px; }
+.drawing .changed { fill: #ffe282; font-size: 13px; font-variant-numeric: tabular-nums; }
+.drawing .axis { stroke: #7e95b2; stroke-width: 1; fill: none; }
+.coefficient strong { font-size: 24px; color: var(--tone); line-height: 1.1; font-weight: 600; }
+.shift { gap: 16px; flex-wrap: wrap; padding: 10px 24px; border-top: 1px solid var(--grid); }
+.shift input { flex: 1; accent-color: #ffe282; }
+.shift output { color: #ffe282; }
+.view-note { border-top: 1px solid var(--grid); margin: 0; padding: 10px 24px; max-width: none; text-align: center; font-size: 13px; }
+.readings {
+  display: grid; grid-template-columns: 1fr 1fr 1.5fr; margin: 0; background: hsl(var(--card));
+  border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px;
+}
+.readings div { padding: 16px 24px; }
+.readings div + div { border-left: 1px solid var(--line); }
+dt, .key { color: var(--muted); font-size: 14px; font-weight: 500; }
+dd { margin: 4px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+#gap { color: var(--teal); }
+figcaption, .small { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+section { padding: 42px 0; }
+#prime-lab { border: 1px solid var(--line); border-radius: 12px; background: hsl(var(--card)); margin-top: 22px; overflow: hidden; }
+.plot-head, .prime-control { display: flex; gap: 32px; align-items: center; padding: 18px 24px; }
+.plot-head a { margin-left: auto; font-size: 14px; font-weight: 500; }
+.key::before { content: ''; width: 20px; border-top: 3px solid var(--teal); display: inline-block; margin-right: 7px; vertical-align: 4px; }
+.target::before { border-top: 2px dashed var(--ink); }
+.key strong { display: block; font-size: 22px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.estimate strong { color: var(--teal); }
+#product { width: 100%; display: block; height: 230px; cursor: crosshair; touch-action: pan-y; }
+#product text { font: 12px Outfit, system-ui, sans-serif; fill: currentColor; font-variant-numeric: tabular-nums; }
+.prime-control { padding-block: 12px; font-size: 14px; gap: 16px; }
+.prime-control > div { white-space: nowrap; }
+#count-label { display: inline-block; min-width: 54px; text-align: right; color: var(--teal); font-weight: 600; }
+.steppers { display: flex; gap: 5px; }
+.steppers button { font-size: 22px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 8px; line-height: 1; }
+.steppers button:hover:not(:disabled) { background: hsl(var(--accent)); }
+.steppers button:disabled { opacity: .4; cursor: default; }
+.prime-summary {
+  display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between;
+  padding: 12px 24px; background: hsl(var(--accent)); font-size: 15px;
+}
+.notes p { color: var(--ink); }
+details { border-block: 1px solid var(--line); margin: 22px 0; padding: 14px 0; }
+summary { color: var(--teal); font-size: 16px; font-weight: 600; cursor: pointer; }
+.notes details p, .notes .scope { color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) {
+  .toolbar { justify-content: center; gap: 10px 18px; }
+  .region h2, .coefficient { padding-inline: 16px; }
+  .coefficient { flex-direction: column; gap: 2px; }
+  .readings div { padding: 14px; }
+  .plot-head { gap: 8px 24px; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 32px); }
+  header { padding: 10px 0 18px; }
+  h1 { font-size: clamp(28px, 9vw, 38px); }
+  .lede, p { font-size: 16px; }
+  .toolbar { padding: 10px 8px; }
+  .views button { white-space: nowrap; padding-inline: 8px; font-size: 13px; }
+  .fields { flex-direction: column; gap: 6px; }
+  .fields span { min-width: 32px; }
+  .region { padding-block: 14px; }
+  .region h2, .coefficient { padding-inline: 12px; }
+  .region h2 { flex-direction: column; gap: 4px; font-size: 18px; }
+  .widths { font-size: 12px; }
+  .drawing { margin: 6px 0; }
+  .drawing .time-mark { font-size: 28px; }
+  .drawing .time-name { display: none; }
+  .coefficient, .shift, .view-note, dt, .key { font-size: 13px; }
+  .coefficient strong { font-size: clamp(16px, 4.6vw, 22px); }
+  .view-note, .shift, .prime-summary { padding: 10px 12px; }
+  .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readings div { padding: 10px 12px; }
+  .readings div:last-child { grid-column: 1/-1; border-left: 0; border-top: 1px solid var(--line); }
+  dd { font-size: 22px; }
+  .plot-head, .prime-control { padding: 12px; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+  .plot-head a { width: 100%; }
+  .key strong { font-size: clamp(16px, 4.6vw, 20px); }
+  .key::before { width: 12px; }
+  .prime-control input { order: 1; }
+  .prime-summary { font-size: 14px; }
+}
+@media (forced-colors: active) {
+  .fields input:checked + span, .views button[aria-pressed=true] { outline: 2px solid Highlight; }
+  .drawing { forced-color-adjust: none; }
+}

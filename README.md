@@ -576,7 +576,12 @@ Open it directly, or serve only the site directory:
 python3 -m http.server 8000 --directory site
 ```
 
-Then visit <http://localhost:8000/>.
+Then visit <http://localhost:8000/>. Choose [Reciprocity](site/reciprocity.html)
+to compare two regions with equal volume and timelike wall area, shift their
+pulses, and build the predicted gap in their scaled embedded means one prime
+at a time. Serve the page over HTTP for the controls; the static example
+works without JavaScript. See the [draft argument](notes/timelike-reciprocity.md)
+for why these infinite-perimeter regions differ from ordinary smooth walls.
 
 ## Evidence and claim discipline
 

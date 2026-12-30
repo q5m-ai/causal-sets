@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two spacetime regions with equal wall area and explore how rank-one Langlands reciprocity predicts a gap in their mean causal-set actions.">
+  <title>Reciprocity at a rough boundary · Causal Sets</title>
+  <link rel="canonical" href="https://causal-sets.q5m.ai/reciprocity.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=reciprocity">
+  <link rel="stylesheet" href="reciprocity.css">
+  <script type="module" src="reciprocity.js"></script>
+</head>
+<body>
+  <nav aria-label="Page navigation"><div class="wrap nav-inner">
+    <div class="brand"><a href="index.html">causal-sets<span>.q5m.ai</span></a></div>
+    <div class="nav-links"><a href="index.html">Home</a><a href="dimensions.html">Dimensions</a><a href="proof-spine.html">Proof spine</a><a href="reciprocity.html" aria-current="page">Reciprocity</a></div>
+  </div></nav>
+
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Research draft · 2 space + 1 time</div>
+      <h1>Equal wall area. <em>Different actions.</em></h1>
+      <p class="lede">The two regions have the same volume and timelike wall area. Their shelves near time zero follow different patterns. <a href="#primes">How can primes predict the gap in mean action?</a></p>
+    </header>
+
+    <figure id="explorer" aria-label="Compare the two regions">
+      <div class="instrument">
+        <div id="toolbar" class="toolbar" hidden>
+          <fieldset class="fields"><legend>Discriminant <i>q</i></legend>
+            <div id="fields"></div>
+          </fieldset>
+          <div class="views" role="group" aria-label="Diagram view">
+            <button id="solid" aria-pressed="true" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5ZM2 5.5 10 10 18 5.5M10 10V19"/></svg>3D regions</button>
+            <button id="detail" aria-pressed="false" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 5 5M8 5v6M5 8h6"/></svg>Pulse detail</button>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="region minus">
+            <h2>M− <span class="widths">Pulse width 2/5</span></h2>
+            <svg class="drawing" viewBox="0 0 440 288" role="img" aria-label="Front section of M minus with broad pulses near time zero">
+              <path fill="currentColor" d="M60 232V48H380V140H140V148.47H220V186H140V213.6H220V216.67H140V219.73H220V221.18H140V222.8H220V223.64H140V232Z"/>
+            </svg>
+            <div class="coefficient">Mean / √ρ → <strong>0.12357655</strong></div>
+          </div>
+          <div class="region plus">
+            <h2>M+ <span class="widths">Pulse width 1/5</span></h2>
+            <svg class="drawing" viewBox="0 0 440 288" role="img" aria-label="Front section of M plus with narrow pulses near time zero">
+              <path fill="currentColor" d="M60 232V48H380V140H140V144.47H220V186H140V213.6H220V215.27H140V219.73H220V220.5H140V222.8H220V223.24H140V232Z"/>
+            </svg>
+            <div class="coefficient">Mean / √ρ → <strong>0.09898681</strong></div>
+          </div>
+        </div>
+        <div class="shift" id="shift-row" hidden>
+          <label for="shift">Time shift</label>
+          <input type="range" id="shift" min="0" max="125" value="25" step="1" aria-describedby="view-note">
+          <output for="shift" id="shift-value">0.0025</output>
+        </div>
+        <p class="view-note" id="view-note">Static front sections for q = 5. Time runs upward. Only a few of the infinitely many shelves are drawn.</p>
+      </div>
+      <dl class="readings" aria-live="polite" aria-atomic="true">
+        <div><dt>Volume of each</dt><dd id="volume">1.375</dd></div>
+        <div><dt>Wall area of each</dt><dd id="area">4.75</dd></div>
+        <div><dt>Predicted gap · M− minus M+</dt><dd id="gap">+0.02458975</dd></div>
+      </dl>
+      <figcaption>Each arrow shows the predicted limit of the mean embedded BDG action divided by √ρ as sprinkling density ρ increases. These are not finite-density measurements or results for individual sprinklings.</figcaption>
+    </figure>
+
+    <section id="primes" aria-labelledby="prime-title">
+      <div class="eyebrow">Rank-one Langlands reciprocity</div>
+      <h2 id="prime-title">The same gap, one prime at a time</h2>
+      <p>The discriminant <i>q</i> selects a quadratic field. A sign rule called a quadratic character sorts the pulse widths into two groups, M− and M+. Artin reciprocity links those signs to the way primes split in the field. Each prime contributes one factor to a product that predicts the gap.</p>
+      <div id="prime-lab" hidden>
+        <div class="plot-head">
+          <div class="key estimate">Prime estimate <strong id="estimate"></strong></div>
+          <div class="key target">Geometry <strong id="target"></strong></div>
+          <a href="#explorer" id="field-link">Change field ↑</a>
+        </div>
+        <svg id="product" role="img" aria-label="Running prime product compared with the geometric prediction"></svg>
+        <div class="prime-control">
+          <div><label for="count">Primes included</label> <output for="count" id="count-label"></output></div>
+          <input type="range" id="count" min="1" max="64" value="6" step="1">
+          <div class="steppers"><button type="button" id="previous" aria-label="Remove last prime">−</button><button type="button" id="next" aria-label="Include next prime">+</button></div>
+        </div>
+        <div class="prime-summary" role="status" aria-atomic="true" id="prime-summary"></div>
+      </div>
+      <p id="static-primes">For q = 5, the first two primes, 2 and 3, both lower the estimate. Prime 5 leaves it unchanged. After 64 primes the estimate is about 0.024598, close to the geometric prediction of 0.024590. Serve this page with JavaScript enabled to explore other fields.</p>
+      <p class="small">The product can overshoot or undershoot the geometric prediction. Adding primes refines the estimate in the limit. It does not change the sprinkling density.</p>
+    </section>
+
+    <section class="notes" aria-labelledby="why">
+      <h2 id="why">Why wall area misses the difference</h2>
+      <p>Each shelf extends from a support for a short pulse of time. A longer total pulse duration means a shorter block higher up, keeping the volumes equal. Both regions have the same number of side walls at almost every instant. The front and back walls also match in total area because each region has unit depth.</p>
+      <p>Now shift a region slightly forward in time. Its overlap with the original tells us how much room there is for pairs of events separated by that shift. The action counts causal intervals, so the way this overlap shrinks matters. Infinitely many horizontal faces accumulate at time zero, giving both regions <strong>infinite perimeter</strong>. The ordinary finite-perimeter law does not apply.</p>
+      <details><summary>How the two predictions are calculated</summary>
+        <p>This is the 3D, <i>p</i> = 1 example. A width <i>a</i>/<i>q</i> means the shelf is present for the first <i>a</i> units of each period of length <i>q</i> in <strong>inverse time</strong> 1/<i>t</i>, restricted to 0 &lt; <i>t</i> &lt; ⅛. The geometric estimate integrates the change in overlap of each periodic pulse. The calculation includes a tail correction and does not depend on how many shelves are drawn.</p>
+        <p>The arithmetic calculation multiplies the same scale factor for every field (about 0.04184329) by <strong>L(3/2, χ<sub>q</sub>)</strong>. Each prime ℓ supplies a factor 1 / (1 − χ<sub>q</sub>(ℓ) / ℓ<sup>3/2</sup>). Split primes (+1) raise the estimate, inert primes (−1) lower it and ramified primes (0) leave it unchanged. For a split or inert prime, the distance to the nearest multiple of <i>q</i> gives the numerator <i>a</i> of the matching pulse width. This works because the character has the same sign at opposite residues. The chart uses a finite product, not a fitted curve.</p>
+        <p>The Benincasa–Dowker–Glaser (BDG) action counts causal intervals with signed weights. In the embedded setting the endpoints are inside the region, but intervening events can be outside it. The arithmetic enters through these deliberately chosen boundaries, not through a universal property of the action.</p>
+      </details>
+      <p class="scope"><strong>Research draft.</strong> This is a visualization of a written argument awaiting independent review, not a machine-checked proof. <a href="https://github.com/q5m-ai/causal-sets/blob/7076be05bd0c4bfc49634b6afc27415faa59797b/notes/timelike-reciprocity.md">Derivation and scope ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/7076be05bd0c4bfc49634b6afc27415faa59797b/timelike_reciprocity.py">Python checks ↗</a></p>
+    </section>
+  </main>
+  <footer class="sitefoot wrap"><span>Causal Sets · An interactive research guide</span><span class="right"><a href="index.html">Home</a><a href="https://github.com/q5m-ai/causal-sets">GitHub ↗</a></span></footer>
+</body>
+</html>
