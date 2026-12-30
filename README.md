@@ -514,6 +514,15 @@ can underestimate the limiting coefficient. These are written arguments and
 numerical checks, not new Lean proofs, independent review, or a general
 isolated-wall theorem.
 
+A [rough-boundary extension](notes/timelike-reciprocity.md) derives the
+embedded response when translation loss follows a fractional power law.
+It uses rank-one Langlands (Artin) reciprocity to construct connected regions
+of equal volume and smooth timelike area whose leading means differ by an
+explicit quadratic L-value times a geometric and kernel factor. Infinitely
+many spacelike caps give these examples **infinite perimeter**. The written
+argument and [numerical checks](test_timelike_reciprocity.py) do not change
+the regular-wall result.
+
 ## Program 2 — dynamics and automaton-like growth
 
 The exploratory question is whether causal-set dynamics can be represented as
