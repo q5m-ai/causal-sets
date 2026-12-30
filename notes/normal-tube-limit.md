@@ -38,11 +38,11 @@ Let $`S=\partial F`$, $`n`$ its future g-unit normal and $`dS`$ its induced
 positive area. From $`y\in S\cap P`$ follow the straight ray $`y+hn(y)`$
 in these coordinates, until it first leaves P. Call this height $`H(y)`$,
 truncated at any sufficiently small fixed $`h_0>0`$. The height parameter
-has unit proper speed at zero, not necessarily elsewhere. Set
+has unit proper speed at zero, not necessarily elsewhere. Define **(N1)**:
 
 ```math
  V(r)=\int_{S\cap P}\mathbf1_{\{0\lt H\le r\}}\,dS,
- \qquad B=\frac12\int_M R_g\,d\mu. \tag{N1}
+ \qquad B=\frac12\int_M R_g\,d\mu.
 ```
 
 The ray starts inside P and is future timelike; the defining height of P
@@ -57,7 +57,7 @@ geodesics changes small exit heights by $`O(H^2)`$: the displacement changes
 by that amount and the timelike margin is uniform on the patch. Thus the
 existence and value of the linear density do not depend on this choice.
 
-**Normal-tube theorem.** With $`\varepsilon=\rho^{-1/d}`$ and the original
+**Normal-tube theorem (N2).** With $`\varepsilon=\rho^{-1/d}`$ and the original
 signed reduced plane kernel $`G_d`$ at density one,
 
 ```math
@@ -66,7 +66,7 @@ signed reduced plane kernel $`G_d`$ at density one,
  &=B+\int_{(0,h_0]}\varepsilon^{-1}G_d(h/\varepsilon)\,dV(h)+o(1),\\
  \lim_{\rho\to\infty}\mathcal A_{\rho,d}=B+L\quad &\Longleftrightarrow\quad
  \lim_{r\downarrow0}V(r)/r=L\qquad (L\text{ finite}).
-\end{aligned}\tag{N2}
+\end{aligned}
 ```
 
 The error in the first line is **absolute**, without first assuming a bound
@@ -222,12 +222,12 @@ by the signed slice mass. The [slice tail](dimension-kernels.md#4-a-dimension-de
 gives $`G_d'(u)=O((1+u)^{-4})`$; this is an iterated integral, not an
 absolute integral over the whole infinite cone.
 
-Here is the bound that allows arbitrary truncation by P. Define
+Here is the bound that allows arbitrary truncation by P. Define **(N3)**:
 
 ```math
  E_\varepsilon(y,u)=\varepsilon\left[J(y,\varepsilon u)
  D_\varepsilon(y+\varepsilon u n)-\varepsilon^{-2}G_d'(u)\right],
- \qquad 0\lt u\lt h_0/\varepsilon. \tag{N3}
+ \qquad 0\lt u\lt h_0/\varepsilon.
 ```
 
 Extend it by zero above this range. It has a pointwise limit for fixed y,u
@@ -310,10 +310,10 @@ integral before the limit; the physical point occurs once.
 ## 5. Removing the sign problem without assuming linear growth
 
 Put $`C=d c^{2/d}/\Gamma(2/d)`$ and $`P_d^+(t)=Ct e^{-ct^d}`$, of unit
-mass. In odd dimensions $`G_d=P_d^+`$. In even dimensions the exact identity is
+mass. In odd dimensions $`G_d=P_d^+`$. In even dimensions we have **(N4)**:
 
 ```math
- \int_0^1\sqrt v\,G_d(\sqrt v\,t)\frac{dv}{\pi\sqrt{v(1-v)}}=P_d^+(t). \tag{N4}
+ \int_0^1\sqrt v\,G_d(\sqrt v\,t)\frac{dv}{\pi\sqrt{v(1-v)}}=P_d^+(t).
 ```
 
 Indeed for $`0\lt\Re s\lt2`$ the Mellin transform of G is
