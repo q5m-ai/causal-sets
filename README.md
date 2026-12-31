@@ -534,6 +534,14 @@ universal spectrum, a statement about individual sprinklings, or a new Lean
 proof. Run `.venv/bin/python boundary_spectrum.py` for the geometry-only
 scan and see the [finite checks](test_boundary_spectrum.py).
 
+[What happens without the pattern?](notes/ordinary-diamonds.md) A complementary
+written argument finds a strictly rising mean and no zeros in the log-density
+slope transform for flat causal diamonds. For diamonds in smooth conformally
+flat patches, and locally for short diamonds in smooth metrics, it excludes a
+persistent oscillation of the shelf type at any power of density. This is not
+a universal no-go claim. Run `.venv/bin/python diamond_spectrum.py` for the
+flat and expanding de Sitter controls and see the [tests](test_diamond_spectrum.py).
+
 **Research direction:** Test recent mathematics for predictions about the
 unchanged causal-set observable. Identify the step that needs the new result,
 then check it from the geometry without feeding in the predicted answer.
