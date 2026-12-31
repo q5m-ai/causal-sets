@@ -523,6 +523,22 @@ many spacelike caps give these examples **infinite perimeter**. The written
 argument and [numerical checks](test_timelike_reciprocity.py) do not change
 the regular-wall result.
 
+The [boundary spectrum draft](notes/boundary-spectrum.md) instead uses
+shrinking shelves with **finite perimeter** in flat 2+1 dimensions. Equal
+wall terms cancel. The proposed next oscillation in the difference of
+embedded means vanishes at zeros of zeta or a quadratic L-function, depending
+on the pattern. The recent critical-line results constrain the taper; a
+separate conditional interpretation via synthetic arithmetic cohomology
+links the missing modes to the earlier rough-boundary family. This is not a
+universal spectrum, a statement about individual sprinklings, or a new Lean
+proof. Run `.venv/bin/python boundary_spectrum.py` for the geometry-only
+scan and see the [finite checks](test_boundary_spectrum.py).
+
+**Research direction:** Test recent mathematics for predictions about the
+unchanged causal-set observable. Identify the step that needs the new result,
+then check it from the geometry without feeding in the predicted answer.
+Separate features of chosen boundaries from universal physical claims.
+
 ## Program 2 — dynamics and automaton-like growth
 
 The exploratory question is whether causal-set dynamics can be represented as
@@ -582,6 +598,11 @@ pulses, and build the predicted gap in their scaled embedded means one prime
 at a time. Serve the page over HTTP for the controls; the static example
 works without JavaScript. See the [draft argument](notes/timelike-reciprocity.md)
 for why these infinite-perimeter regions differ from ordinary smooth walls.
+
+In [Spectrum](site/spectrum.html), select **Tune to dip**, move the taper
+away from 3, then switch from one side to two. The browser scans translated
+shelf overlaps rather than importing a table of zeros. The second panel
+compares the detected frequencies with independent readings from Reciprocity.
 
 ## Evidence and claim discipline
 

@@ -1,6 +1,9 @@
 """Finite checks for the draft in notes/boundary-spectrum.md."""
 
+import json
 import math
+from pathlib import Path
+import subprocess
 import unittest
 
 import mpmath as mp
@@ -101,6 +104,40 @@ class BoundarySpectrumTests(unittest.TestCase):
             return (4*math.sinh(u/4)**2/u * math.exp(-u) *
                     sum(math.exp(-t*t*u) for t in modes))
         self.assertAlmostEqual(quad(heat, 0, 1, epsabs=1e-14)[0], partial, delta=1e-13)
+
+    def test_browser_scan_and_turns(self):
+        # The browser integrates the signed slice in log time and uses a
+        # smaller period cutoff and a rotation recurrence across the map.
+        script = """
+            import {patterns, scan, findDips, bend, modeBend, oldGap, shelfWidth}
+                from './site/spectrum-model.js';
+            const readings = Object.keys(patterns).map(name => {
+                const dips = findDips(name);
+                const rows = [2.2, 3, 3.8].map(b => scan(name,b,4,.05,441).filter((_,i)=>i%20===0));
+                return {name, dips, rows, terms:dips.map(modeBend)};
+            });
+            console.log(JSON.stringify({readings, bend, oldGap, shelf:shelfWidth(33,2.5,14,-1)}));
+        """
+        result = json.loads(subprocess.check_output(
+            ['node', '--input-type=module', '-e', script], cwd=Path(__file__).parent))
+        self.assertEqual(len(result['readings']), 2)
+        self.assertAlmostEqual(result['shelf'], 33**-2.5*(1-.5*math.cos(56*math.log(33))), places=15)
+        np.testing.assert_allclose(result['oldGap'], [completed_gap(x) for x in (.5, 1, 1.5)], atol=1e-13, rtol=0)
+        self.assertAlmostEqual(result['bend'], bend(), places=13)
+        for reading in result['readings']:
+            name = reading['name']
+            expected = list(blind_modes(name))
+            for t, dip, term in zip(expected, reading['dips'], reading['terms'], strict=True):
+                self.assertEqual(dip['turns'], 1)
+                self.assertAlmostEqual(dip['t'], t, places=8)
+                self.assertAlmostEqual(term, mode_bend(t), places=13)
+            for sigma, row in zip((.7, .5, .3), reading['rows'], strict=True):
+                self.assertEqual(len(row), 23)
+                for frequency, item in enumerate(row, start=4):
+                    self.assertEqual(item['t'], frequency)
+                    target = response(name, sigma, frequency)
+                    self.assertLess(abs(complex(item['re'], item['im'])-target), 1e-11)
+                    self.assertAlmostEqual(item['peak'], abs(target), delta=1e-11)
 
     def test_domain(self):
         for s in (.25+2j, 1+1j):

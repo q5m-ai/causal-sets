@@ -9,14 +9,14 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=reciprocity">
+  <link rel="stylesheet" href="site.css?v=spectrum">
   <link rel="stylesheet" href="reciprocity.css">
   <script type="module" src="reciprocity.js"></script>
 </head>
 <body>
   <nav aria-label="Page navigation"><div class="wrap nav-inner">
     <div class="brand"><a href="index.html">causal-sets<span>.q5m.ai</span></a></div>
-    <div class="nav-links"><a href="index.html">Home</a><a href="dimensions.html">Dimensions</a><a href="proof-spine.html">Proof spine</a><a href="reciprocity.html" aria-current="page">Reciprocity</a></div>
+    <div class="nav-links"><a href="index.html">Home</a><a href="dimensions.html">Dimensions</a><a href="proof-spine.html">Proof spine</a><a href="reciprocity.html" aria-current="page">Reciprocity</a><a href="spectrum.html">Spectrum</a></div>
   </div></nav>
 
   <main class="wrap">
@@ -94,6 +94,7 @@
       <h2 id="why">Why wall area misses the difference</h2>
       <p>Each shelf extends from a support for a short pulse of time. A longer total pulse duration means a shorter block higher up, keeping the volumes equal. Both regions have the same number of side walls at almost every instant. The front and back walls also match in total area because each region has unit depth.</p>
       <p>Now shift a region slightly forward in time. Its overlap with the original tells us how much room there is for pairs of events separated by that shift. The action counts causal intervals, so the way this overlap shrinks matters. Infinitely many horizontal faces accumulate at time zero, giving both regions <strong>infinite perimeter</strong>. The ordinary finite-perimeter law does not apply.</p>
+      <p>What if the shelves shrink as they accumulate? <a href="spectrum.html">Tune the boundary spectrometer</a> to see a different, finite-perimeter experiment and how its missing frequencies predict the bend in this family’s normalized gap.</p>
       <details><summary>How the two predictions are calculated</summary>
         <p>This is the 3D, <i>p</i> = 1 example. A width <i>a</i>/<i>q</i> means the shelf is present for the first <i>a</i> units of each period of length <i>q</i> in <strong>inverse time</strong> 1/<i>t</i>, restricted to 0 &lt; <i>t</i> &lt; ⅛. The geometric estimate integrates the change in overlap of each periodic pulse. The calculation includes a tail correction and does not depend on how many shelves are drawn.</p>
         <p>The arithmetic calculation multiplies the same scale factor for every field (about 0.04184329) by <strong>L(3/2, χ<sub>q</sub>)</strong>. Each prime ℓ supplies a factor 1 / (1 − χ<sub>q</sub>(ℓ) / ℓ<sup>3/2</sup>). Split primes (+1) raise the estimate, inert primes (−1) lower it and ramified primes (0) leave it unchanged. For a split or inert prime, the distance to the nearest multiple of <i>q</i> gives the numerator <i>a</i> of the matching pulse width. This works because the character has the same sign at opposite residues. The chart uses a finite product, not a fitted curve.</p>
