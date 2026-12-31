@@ -22,7 +22,7 @@
     <header>
       <div class="eyebrow">Boundary spectrometer <span>·</span> 2+1D <span>·</span> Research draft</div>
       <h1>The missing <em>frequencies</em></h1>
-      <p class="lede">Two shapes have equal volume and wall area. The difference in their mean actions oscillates as density rises. <strong>Tune to a dip</strong> to see the wave disappear at a Riemann zeta zero.</p>
+      <p class="lede">Two shapes have equal volume and wall area but different repeating patterns. <strong>Tune to a dip</strong> to see a wave in their average score difference disappear. <a href="#ordinary">What happens without the pattern?</a></p>
     </header>
     <figure id="instrument" hidden aria-label="Interactive boundary spectrometer">
       <div class="deck">
@@ -85,6 +85,38 @@
       </svg>
       <p>At taper 3, a one-third shelf pattern has predicted dips near 14.134725, 21.022040 and 25.010858. The traces above are schematic. Serve over HTTP with JavaScript to scan the geometry.</p>
     </div>
+    <section id="ordinary" aria-labelledby="ordinary-title">
+      <div class="eyebrow">The control experiment · 3+1D</div>
+      <h2 id="ordinary-title">What if we leave out the pattern?</h2>
+      <p>Start a clock. Stop it later. Keep every event that could receive a signal from the first tick and send one back by the second. That region is called a <strong>causal diamond</strong>. Light sets its edges.</p>
+      <p>Each dot represents an event. The gravitational action is a score based on which events can influence others. Here’s how the average score changes as we add more dots.</p>
+      <div class="diamond-control">
+        <svg viewBox="0 0 210 226" role="img" aria-label="A causal diamond: signals spread out from the first tick, then have less and less time to get back by the second tick.">
+          <path d="M105 29 20 113 105 197 190 113Z" fill="#132e48" stroke="#70deff" stroke-width="2"/>
+          <path d="M105 29V197" stroke="#a6b9cd" stroke-dasharray="3 5"/>
+          <ellipse cx="105" cy="113" rx="85" ry="15" fill="#1a4854" fill-opacity=".65" stroke="#73f5d2" stroke-width="2"/>
+          <g fill="#fff"><circle cx="105" cy="29" r="4"/><circle cx="105" cy="197" r="4"/></g>
+          <g fill="#f5f9ff" text-anchor="middle" font-size="14"><text x="105" y="15">Second tick</text><text x="105" y="220">First tick</text><text x="105" y="118" fill="#a2ffe5">Rim</text></g>
+        </svg>
+        <table>
+          <caption>Average score divided by rim area</caption>
+          <thead><tr><th scope="col">Expected dots</th><th scope="col">Flat</th><th scope="col">Expanding</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>0.179<meter min="0" max="1.1" value="0.179" aria-hidden="true"></meter></td><td>0.186<meter min="0" max="1.1" value="0.186" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">10</th><td>0.436<meter min="0" max="1.1" value="0.436" aria-hidden="true"></meter></td><td>0.449<meter min="0" max="1.1" value="0.449" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">100</th><td>0.703<meter min="0" max="1.1" value="0.703" aria-hidden="true"></meter></td><td>0.733<meter min="0" max="1.1" value="0.733" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">1,000</th><td>0.866<meter min="0" max="1.1" value="0.866" aria-hidden="true"></meter></td><td>0.929<meter min="0" max="1.1" value="0.929" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">10,000</th><td>0.945<meter min="0" max="1.1" value="0.945" aria-hidden="true"></meter></td><td>1.035<meter min="0" max="1.1" value="1.035" aria-hidden="true"></meter></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Expansion changes the score. But our calculation predicts <strong>no repeating wave in either model</strong>. Without the wave, there’s no special frequency where it disappears.</p>
+      <details>
+        <summary>What was measured? Could a smaller wave be hiding?</summary>
+        <p>Each column shows a single diamond’s mean action divided by its rim area, not the difference between two patterned shapes. The chart uses three space dimensions and one time dimension. The flat calculation also works in the two space dimensions of the shelf experiment. The second model is de Sitter spacetime: the cosmic scale factor doubles between ticks. The values are numerical averages from the action formula, not five random samples.</p>
+        <p>Five readings alone cannot rule out a wave. A separate calculation predicts no repeating oscillation in log density at any power of the density in either model, even after subtracting leading terms. That does not rule out fluctuations in one sprinkling or settle what happens in nature. <a href="https://github.com/q5m-ai/causal-sets/blob/244858d458ef7292dc996023164b19e53b96822b/notes/ordinary-diamonds.md">Read the unreviewed calculation ↗</a></p>
+      </details>
+    </section>
     <section aria-labelledby="why">
       <div class="eyebrow">Reading the experiment</div>
       <h2 id="why">Why those numbers?</h2>

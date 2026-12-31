@@ -91,6 +91,24 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 #fallback svg { background: var(--night); border-radius: 12px; padding: 16px; width: 100%; max-width: 640px; }
 details { margin: 20px 0 0; border: 1px solid var(--line); padding: 12px 16px; border-radius: 10px; font-size: 15px; }
 summary { color: var(--teal); cursor: pointer; font-weight: 600; }
+#ordinary { scroll-margin-top: 8px; }
+.diamond-control {
+  display: grid; grid-template-columns: minmax(160px, 30%) 1fr;
+  align-items: center; gap: 24px; margin: 20px 0; padding: 20px 28px;
+  border-radius: 14px; background: #081326; color: #e8f1ff;
+}
+.diamond-control svg { display: block; width: min(100%, 224px); justify-self: center; }
+.diamond-control table { width: 100%; border-spacing: 14px 5px; font-size: 15px; font-variant-numeric: tabular-nums; text-align: left; }
+.diamond-control caption { font-weight: 600; margin-bottom: 4px; }
+.diamond-control th { padding: 0; font-weight: 500; }
+.diamond-control th:first-child { text-align: right; width: 24%; }
+.diamond-control td { padding: 1px 0; width: 38%; }
+.diamond-control tr > :nth-child(2) { --bar: #70deff; color: var(--bar); }
+.diamond-control tr > :nth-child(3) { --bar: #73f5d2; color: var(--bar); }
+.diamond-control meter { display: block; width: 100%; height: 8px; margin-top: 3px; background: #243550; border: 0; border-radius: 3px; }
+.diamond-control meter::-webkit-meter-bar { height: 8px; border: 0; background: #243550; }
+.diamond-control meter::-webkit-meter-optimum-value { background: var(--bar); }
+.diamond-control meter::-moz-meter-bar { background: var(--bar); }
 #comparison { padding: 18px 22px; margin: 22px 0; background: hsl(var(--card)); border-radius: 12px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .comparison-head, .key { justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); }
 #fraction { display: block; font-size: 32px; font-weight: 600; color: var(--teal); line-height: 1.2; }
@@ -149,6 +167,9 @@ summary { color: var(--teal); cursor: pointer; font-weight: 600; }
   .y-labels { padding-right: 6px; }
   #dips button { font-size: 12px; padding: 5px 8px; }
   .status { font-size: 13px; }
+  .diamond-control { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 6px; }
+  .diamond-control svg { width: 174px; }
+  .diamond-control table { border-spacing: 9px 5px; font-size: 14px; }
   #comparison { padding: 14px; }
   .comparison-head button { padding: 6px; }
 }

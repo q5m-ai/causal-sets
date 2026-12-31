@@ -77,6 +77,14 @@ try {
       assert.ok(await at('#fallback svg').isVisible());
       assert.match(await text('#fallback'),/14\.134725/);
     }
+    await at('a[href="#ordinary"]').click();
+    await at('#ordinary summary').click();
+    assert.match(await text('#ordinary details'), /Five readings alone cannot rule out a wave/);
+    const rows = await at('#ordinary tbody tr').evaluateAll(nodes => nodes.map(row =>
+      Array.from(row.cells, cell => [cell.textContent, cell.querySelector('meter')?.value ?? null])));
+    const control = [['1', .179, .186], ['10', .436, .449], ['100', .703, .733],
+      ['1,000', .866, .929], ['10,000', .945, 1.035]];
+    assert.deepEqual(rows, control.map(([n, a, b]) => [[n, null], [a.toFixed(3), a], [b.toFixed(3), b]]));
     await at('details').evaluateAll(nodes => nodes.forEach(d => d.open = true));
     await fits();
     assert.deepEqual(errors,[]);
