@@ -488,6 +488,41 @@ independent human review. The coverage comparison leaves #81/#24/#86 open for
 general metrics, dimensions and strata; no rate, shrinking-cutoff uniformity
 or individual-sprinkling convergence is implied.
 
+### A geometric test for rough joints
+
+The [normal-tube argument](notes/normal-tube-limit.md) treats a different
+class in every dimension from two up: bounded causally convex regions in
+smooth conformally Minkowski spacetime, with one smooth spacelike face and
+**any** achronal opposite graph. Only smooth spacelike germs on the closed
+projection of the first face are required. A finite mean limit exists exactly when the area
+of the thin exit strip on the smooth face has a finite linear density. That
+density adds to the half-curvature bulk; at regular contacts it gives the
+angle-weighted joint or null screen area. A fixed roof with accumulating
+null creases has finite rim area but no finite limit. These are written
+arguments with [finite checks](test_normal_tube.py), not new Lean theorems,
+independent review, or a resolution for two null faces or general metrics.
+
+### Timelike boundaries: a different scaling
+
+The [timelike perimeter argument](notes/timelike-boundary.md) addresses
+Conjecture 2 in Minkowski space. In every dimension from two up it derives
+the leading mean coefficient for bounded finite-perimeter regions in the
+**embedded** regime, and a strictly larger **isolated** coefficient for
+rectangular boxes whose spatial widths are at least their duration. The
+[3D cube diagnostic](timelike_cube.py) tests why fitting four finite densities
+can underestimate the limiting coefficient. These are written arguments and
+numerical checks, not new Lean proofs, independent review, or a general
+isolated-wall theorem.
+
+A [rough-boundary extension](notes/timelike-reciprocity.md) derives the
+embedded response when translation loss follows a fractional power law.
+It uses rank-one Langlands (Artin) reciprocity to construct connected regions
+of equal volume and smooth timelike area whose leading means differ by an
+explicit quadratic L-value times a geometric and kernel factor. Infinitely
+many spacelike caps give these examples **infinite perimeter**. The written
+argument and [numerical checks](test_timelike_reciprocity.py) do not change
+the regular-wall result.
+
 ## Program 2 — dynamics and automaton-like growth
 
 The exploratory question is whether causal-set dynamics can be represented as
@@ -541,7 +576,12 @@ Open it directly, or serve only the site directory:
 python3 -m http.server 8000 --directory site
 ```
 
-Then visit <http://localhost:8000/>.
+Then visit <http://localhost:8000/>. Choose [Reciprocity](site/reciprocity.html)
+to compare two regions with equal volume and timelike wall area, shift their
+pulses, and build the predicted gap in their scaled embedded means one prime
+at a time. Serve the page over HTTP for the controls; the static example
+works without JavaScript. See the [draft argument](notes/timelike-reciprocity.md)
+for why these infinite-perimeter regions differ from ordinary smooth walls.
 
 ## Evidence and claim discipline
 
