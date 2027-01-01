@@ -659,7 +659,31 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python vacuum_continuations.py
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_birth_choices test_future_records test_causal_forks test_vacuum_continuations
 ```
 
-This direction does not yet propose a fundamental rule. See:
+[Can a tensor rule choose the next event?](notes/growth-selection.md)
+uses a different ATG result, on scored exterior powers, to construct
+consistent next-event probabilities. This needs a proposed encoding and
+selection principle. The rule can favor a fork over two separate pairs
+even though every interval count agrees. Simply normalizing the BDG weight
+after each birth instead makes the answer depend on birth order. Neither
+causality nor the tensor theorem singles out a physical law.
+
+[How strongly must a growth law prefer the right links?](notes/growth-switches.md)
+tests that candidate against ordinary 4D sampling. In each of twelve
+4,096-event samples at least 2,845 binary link exchanges preserve the
+incoming and outgoing BDG layer counts of **every** event, in all
+combinations. Most combinations cannot fit the fixed past. The draft
+argues that several model classes fail to recover the full order law even
+with arbitrary terminal action weighting. It also gives a finite ATG bound
+on optimizing determinant sectors and a local smooth-crossing argument.
+This does not exclude coarse emergence or a quantum dynamics.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python growth_selection.py
+OPENBLAS_NUM_THREADS=1 .venv/bin/python growth_switches.py --trials 12
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_growth_selection test_growth_switches
+```
+
+For the broader dynamics problem see:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
 - [Viewing notes from the Fay Dowker / Curt Jaimungal conversation](notes/fay-dowker-interview-notes.md)
