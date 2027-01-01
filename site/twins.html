@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal twins · Causal Sets</title>
+  <meta name="description" content="Can a list of which events influence which others tell flat and curved spacetime apart? Try the signal twins experiment in one space and one time dimension.">
+  <link rel="canonical" href="https://causal-sets.q5m.ai/twins.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=spectrum">
+  <link rel="stylesheet" href="twins.css">
+  <script type="module" src="twins.js"></script>
+</head>
+<body>
+  <nav aria-label="Page navigation"><div class="wrap nav-inner">
+    <div class="brand"><a href="index.html">causal-sets<span>.q5m.ai</span></a></div>
+    <div class="nav-links"><a href="index.html">Home</a><a href="dimensions.html">Dimensions</a><a href="proof-spine.html">Proof spine</a><a href="reciprocity.html">Reciprocity</a><a href="spectrum.html">Spectrum</a><a href="twins.html" aria-current="page">Signal twins</a></div>
+  </div></nav>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Signal twins · 1 space + 1 time · Research draft</div>
+      <h1>Can dots reveal <em>curvature?</em></h1>
+      <p class="lede">Give a computer a list of which events could influence which others. Don’t tell it where they happened. Can it tell a flat universe from an expanding one?</p>
+      <p>Look for two signal patterns that get through equally well in flat spacetime. We call them <strong>twins</strong>. Curvature breaks the tie. So can random noise.</p>
+    </header>
+    <figure id="experiment" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <label>Dots per diamond <select id="count">
+            <option value="256">256</option><option value="1024">1,024</option>
+            <option value="4096" selected>4,096</option><option value="16384">16,384</option>
+          </select></label>
+          <button type="button" id="redraw">Sprinkle again</button>
+        </div>
+        <div class="cases" id="cases"></div>
+        <p id="report" role="status"></p>
+      </div>
+      <figcaption>Each diamond shows one input pattern on the same set of dots as its twin. Blue and orange mean opposite signs. A longer bar means more of that signal gets through. Try 256 dots, then increase the count and sprinkle again.</figcaption>
+    </figure>
+    <section aria-labelledby="noise">
+      <div class="eyebrow">One list at a time</div>
+      <h2 id="noise">How often did it get it right?</h2>
+      <p>After a pilot we fixed a simple rule: if the weaker twin falls more than 6% below the stronger one, guess expanding. We tried 256 fresh examples of each universe at each size.</p>
+      <div class="results">
+        <div>256 dots<strong>318 / 512</strong>correct · 62.1%</div>
+        <div>4,096 dots<strong>510 / 512</strong>correct · 99.6%</div>
+      </div>
+      <p>This is a simulation of <strong>two specific models</strong>, not a test on the real universe. The 6% cutoff is a choice, not a law of physics.</p>
+      <details>
+        <summary>How can the computer do this without coordinates?</summary>
+        <p>Each event receives the sum of the inputs from its past. We find the patterns that give the strongest outputs for the same input strength. The twins are the second and third strongest. We skip the strongest, which has no partner.</p>
+        <p>The simulation uses coordinates to generate and draw each diamond, but only the before/after relationships to calculate signal gains. The bars show gains relative to the strongest, on a common 0–50% scale. Colors show input values scaled per pattern. The signs can flip together without changing a gain.</p>
+        <p>We compare a flat diamond with an expanding de Sitter diamond (κ = ½). In the continuum their predicted twin gaps are 0% and 10.85%. The browser approximates the leading singular values by subspace iteration; the 512-trial totals use a separate Python solver. These are signals of a massless field, <strong>not the gravitational action</strong> in the earlier <a href="spectrum.html#ordinary">control experiment</a>.</p>
+      </details>
+    </section>
+    <section aria-labelledby="primes">
+      <div class="eyebrow">The continuum prediction</div>
+      <h2 id="primes">Where did the primes come from?</h2>
+      <p>In the flat diamond there are two independent light directions. Each contributes a strength of 1, ⅓, ⅕, ⅐, and so on. Multiply two strengths to get the strength of a pattern.</p>
+      <div class="group-demo" id="group-demo" hidden>
+        <div id="choices" role="group" aria-label="Choose inverse strength"></div>
+        <div id="products"></div>
+        <p id="explain" role="status"></p>
+      </div>
+      <p>For ⅓ there are just two ways: 1 × ⅓ and ⅓ × 1. For ⅑ there’s a third: ⅓ × ⅓. <strong>Exactly two ways</strong> picks out every odd prime and nothing else. No prime numbers were put into the spacetime.</p>
+      <p>The first surprise: under a tiny increase in curvature, the pairs at ⅕ and ⅐ split at the same initial relative rate. The pair at ⅓ splits <strong>81 times faster</strong>. This compares initial rates, not gaps at the finite curvature used above.</p>
+      <details>
+        <summary>What does arithmetic tensor geometry add?</summary>
+        <p>Each group of tied signals can be mixed internally. We ask how much mathematical information it takes to describe composing those mixes. The new two-error theorem gives a lower bound even if we allow both tiny average errors and errors divisible by a power of two.</p>
+        <p>Through the selected group, the normalized tensor price per copy is <strong id="exact">5.524</strong> bits with no average error and <strong id="lossy">5.447</strong> when a vanishing relative error is allowed. These are asymptotic spectral costs, not computer storage or physical entropy.</p>
+      </details>
+    </section>
+    <section aria-labelledby="hearing">
+      <div class="eyebrow">The arithmetic prediction</div>
+      <h2 id="hearing">A rhythm in how the twins split</h2>
+      <p>Some pairs separate faster than the reference rate for their strength, others slower. As we scan weaker signals, the fast group has a small predicted advantage in a weighted count. There’s also a rhythm in that count.</p>
+      <figure id="scan" hidden>
+        <div class="panel plot">
+          <div class="toolbar"><strong id="plot-title">Fast group’s weighted lead</strong><button id="toggle" type="button" aria-pressed="false">Include repeats</button></div>
+          <svg viewBox="0 0 730 150" preserveAspectRatio="none" role="img" aria-label="Fast minus slow, weighted and normalized, at 256 scales">
+            <path id="guide"/><path id="curve"/>
+          </svg>
+          <div class="axis"><span>20</span><span>Log inverse strength →</span><span>10,000</span></div>
+          <p id="reading" role="status"></p>
+        </div>
+        <figcaption>This plot uses the derived continuum formulas, not the random dots above. It scans groups through inverse strength 1,048,576. The horizontal axis is a scale, not time.</figcaption>
+      </figure>
+      <p>Add a mathematical repeat of each pair at powers of its inverse strength. The strongest rhythm we find is <strong>6.021</strong>. A separate arithmetic calculation predicts <strong>6.02095</strong> from a zero of the Dirichlet beta function. This isn’t a vibration in space.</p>
+      <details>
+        <summary>What is the comparison testing?</summary>
+        <p>The browser counts the odd products, calculates the rates from the two cosine integrals and scans a smooth window over inverse strength. The reference rate for a pair at 1/p is 256/(πp)⁴. The first graph shows fast minus slow, weighted by log p and normalized by the square root of the window scale.</p>
+        <p>The repeat graph gives each fast pair sign −1, each slow pair +1, and raises this sign to the repeat number. Its strongest frequency is measured by a windowed scan from 1 to 20, without a zero table. The arithmetic tensor curve gives a prediction for the full set of frequencies. The finite scan is a consistency check, not a proof.</p>
+      </details>
+      <p class="scope">Written derivation awaiting review. Not independently verified or checked in Lean. <a href="https://github.com/q5m-ai/causal-sets/blob/4f31d1273e8c85c4f885fd1aefcc5a6be3474ab0/notes/signal-twins.md">Read the mathematics ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/4f31d1273e8c85c4f885fd1aefcc5a6be3474ab0/signal_twins.py">Reproduce the test ↗</a></p>
+    </section>
+  </main>
+  <footer class="sitefoot wrap"><span>Causal Sets · An interactive research guide</span><span class="right"><a href="index.html">Home</a><a href="https://github.com/q5m-ai/causal-sets">GitHub ↗</a></span></footer>
+</body>
+</html>

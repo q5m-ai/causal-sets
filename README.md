@@ -621,8 +621,13 @@ for why these infinite-perimeter regions differ from ordinary smooth walls.
 
 In [Spectrum](site/spectrum.html), select **Tune to dip**, move the taper
 away from 3, then switch from one side to two. The browser scans translated
-shelf overlaps rather than importing a table of zeros. The second panel
+shelf overlaps rather than importing a table of zeros. The final panel
 compares the detected frequencies with independent readings from Reciprocity.
+
+In [Signal twins](site/twins.html), switch between 256 and 4,096 dots and
+select **Sprinkle again**. The first experiment uses only the sampled order
+to measure the gap. The arithmetic panels below use the continuum formulas,
+not a fit to those dots. Serve over HTTP for the interactive controls.
 
 ## Evidence and claim discipline
 
