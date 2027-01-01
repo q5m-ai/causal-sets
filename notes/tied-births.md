@@ -18,9 +18,12 @@ the same continuum geometry. We do not assume that nature minimizes an
 action. [Section 6](#6-what-is-possible-in-one-fixed-spacetime) shows
 that **none** of the tested births on the full 32,768-point embeddings
 are possible as placements. But with just the earlier half fixed we still
-get at least **1,912 distinct realizable continuations** per example with
-one common count and exactly equal whole actions, not merely equal changes.
-No Lean, independent review or claim of priority.
+get at least **1,912 distinct realizable continuations** per example by a
+worst-case bound. Counting the actual costs gives over **580 million**
+per example with one common count and exactly equal whole actions, not
+merely equal changes. These are sparse continuations. See the separate
+[typical-future test](future-records.md) for full samples without a
+minimum assumption. No Lean, independent review or claim of priority.
 
 ## 1. A decision that cannot be changed one switch at a time
 
@@ -350,6 +353,38 @@ to 44 independent triples (freeze any others at one minimum, adding only
 a constant offset to both ranges). At N = 32,768 this gives 1,912. For the
 packing in §3 the loss in the exponent is only logarithmic. This is not
 just relabelling and it is not a count of different vacuum metrics.
+
+**How conservative is (B4)?** For each triple compute the change in count
+and earlier bracket on exchanging its minima. For an option v, compute
+its individual cost by (F2) on all its predecessors in J. Add or subtract
+these costs according to the three flips. Start with one way to make
+zero change. For each triple add the running two-dimensional count array
+to a copy of itself shifted by this pair of changes. The largest final
+entry counts the largest class with **both** quantities fixed. Every
+setting is counted once; the final tip adds the same count and bracket
+increment on all of them.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python birth_choices.py --trials 12 --classes
+```
+
+Using all the certified triples, here are the smallest and largest such
+maxima across the 12 trials at each original size. The 64-bit calculation
+allows at most 62 triples; none were dropped. The continuations have fewer
+events than the original sample and the common values can vary by trial.
+
+| Original size | Minimum of the 12 maxima | Maximum of the 12 maxima |
+| ---: | ---: | ---: |
+| 512 | 1 | 1 |
+| 2,048 | 1 | 2 |
+| 8,192 | 2 | 142 |
+| 32,768 | 580,513,342 | 4,044,886,559,966 |
+
+For a separate check, encode the change by `stride * count + bracket`,
+with stride one greater than the sum of absolute bracket steps. Equality
+of codes is then equivalent to equality of both components. A one-dimensional
+coefficient count using this encoding and direct incidence products for
+the earlier birth costs agreed on all 12 largest examples.
 
 The arithmetic bound survives this restriction if the joint table must
 recognize the selected count, earlier bracket **and** minimizing last

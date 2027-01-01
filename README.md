@@ -639,11 +639,21 @@ with equal event counts and whole actions. The note separates an elementary
 proof of the ordinary tensor bound from the stronger
 arithmetic test allowing simultaneous numerical and divisibility errors.
 
+[Many futures with the same action](notes/future-records.md) drops the
+minimum assumption and returns to ordinary, fully populated futures. In one
+fixed 128-event past, two placements of one more event give **identical
+counts of intervals of every size** but different orders. Divide the past
+into three parts and report only their relations to that event. Of the
+eight ways to combine the reports, only the original two are possible.
+The draft gives a typical-sample argument for large families like this,
+plus separate bounds on recognizing consistency and sampling the joint law.
+
 ```sh
-OPENBLAS_NUM_THREADS=1 .venv/bin/python birth_choices.py --trials 12
+OPENBLAS_NUM_THREADS=1 .venv/bin/python birth_choices.py --trials 12 --classes
+OPENBLAS_NUM_THREADS=1 .venv/bin/python future_records.py --trials 12
 OPENBLAS_NUM_THREADS=1 .venv/bin/python causal_forks.py --trials 12
 OPENBLAS_NUM_THREADS=1 .venv/bin/python vacuum_continuations.py
-OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_birth_choices test_causal_forks test_vacuum_continuations
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_birth_choices test_future_records test_causal_forks test_vacuum_continuations
 ```
 
 This direction does not yet propose a fundamental rule. See:
