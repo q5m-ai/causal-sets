@@ -86,7 +86,7 @@ of a correct answer is $`(1+d_n(r))/2`$. For all sufficiently small r:
  d_n(r)&\le C_m(n+n^2)r^m &&\text{for every integer }m>0,\\
  1-d_n(r)&\le A_r e^{-a_r n} &&\text{for some }a_r>0.
  \end{aligned}
-\tag{H1}
+\qquad\text{(H1)}
 ```
 
 The second line is for a **fixed pair and fixed size**; it supplies no
@@ -193,7 +193,7 @@ centered optimal rates are
  F_{\mathrm{av}}(p)&=\log_2 Z-\sum_{t_i>0}\frac{t_i^3}{Z}\log_2 t_i,
  \qquad Z=t_1^3+t_2^3 .
  \end{aligned}
-\tag{H2}
+\qquad\text{(H2)}
 ```
 
 Indeed substitute the empirical frequencies in (T5) and use continuity.
@@ -212,7 +212,7 @@ $`C(p)=2^{F_0(p)}`$ the prices determine the full testing distance:
 ```math
  d_n(r)^2=\max_{\text{order questions}}
  \left[C(p)+C(q)-2C((p+q)/2)\right].
-\tag{H3}
+\qquad\text{(H3)}
 ```
 
 The bracket equals $`(p-q)^2`$. It is important to use the pooled bank and
@@ -254,7 +254,7 @@ appear in a specified chronological order. For each fixed positive k,
  \frac{P_k(e,r)}{P_k(0,r)}
  =1-2k(k-1)e^2 r^{10}\exp(-2/r)\log(1/r)
    +O_k(r^{10}\exp(-2/r)).
-\tag{H4}
+\qquad\text{(H4)}
 ```
 
 In particular, the probability that **either** order holds for two points
@@ -278,7 +278,7 @@ k-tuples; $`P_k=I_k/I_1^k`$. For ordered cuts $`-r=u_0\lt\cdots\lt u_{k+1}=r`$,
 ```math
  I_k=\frac{(2\pi)^k L^{2k}}{(2k)!}
    \int \frac{\prod_{i=0}^k D(u_i,u_{i+1})}{D(-r,r)}\,du_1\cdots du_k .
-\tag{H5}
+\qquad\text{(H5)}
 ```
 
 Indeed the metric volume density is one. On each segment, the required
@@ -373,7 +373,7 @@ the lower bound uses all comparisons:
 ```math
  \tfrac12\le\liminf_{r\downarrow0}r\log n_*
  \le\limsup_{r\downarrow0}r\log n_*\le4.
-\tag{H6}
+\qquad\text{(H6)}
 ```
 
 In coordinates divided by r the transverse potential coefficient is

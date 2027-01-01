@@ -75,7 +75,7 @@ bases). Integrating either way gives gain $`2/(a\pi)`$. Consequently
 ```math
  g_{ab}=\frac4{\pi^2 ab},\qquad n=\frac{g_{11}}{g_{ab}}=ab,\qquad
  m_n=\#\{(a,b):ab=n\}=d(n)\quad(n\text{ odd}).
-\tag{T1}
+\qquad\text{(T1)}
 ```
 
 Here $`d(n)`$ counts positive divisors. For instance 9 has three modes
@@ -97,7 +97,7 @@ keeps the causal order. Substitution and integration give
  w_\kappa=\frac{d\mu}{du\,dv}
  =\frac{\kappa}{-\log(1-\kappa)}\frac1{(1-\kappa uv)^2},\quad
  R A=-4\log(1-\kappa).
-\tag{T2}
+\qquad\text{(T2)}
 ```
 
 Use the continuous value at zero and the [positive de Sitter curvature
@@ -149,7 +149,7 @@ the eigenvalue difference yields, with $`g_+\ge g_-`$ and flat value g,
  b_p=\lim_{\kappa\downarrow0}\frac{g_+-g_-}{\kappa g}
  =4(J_{(p-1)/2}+J_{(p+1)/2})^2
  =\frac{256}{\pi^4(p+\chi_4(p))^4}.
-\tag{T3}
+\qquad\text{(T3)}
 ```
 
 Here $`\chi_4(p)=(-1)^{(p-1)/2}`$ is the odd character modulo four.
@@ -161,7 +161,7 @@ pair therefore give two order-based probes:
 ```math
  \frac{g_1}{4/\pi^2}-1=\frac{2 R_0 A}{\pi^4}+o(A),\qquad
  1-\frac{g_3}{g_2}=\frac{4|R_0|A}{\pi^4}+o(A).
-\tag{T4}
+\qquad\text{(T4)}
 ```
 
 Here the subscripts are **ranked positions**, not inverse gains. Absolute
@@ -209,7 +209,7 @@ Frobenius error $`\|E_k\|_F/\|Y\|_F^k\to0`$, it is instead
  R_{\mathrm{av}}&=\log_2 Z_3-\sum_n P_3(n)\log_2 m_n,\\
  R_0^*-R_{\mathrm{av}}&=\sum_n P_3(n)\log_2\frac{P_3(n)}{P_2(n)}.
  \end{aligned}
-\tag{T5}
+\qquad\text{(T5)}
 ```
 
 Thus even a **vanishing** allowance changes the rate when the multiplicities
@@ -255,7 +255,7 @@ $`\Re s>1`$ their Dirichlet transform is
  \sum_{n\;\mathrm{odd}}m_n^2 n^{-s}
  =\frac{\zeta_o(s)^4}{\zeta_o(2s)},\qquad
  \zeta_o(s)=(1-2^{-s})\zeta(s).
-\tag{T6}
+\qquad\text{(T6)}
 ```
 
 Indeed the local series is $`\sum_{j\ge0}(j+1)^2t^j=(1+t)/(1-t)^3`$.
@@ -280,7 +280,7 @@ Use a smooth band, not a hard prime race. With natural logs put
  B(X)&=X^{-1/2}\sum_{m_p=2}\chi_4(p)\log p\ w(p/X),\\
  B_*(X)&=X^{-1/2}\sum_{m_p=2}\sum_{j\ge1}\chi_4(p)^j\log p\ w(p^j/X).
  \end{aligned}
-\tag{T7}
+\qquad\text{(T7)}
 ```
 
 M follows by a beta integral for $`|\Re s|\lt4`$. The window is the log
@@ -303,7 +303,7 @@ norm twist. Write $`s_D=1/2+iD`$. Using that theorem, as X grows,
           -\frac{\pi}{2\sqrt2}X^{-3/2}+O(X^{-5/2}),\\
  B(X)&=-\tfrac12M(1/2)-\mathrm{Tr}\big(M(s_D)e^{iD\log X}\big)+o(1).
  \end{aligned}
-\tag{T8}
+\qquad\text{(T8)}
 ```
 
 The trace is absolutely convergent. Every arithmetic frequency survives this filter:
