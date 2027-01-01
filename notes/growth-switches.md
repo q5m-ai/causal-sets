@@ -31,7 +31,9 @@ Lorentzian quantum path sum. No Lean, independent proof audit or priority
 claim. Sections 1–2 and the resulting elementary probability bounds do not
 need Arithmetic Tensor Geometry (ATG). Section 4 tests what the scored
 exterior-power proposal in the companion note actually selects, including
-a finite signed-determinant bound (S6) using ATG.
+a finite signed-determinant bound (S6) using ATG. For a sharp **global**
+count and the optimal response to extra scores when only layer totals are
+fixed, see [the selection price](selection-price.md).
 
 ## 1. Free comparisons and protected counts
 
@@ -237,7 +239,9 @@ A flat order on N labelled events in four dimensions has only
 $`\exp(O(N\log N))`$ possible values. For example, specify time ordering
 and the strict signs of the squared separations: $`O(N^2)`$ quadratics in
 4N real variables. Apply [Warren's sign bound](https://doi.org/10.1090/S0002-9947-1968-0226281-1);
-compare [Alon–Scheinerman on containment orders](https://doi.org/10.1007/BF00143892).
+compare [Alon–Scheinerman on containment orders](https://doi.org/10.1007/BF00143892)
+and [Vi's flat-order count](https://doi.org/10.5281/zenodo.25114668)
+(indexed abstract).
 Strict chronology allows a small time contraction to make null pairs
 spacelike without losing any timelike comparison for distinct events. For
 a typical set alone the mesh argument in §6 also suffices.

@@ -18,6 +18,9 @@ interval histogram is silent, and two reasons not to adopt it as it stands.
   more: even very strong weighting by the original gravitational action fails
   to recover the **full distribution** of ordinary flat 4D orders in these
   models. This is not a test of all possible coarse continuum limits.
+- [The selection price](selection-price.md) gives a sharp limiting
+  distributional test for a terminal link encoding at fixed action-layer
+  totals. The common noise scale in (G2) survives in that limit.
 
 No claim of priority, Lean proof, independent proof audit, or test against
 physical observations. We use the stated external tensor theorem, not an
@@ -43,7 +46,7 @@ $`(-.15,-.30)`$, $`(-.15,.30)`$. Place y at $`(.05,-.55)`$ or $`(.05,.30)`$
 inside the unit diamond. All causal comparisons have strict margins.
 
 There are rules between these extremes with **both probabilities positive
-and the fork strictly preferred**. The zeros in the last column are not
+and the fork strictly preferred**. The zero in the last column is not
 a prediction that nature forbids two separate pairs. They expose what is
 wrong with one particularly simple selection rule.
 
@@ -332,7 +335,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_growth_selection
 ```
 
 [Code](../growth_selection.py) and [tests](../test_growth_selection.py).
-For the two zero-score endpoint cases in §1 the tests compare the recursive
+For the two zero-score models in §1 the tests compare the recursive
 or product formulas to enumeration of **all** signed magnitude permutations
 or all forward graphs through five events, including prefix sums and zero
 masses. For the intermediate models, at zero score and b zero, take

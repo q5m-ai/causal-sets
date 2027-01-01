@@ -677,10 +677,21 @@ with arbitrary terminal action weighting. It also gives a finite ATG bound
 on optimizing determinant sectors and a local smooth-crossing argument.
 This does not exclude coarse emergence or a quantum dynamics.
 
+[The price of selecting ordinary flat spacetime](notes/selection-price.md)
+fixes just the four observed totals. Counting all labelled orders at those
+totals, in one 4,096-event example even allowing **all** events to move
+leaves at most a $`2^{-589489}`$ fraction realizable anywhere in flat 4D.
+For a different, link-based ATG selector, the draft gives a sharp limiting
+curve for how much extra score is needed to fit the conditional sampling
+law. Its transform contains zeta zeros. This arithmetic belongs to the
+model, not uniquely to spacetime. The optimal score can use the desired
+law; nothing here derives that law from the past.
+
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python growth_selection.py
 OPENBLAS_NUM_THREADS=1 .venv/bin/python growth_switches.py --trials 12
-OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_growth_selection test_growth_switches
+OPENBLAS_NUM_THREADS=1 .venv/bin/python selection_price.py
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_growth_selection test_growth_switches test_selection_price
 ```
 
 For the broader dynamics problem see:
