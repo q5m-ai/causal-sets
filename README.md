@@ -576,6 +576,18 @@ diamond, the intervals straddling the widest slice contribute minus its rim
 area in the limit of the normalized **mean** action. The test reconstructs the
 finite-order correction from crossing links; it does not define an amplitude.
 
+[Signal twins](notes/signal-twins.md) asks what the order alone tells us
+about propagation. In an ordinary flat 1+1D diamond the continuum massless
+retarded response has equal-strength groups indexed by odd products. Gentle
+curvature separates the pairs at rates that distinguish the two odd residue
+classes modulo four. Using recent arithmetic tensor results as inputs, the
+draft derives a two-error cost for composing transformations within the tied
+groups and a spectral prediction for a weighted bias in their splitting.
+This is **not** the BDG action, an imposed boundary pattern, or a result
+about 3+1D. Run `OPENBLAS_NUM_THREADS=1 .venv/bin/python signal_twins.py --trials`
+for the numerical checks, including independent fixed-count sprinklings.
+Neither this draft nor the external proofs have been verified here in Lean.
+
 This direction does not yet propose a fundamental rule. See:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
