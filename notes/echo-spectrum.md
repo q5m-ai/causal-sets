@@ -7,7 +7,15 @@ the way two families of echoes separate measures a **signed tidal force**.
 Under the [reported smooth branching construction](horizon-orders.md#1-the-physical-inputs-and-two-different-horizons),
 that is precisely a reading that can tell two futures of one past apart.
 
-Here is a quantitative synthesis. Make two measurements of the cost of
+**Two times versus three.** Fix the observer and two different futures.
+At **any two** post-crossing times in the specified interval, some common
+viewing axis misses the difference on *every* arithmetic line. At **three**
+independent times drawn with a density, almost surely **no** fixed axis
+misses all three, even on just *one* line. The axis is parallel transported.
+These are exact limiting amplitudes, not three individual echoes. See
+[the blind-direction argument](#two-times-versus-three).
+
+There is also a quantitative prediction. Make two measurements of the cost of
 mixing echo patterns, using different error allowances. For any fixed pair
 of the reported futures, at a common time just after the crossing when
 their tides differ, the ratio of the two **between-future contrasts**
@@ -311,6 +319,95 @@ extensions. The finite-cap and zoom results for [unmarked orders](horizon-orders
 concern a different experiment. Neither construction decides visibility
 at infinity from local data.
 
+### Two times versus three
+
+Fix two labels c and d, a common observer and a parallel rest frame from
+their past. At time t write A(t) for the difference of the two electric
+Weyl matrices in that frame. It is real, symmetric and trace free. After
+dividing out the known nonzero complex multiplier, the difference on
+**any one** arithmetic line in (E10), for either cost rule, is just
+$`q_t(e)=e^{\mathsf T}A(t)e`$ on the unit sphere. The multiplier is
+$`5c_j m_\gamma W(1/2+i\gamma)/32`$. Keep the phase: equal absolute
+amplitudes are not the test. For times in the open common interval put
+
+```math
+ D(t_1,\ldots,t_s)=\min_{|e|=1}\sum_{i=1}^s q_{t_i}(e)^2.
+```
+
+The claim, with Lebesgue measure on tuples, is
+
+```math
+ D(t_1,t_2)=0\quad\text{always},\qquad
+ D(t_1,t_2,t_3)>0\quad\text{almost everywhere}.
+ \qquad\text{(E11)}
+```
+
+**Two.** Diagonalize the first matrix. All eight vectors with coordinates
+$`\pm1/\sqrt3`$ in this basis are zeros of its quadratic form. The mean of
+the second form on these vectors is its trace divided by three, hence zero.
+The first zero set is connected after identifying antipodes. Indeed for a
+nonsingular matrix, reverse its sign if necessary to have one positive
+eigenvalue. Divide the other two coordinates by the positive eigenvector
+coordinate, which cannot vanish on the cone. This gives an ellipse. For a
+nonzero singular matrix the set is two intersecting projective lines; for
+the zero matrix it is the entire projective plane. The second form is even
+and continuous there, so it must vanish somewhere on that set. This is
+linear algebra in three rest dimensions; it requires no branching theorem.
+
+**Three.** The first matrix is nonzero except at locally finitely many
+times, by applying *Smooth futures* to just one fixed axis. For such a first
+time pick one point on the ellipse, or one on **each** projective line.
+The second form is nonzero at all the chosen points except for a locally
+finite set of second times, now using the theorem for these particular
+parallel axes. So its zeros on the first zero set are finite: on the
+ellipse multiply out the positive normalization and use a trigonometric
+polynomial of degree at most two; on each line use a nonzero binary
+quadratic. For each of these finitely many remaining axes, equality at the
+third time again requires a locally finite exception. Apply Fubini (the
+minimum D is continuous), then compactness of the sphere for the positive
+margin. This avoids taking an uncountable union of probability-zero sets.
+
+The result is uniform in **axis** for a good fixed triple, not uniform in
+futures, triples, time to the horizon or noise level. With a predetermined
+axis and a specified pair, **one** absolutely continuous time already works
+almost surely. Allowing a different axis at every time would always permit
+a miss. The three-time result also holds for the ideal small-window prices
+(E8) at every sufficiently high common band: they are exactly homogeneous
+in the signed K since changing its sign swaps the banks. By (E9) at K = 1
+their common factor is bounded away from zero. The simultaneous finite
+experiment in §5 is pointwise in direction, not a uniform sky survey.
+
+**Constraint on the futures.** On every nonempty open subinterval the
+matrices A(t) must span at least **three** independent angular patterns.
+Otherwise the two-form argument gives a single blind axis throughout.
+Thus no two fixed trace-free templates, with arbitrary time profiles, can
+model this entire *difference* in the parallel frame. This does **not**
+mean that gravity has a third propagating polarization. The constraint on
+tides uses the external any-axis result and vacuum geometry. The spectral
+calculation identifies the same constraint in each arithmetic line; it is
+not the reason the physical fields obey it.
+
+**A whole spectrum is still just a snapshot.** Five real readings suffice
+for all directions at one observer time: two coordinate axes (trace gives
+the third diagonal entry), then the three pairwise bisectors for the
+off-diagonals. Hence even a deterministic adaptive protocol requesting the
+entire leading sky and all its lines at each of finitely many observer-times
+can be simulated by finitely many scalar tidal questions. On the selection
+in the [finite-measurement corollary of paper I](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L3418-L3438),
+some record therefore occurs for continuum many inequivalent futures. Use
+the local readings on the original passages; do not infer absence of causal
+shortcuts in arbitrary maximal enlargements. This is consistent with (E11):
+the pair was fixed **before** the triple was drawn.
+
+Even locally there is missing information. The magnetic Weyl matrix does
+not enter (E3). On the **full local control space** of the manuscript's
+[Weyl rank lemma](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L3861-L3919),
+the joint electric and magnetic values fill a neighborhood at fixed positive
+time. Holding the electric part fixed and varying the magnetic norm can
+therefore change the scalar curvature contraction of Weyl with itself
+without changing any leading echo line of that observer at that time. This
+last freedom is **not** asserted for the selected Hilbert cube.
+
 ## 5. Can the limits be taken together?
 
 Here is one sufficient, deliberately conservative schedule in fixed units.
@@ -439,12 +536,35 @@ No small-delay coefficient is used in the solver.
 
 Integrate the Volterra basis on a Gauss grid, apply the square root of
 this normalized weight on both sides, fold by parity and take separate
-SVDs. At T = 0.1 the first centers give inferred tides −0.49968, +0.50032
+singular value decompositions. At T = 0.1 the first centers give inferred
+tides −0.49968, +0.50032
 and +0.000065. Full-sky averaging gives a residual of about 0.00049 that
 decays toward zero. Extrapolating the even corrections from 0.2, 0.1 and
 0.05 recovers both readings of the first five pairs and their small-bank
 prices to within 0.00000005 at two grid orders. We also check the folded
 matrix against direct comparisons and test thinning on flat 4D events.
+
+**Testing the angular geometry of (E11).** Rotate three copies of this
+same wave against flat space. These are **not** three times from paper I.
+For a unit direction $`(x,y,z)`$ take transverse axis components $`(x,y)`$,
+$`(y,z)`$ and $`((x-y)/\sqrt2,(x+y)/\sqrt2)`$ respectively. The readings
+are
+
+```math
+ a=(y^2-x^2)/2,\quad b=(z^2-y^2)/2,\quad c=xy,\qquad
+ a^2+b^2+c^2=\tfrac14\big((x^2+y^2)^2+(z^2-y^2)^2\big)\ge 1/20.
+```
+
+Indeed for $`s=x^2+y^2`$ the bracket is at least
+$`s^2+\max(1-2s,0)^2`$, minimized at $`s=2/5`$. Equality holds with x zero
+and $`y^2=2/5`$. The equal-coordinate axis misses a and b but gives c = 1/3.
+At T = 0.1 the direct ray and gain calculation there gives 0.000606,
+0.000606 and 0.333689. Extrapolation recovers the limiting readings to
+within two billionths there and at the minimizing axis. This tests signs and
+zeros, not the post-crossing separation hypothesis. To avoid polar divisions
+in the code, Newton iteration solves for $`z/(l-z)`$ divided by its flat
+value $`(1+c)/(1-c)`$ in the ray notation, with the two Jacobi functions
+divided by their arguments and extended by continuity.
 
 **Large banks, then a spectral check.** These use the limiting cosine
 moments, not a million-mode wave solve. Group odd products, compute the

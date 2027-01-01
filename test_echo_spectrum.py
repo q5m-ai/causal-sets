@@ -6,7 +6,8 @@ import unittest
 import numpy as np
 
 from echo_spectrum import (band_prices, echo_matrices, frequency_scan, limiting_readings,
-                           price_areas, thin_echoes, wave_density, wave_readings)
+                           price_areas, rotated_wave_readings, thin_echoes, wave_density,
+                           wave_readings)
 from signal_twins import tensor_prices
 
 
@@ -58,6 +59,24 @@ class EchoSpectrumTests(unittest.TestCase):
                 prices = band_prices((expected[0], *readings), 3)
                 np.testing.assert_allclose(prices, band_prices(expected, 3), atol=5e-8, rtol=0)
 
+    def test_rotated_wave_blind_spots(self):
+        # Numerical paths and first-pair centers, not a sampled spacetime
+        # history. The diagonal misses A and B. The second axis minimizes
+        # the sum of squares. Both signs occur away from the coordinate axes.
+        directions = [np.sqrt([1/3]*3), np.sqrt([0, 2/5, 3/5]),
+                      np.sqrt([.6, .3, .1])*[-1, 1, 1]]
+        estimates = []
+        for axis in directions:
+            a, b, c = (rotated_wave_readings(t, axis) for t in (.2, .1, .05))
+            result = (a-20*b+64*c)/45
+            estimates.append(result)
+            x, y, z = axis
+            expected = [(y*y-x*x)/2, (z*z-y*y)/2, x*y]
+            np.testing.assert_allclose(result, expected, rtol=0, atol=2e-9)
+            self.assertGreaterEqual(result @ result, .05-2e-9)
+        np.testing.assert_allclose(estimates[0], [0, 0, 1/3], atol=2e-9)
+        self.assertAlmostEqual(estimates[1] @ estimates[1], 1/20, delta=2e-9)
+
     def test_bank_from_blocks(self):
         scores = np.array([-.3, 0., .8, .8, -.1, .3, -.85, -.4])
         knots = np.unique(abs(scores))
@@ -93,7 +112,8 @@ class EchoSpectrumTests(unittest.TestCase):
 
     def test_domains(self):
         for f, args in ((wave_density, (0,)), (wave_density, (.1, 'bad')),
-                        (wave_readings, (1.1,)), (echo_matrices, ([[1, 1]],)),
+                        (wave_density, (.1, [1, 1, 1])), (wave_readings, (1.1,)),
+                        (echo_matrices, ([[1, 1]],)),
                         (thin_echoes, ([[0, 1]], [], .1, None)),
                         (limiting_readings, (1, 0.)), (price_areas, ([math.nan],)),
                         (band_prices, (None, -1))):

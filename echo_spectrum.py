@@ -49,57 +49,75 @@ def echo_matrices(intervals):
     return tuple((direct+sign*through)/(2*len(a)) for sign in (1, -1))
 
 
+def _ray_ratio(span, x, y, c):
+    """Exact compensated delay density, including the two polar limits.
+
+    Use z/(span-z) divided by its flat value as the Newton variable r.
+    With a=(1+c)/2 and den=1-a+a*r the two spans as fractions of the
+    whole are a*r/den and (1-a)/den. Factor out both Jacobi arguments
+    to avoid dividing by 1+c or 1-c at nearly longitudinal rays.
+    """
+    a = np.clip((1+c)/2, 0, 1)
+    f = np.divide(x*x, x*x+y*y, out=np.full_like(x, .5), where=x*x+y*y > 0)
+
+    def jacobi(t):
+        return np.stack([np.divide(fn(t), t, out=np.ones_like(t), where=t != 0)
+                         for fn in (np.sinh, np.sin)])
+
+    def mix(pair):
+        return f*pair[0]+(1-f)*pair[1]
+
+    end = jacobi(span)
+    r = 1.
+    for _ in range(8):
+        den = 1-a+a*r
+        left, right = jacobi(span*a*r/den), jacobi(span*(1-a)/den)
+        residual = 1-r*mix(left*end/right)
+        slope = mix((end/right)**2)
+        step = residual/slope
+        if np.max(np.abs(step), initial=0) < 4e-15:
+            break
+        r = r+step
+    else:
+        raise ArithmeticError('light-path solve did not converge')
+    # dz/d(span) divided by a, from implicit differentiation in §6.
+    derivative = (1-a+a*r*r*mix((left/right)**2))/(den**2*slope)
+    return (r/den)**2*left.prod(axis=0)*derivative
+
+
 def wave_density(delay, axis='x', angular=8):
     """Inverse-square compensated echo density relative to flat space.
 
     Constant-profile vacuum patch H = +1, transverse eigenvalues +1,-1.
-    Average both 60-degree caps (or the full sky). The azimuth grid uses
-    midpoints. No curvature expansion is used in solving the light paths.
+    Average both 60-degree caps about a unit direction (or the full sky).
+    No curvature expansion is used in solving the light paths.
     """
     d = np.asarray(delay, dtype=float)
-    if (not np.all((0 < d) & (d <= 1)) or not isinstance(angular, int)
-            or angular < 3 or axis not in ('x', 'y', 'z', 'sky')):
-        raise ValueError('use delays in (0,1], axis x/y/z/sky and angular order >= 3')
+    if not np.all((0 < d) & (d <= 1)) or not isinstance(angular, int) or angular < 3:
+        raise ValueError('use delays in (0,1] and angular order >= 3')
+    sky = isinstance(axis, str) and axis == 'sky'
+    if isinstance(axis, str):
+        index = {'x': 0, 'y': 1, 'z': 2, 'sky': 2}.get(axis)
+        if index is None:
+            raise ValueError('expected x, y, z, sky or a unit vector')
+        axis = np.eye(3)[index]
+    e = np.asarray(axis, dtype=float)
+    if e.shape != (3,) or not math.isclose(e @ e, 1, rel_tol=1e-12):
+        raise ValueError('expected a unit vector')
+    u = np.cross(e, np.eye(3)[np.argmin(abs(e))])
+    u /= np.linalg.norm(u)
+    v = np.cross(e, u)
     nodes, weights = roots_legendre(angular)
-    # A reflected transverse cap gives the same reading. Along z (the wave
-    # axis), average the two caps explicitly instead of assuming equality.
-    polar = (3+nodes)/4
-    if axis == 'z':
-        polar = np.r_[polar, -polar]
-        weights = np.r_[weights, weights]/2
-    if axis == 'sky':
-        polar = nodes
+    polar = nodes if sky else (3+nodes)/4
     azimuth = (np.arange(4*angular)+.5)*math.pi/(2*angular)
     radius = np.sqrt(1-polar[:, None]**2)
-    along = np.broadcast_to(polar[:, None], (len(polar), len(azimuth)))
-    first, second = radius*np.cos(azimuth), radius*np.sin(azimuth)
-    if axis in ('z', 'sky'):
-        x, y, c = first, second, along
-    else:
-        x, y, c = (along, first, second) if axis == 'x' else (first, along, second)
-    c = c.ravel()
-    ratios = (np.array([x.ravel(), y.ravel()])/(1+c))**2
+    rays = (np.outer(polar, e)[:, None, :] + radius[..., None]*
+            (np.outer(np.cos(azimuth), u)+np.outer(np.sin(azimuth), v)))
+    x, y, c = rays.reshape(-1, 3).T
     span = d[..., None]/math.sqrt(2)
-    ratios = ratios.reshape((2,)+(1,)*d.ndim+(-1,))
-
-    def jacobi(t):
-        return np.stack((np.sinh(t), np.sin(t)))
-
-    # Solve the returning null condition, starting with the flat ray.
-    end = jacobi(span)
-    cut = span*(1+c)/2
-    for _ in range(8):
-        left, right = jacobi(cut), jacobi(span-cut)
-        residual = span - (ratios*left*end/right).sum(axis=0)
-        slope = (ratios*(end/right)**2).sum(axis=0)
-        step = residual/slope
-        if np.max(np.abs(step/span), initial=0) < 4e-15:
-            break
-        cut += step
-    else:
-        raise ArithmeticError('light-path solve did not converge')
-    derivative = (1+(ratios*(left/right)**2).sum(axis=0))/slope
-    density = 8*left.prod(axis=0)*derivative/(span**2*(1+c)**3)
+    density = _ray_ratio(span, x, y, c)
+    if not sky:
+        density = (density+_ray_ratio(span, -x, -y, -c))/2
     return density @ np.repeat(weights/(2*len(azimuth)), len(azimuth))
 
 
@@ -137,6 +155,13 @@ def wave_readings(duration, axis='x', order=24, angular=8):
     center = (math.pi**4*p**2/8)*((plus+minus)/(2*flat)-1)/duration**2
     split = (math.pi**4*p**4/256)*((plus-minus)/flat)/duration**2
     return p, center, split
+
+
+def rotated_wave_readings(duration, direction):
+    """First-pair tidal estimates for three rotations, not a branching solution."""
+    x, y, z = direction
+    rotated = [(x, y, z), (y, z, x), ((x-y)/math.sqrt(2), (x+y)/math.sqrt(2), z)]
+    return np.array([-32*wave_readings(duration, e)[1][0]/5 for e in rotated])
 
 
 def limiting_readings(limit, tide):
@@ -204,6 +229,10 @@ if __name__ == '__main__':
         for duration in (.4, .2, .1):
             p, a, b = wave_readings(duration, axis)
             print(f'{axis:3s}  T={duration}  center={a[0]: .8f}  split={b[0]: .8f}  tide={-32*a[0]/5: .8f}')
+    diagonal = np.ones(3)/math.sqrt(3)
+    print('Three rotations viewed along the diagonal; not a history of collapse')
+    for duration in (.4, .2, .1):
+        print(f'T={duration}', rotated_wave_readings(duration, diagonal))
     print('Small-window theory for the x axis; not a finite sprinkling')
     print('   band    doublets    exact price   average price     ratio')
     for k in (4, 6, 8, 10, 11, 12):
