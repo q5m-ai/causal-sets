@@ -90,8 +90,7 @@ def tied_births(order, past):
     return _independent(ties, np.asarray(order).sum(axis=0))
 
 
-def flat_ties(n, seed):
-    """Return greedy pack size and certified independent size for one diamond."""
+def _flat_witness(n, seed):
     if type(n) is not int or n < 1:
         raise ValueError('expected a positive integer event count')
     points = _diamond(n, seed)
@@ -101,12 +100,61 @@ def flat_ties(n, seed):
     for start in range(0, len(ids), 128):
         block = ids[start:start+128]
         degrees.update(zip(block, _before(points, points[block]).sum(axis=0)))
-    return len(ties), len(_independent(ties, degrees))
+    return points, len(ties), _independent(ties, degrees)
+
+
+def flat_ties(n, seed):
+    """Return greedy pack size and certified independent size for one diamond."""
+    _, packed, ties = _flat_witness(n, seed)
+    return packed, len(ties)
+
+
+def _joint_mode(steps):
+    """Largest coefficient of the product of (1 + x^count y^bracket) factors."""
+    if len(steps) > 62:
+        raise ValueError('at most 62 binary choices for signed 64-bit counts')
+    table = np.ones((1, 1), dtype=np.int64)
+    for dn, db in steps:
+        # Translate the occupied rectangle; negative exponents need no special bins.
+        n, b = table.shape
+        updated = np.zeros((n+abs(dn), b+abs(db)), dtype=np.int64)
+        for i, j in ((max(0, -dn), max(0, -db)), (max(0, dn), max(0, db))):
+            updated[i:i+n, j:j+b] += table
+        table = updated
+    return int(table.max())
+
+
+def _choice_step(tie, costs):
+    # Going from the first minimum to its complement adds or removes each option.
+    signs = [1-2*((tie.minima[0] >> j) & 1) for j in range(3)]
+    return sum(signs), sum(s*costs[v] for s, v in zip(signs, tie.options))
+
+
+def flat_classes(n, seed):
+    """Largest equal-count, equal-action class in the sparse family of (B4).
+
+    Retain the earlier half, a subset of the options, and a common final tip.
+    The last increment is constant. Before it each option contributes its
+    own birth cost, computed on its full preceding suborder. At most 62 ties.
+    """
+    points, _, ties = _flat_witness(n, seed)
+    half = points[points[:, 0] < 0]
+    costs = {}
+    for tie in ties:
+        for v in tie.options:
+            past = half[_before(half, points[[v]])[:, 0]]
+            costs[v] = 1
+            for i in range(0, len(past), 128):
+                sizes = _before(past[i:i+128], past).sum(axis=1)
+                costs[v] += sum(WEIGHTS[k] for k in sizes if k < 4)
+    return _joint_mode([_choice_step(t, costs) for t in ties])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trials', type=int, default=1, help='samples per size (paper: 12)')
+    parser.add_argument('--classes', action='store_true',
+                        help='also count equal whole actions after retaining only the lower half')
     args = parser.parse_args()
     if args.trials < 1:
         parser.error('use at least one trial')
@@ -117,3 +165,6 @@ if __name__ == '__main__':
         total, certified = counts.sum(axis=0)
         print(f'{size:5d}    {total:5d}          {certified:5d}         {counts[:, 1].tolist()}',
               flush=True)
+        if args.classes:
+            print('  Largest classes:',
+                  [flat_classes(size, [20270103, size, i]) for i in range(args.trials)], flush=True)

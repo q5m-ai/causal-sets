@@ -2,6 +2,7 @@
 
 import itertools
 import math
+from collections import Counter
 import unittest
 
 import numpy as np
@@ -76,6 +77,27 @@ class TiedBirthTests(unittest.TestCase):
             np.testing.assert_array_equal(diff, np.bincount(degrees[mask], minlength=512))
             signatures.add(tuple(histogram(new)))
         self.assertEqual(len(signatures), 8)
+
+    def test_realizable_whole_actions(self):
+        seed = [20270103, 512, 0]
+        points = _diamond(512, seed)
+        order = _before(points, points)
+        base = points[:, 0] < 0
+        ties = choices.tied_births(order, base)
+        outcomes = Counter()
+        for settings in itertools.product(*(tie.minima for tie in ties)):
+            chosen = toggle(base, ties, settings)
+            kept = order[np.ix_(chosen, chosen)]
+            final = append(kept, np.ones(len(kept), dtype=bool))
+            outcomes[len(final), direct(final)] += 1
+        self.assertEqual(choices.flat_classes(512, seed), max(outcomes.values()))
+        self.assertEqual(choices.flat_classes(2048, [20270103, 2048, 2]), 2)
+        steps = [(3, -7), (1, -1), (-1, 1), (-3, 7), (1, 0)]
+        totals = Counter(tuple(np.asarray(mask) @ steps)
+                         for mask in itertools.product(range(2), repeat=len(steps)))
+        self.assertEqual(choices._joint_mode(steps), max(totals.values()))
+        with self.assertRaises(ValueError):
+            choices._joint_mode([(1, 1)]*63)
 
     def test_mod_two_certificate_can_reject_dependent_triples(self):
         ties = [choices.Tie((i, i+1, i+2), (0, 1, 1, 1, 1, 1, 1, 0))
