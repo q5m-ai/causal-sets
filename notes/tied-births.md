@@ -15,7 +15,12 @@ enumerated that many orders. Section 2 gives a short, checkable certificate.
 not all possible births. Each adds one event to the *same* finite causal
 set. They are legal as orders, not necessarily placements of one point in
 the same continuum geometry. We do not assume that nature minimizes an
-action. No Lean, independent review or claim of priority.
+action. [Section 6](#6-what-is-possible-in-one-fixed-spacetime) shows
+that **none** of the tested births on the full 32,768-point embeddings
+are possible as placements. But with just the earlier half fixed we still
+get at least **1,912 distinct realizable continuations** per example with
+one common count and exactly equal whole actions, not merely equal changes.
+No Lean, independent review or claim of priority.
 
 ## 1. A decision that cannot be changed one switch at a time
 
@@ -273,3 +278,86 @@ whole action and checks eight distinct histograms. Larger counts rely on
 the disjointness and rank proof. These are lower bounds from selected
 subfamilies; neither a measurement of entropy nor evidence that spacetime
 evolves by minimizing this score.
+
+## 6. What is possible in one fixed spacetime?
+
+**All the old positions fixed.** In the waist experiments, y must be after
+*every* sampled event below time zero but after only minimal events on the
+other side. This is legal as a partial order. There is a simple geometric
+obstruction to realizing it. Use the six spatial positions V on the positive
+and negative coordinate axes at radius 0.75. Put
+
+```math
+ \eta=\max_V\min_{p\in J}(|X_p-V|-t_p),\qquad
+ b_*=0.75/\sqrt3-\eta.
+```
+
+If y follows J then $`t_y\ge\max_V|X_y-V|-\eta\ge |X_y|+b_*`$ by the
+triangle inequality and projection onto the direction of $`X_y`$ (at the
+origin use the radius directly). In particular y must follow **all**
+points above the cut with $`t+|X|\lt b_*`$. Even one related pair in this
+set rules out every proposed mask since the later point is not minimal.
+This works even for a proposed y outside the original diamond. Almost
+surely in a growing iid sequence $`\eta\to0`$ and such pairs occur. In
+all 12 largest samples $`b_*>0.30`$ and there were at least 250 such pairs.
+To reproduce the numerical check:
+
+```python
+import numpy as np
+from scipy.spatial.distance import cdist
+from causal_forks import _before, _diamond
+
+for j in range(12):
+    p = _diamond(32768, [20270103, 32768, j])
+    a, b = p[p[:, 0] < 0], p[p[:, 0] >= 0]
+    v = .75*np.vstack([np.eye(3), -np.eye(3)])
+    limit = .75/np.sqrt(3) - (cdist(v, a[:, 1:])-a[:, 0]).min(axis=1).max()
+    z = b[b[:, 0]+np.linalg.norm(b[:, 1:], axis=1) < limit]
+    print(j, limit, _before(z, z).sum())
+```
+
+This is a test **in the sampled embedding**. It does not exclude arbitrary
+re-embeddings of the order or different future metrics.
+
+**Only the earlier half fixed.** Now keep the entire earlier sample J and
+its positions. In the later half let just the selected options U occur,
+then add y above them and J. This is the other realization of (F2), with
+positive conditional Poisson support in the very same flat diamond, using
+small open neighborhoods and no other arrivals. It is a comparison across
+possible continuations, *not* the typical probability of these sparse
+outcomes. All minimizing settings of the m independent triples still give
+the same minimum **increment at y**. Before y, the orders $`J\cup U`$
+already have distinct predecessor-count histograms by the same binary
+columns: all switched points keep their old predecessors and no old counts
+change. Afterward y is the unique greatest element, so distinctness persists.
+
+Do these histories tie in *whole* action? Individual arrivals before y
+also cost action. But the options are unrelated. By (F1) their contributions
+before y are additive, with each absolute increment at most $`1+16N`$.
+Across all settings the range of their sum has length at most
+$`3m(1+16N)`$ (each term can be present or absent), and $`|U|`$ takes at
+most $`3m+1`$ values. By pigeonhole at least
+
+```math
+ d=\left\lceil\frac{2^m}{(3m+1)(3m(1+16N)+1)}\right\rceil
+ \qquad\text{(B4)}
+```
+
+of the distinct histories have **one and the same event count and integer
+bracket before and after the final arrival**, comparing like stages across
+histories. The earlier action is held fixed here, not minimized. Restrict
+to 44 independent triples (freeze any others at one minimum, adding only
+a constant offset to both ranges). At N = 32,768 this gives 1,912. For the
+packing in §3 the loss in the exponent is only logarithmic. This is not
+just relabelling and it is not a count of different vacuum metrics.
+
+The arithmetic bound survives this restriction if the joint table must
+recognize the selected count, earlier bracket **and** minimizing last
+increment, returning zero outside that class. On the three columns retain
+just the strings of the tied histories in this class after the same local
+bit flips. The indicator there is a common diagonal of their cardinality:
+unequal strings cannot minimize. Use (B3) with m replaced by the binary
+log of that cardinality and errors measured relative to this indicator.
+Coordinate restrictions cannot increase absolute error or spoil entrywise
+divisibility. This does **not** apply if the rule is free to give arbitrary
+answers outside a promised input set.

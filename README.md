@@ -632,8 +632,11 @@ one fixed embedding. Neither draft derives physical transition probabilities.
 [The same action, different next events](notes/tied-births.md) finds families
 of legal births with exponentially many tied minima of the original score.
 A parity check certifies that the resulting orders differ even without labels.
-The minima are **restricted to the tested decisions**, not global. The note
-separates an elementary proof of the ordinary tensor bound from the stronger
+The minima are **restricted to the tested decisions**, not global. On the
+largest samples those single births cannot be placed in the fixed embedding.
+Keeping the earlier half fixed instead leaves many realizable continuations
+with equal event counts and whole actions. The note separates an elementary
+proof of the ordinary tensor bound from the stronger
 arithmetic test allowing simultaneous numerical and divisibility errors.
 
 ```sh
