@@ -19,9 +19,11 @@ try {
     assert.match(await at('.results').first().innerText(), /510 \/ 512/);
     assert.match(await at('#crossing').innerText(), /local wave calculation/);
     assert.equal(await at('#budget').innerText(), '1.67 billion – 8.06 billion');
+    assert.match(await at('#echoes').innerText(), /Three random times/);
+    assert.match(await at('#echoes').innerText(), /22\.74%/);
     if (javaScriptEnabled) {
       await at('#scan').waitFor({state:'visible'});
-      assert.equal(await at('canvas').count(), 4);
+      assert.equal(await at('#experiment canvas').count(), 4);
       assert.match(await at('#report').innerText(), /4,096 dots each · 2 of 2 correct/);
       assert.deepEqual(await at('.topline strong').allTextContents(), ['4.01%', '10.15%']);
       await at('#count').selectOption('256');
@@ -53,8 +55,36 @@ try {
       assert.equal(await at('#missing').innerText(), '15');
       assert.equal(await at('#budget').innerText(), '455 trillion – 2.19 quadrillion');
       assert.equal(await at('#band').getAttribute('width'), '168');
+      assert.equal(await at('.globe canvas').count(), 3);
+      const axis = value => at(`#echo-axis button[value="${value}"]`);
+      const tides = () => at('#echo-reading').innerText();
+      assert.match(await tides(), /A 0 · B 0 · C \+0\.3333/);
+      assert.deepEqual(await at('.echo-cost td').allTextContents(), ['0','0','+0.0505','0','0','+0.0266']);
+      for (const [scale, ratio] of [[16,'52.61'],[64,'32.02'],[256,'27.66'],[1024,'24.04'],[2048,'23.40'],[4096,'22.96']]) {
+        await at('#echo-bank').selectOption(String(scale));
+        assert.equal(await at('#echo-ratio strong').innerText(), ratio+'%');
+      }
+      await axis('x').press('Enter');
+      assert.match(await tides(), /A −0\.5000 · B 0 · C 0/);
+      assert.equal(await at('.echo-cost td').first().innerText(), '−0.0839');
+      if (width < 600) await axis('y').tap();
+      else await axis('y').click();
+      assert.match(await tides(), /A \+0\.5000 · B −0\.5000 · C 0/);
+      await at('#turn').press('ArrowLeft');
+      assert.equal(await axis('y').getAttribute('aria-pressed'), 'false');
+      assert.match(await tides(), /C \+/);
+      await at('#tilt').press('End');
+      assert.match(await tides(), /A 0 · B \+0\.5000 · C 0/);
+      await axis('sky').click();
+      assert.ok(await at('#turn').isDisabled());
+      assert.match(await at('#echo-ratio').innerText(), /No ratio/);
+      assert.deepEqual(await at('.echo-cost td').allTextContents(), Array(6).fill('0'));
+      assert.equal(await at('.globe span:visible').count(), 0);
+      await axis('diagonal').click();
+      assert.ok(await at('#turn').isEnabled());
+      assert.match(await tides(), /A 0 · B 0 · C \+0\.3333/);
     } else {
-      for (const box of ['#experiment','#group-demo','#scan','#windows']) assert.ok(!await at(box).isVisible());
+      for (const box of ['#experiment','#group-demo','#scan','#windows','#echo-demo']) assert.ok(!await at(box).isVisible());
       assert.match(await at('main').innerText(), /81 times faster/);
     }
     await at('details').evaluateAll(nodes => nodes.forEach(d => d.open = true));

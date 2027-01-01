@@ -101,6 +101,31 @@ export function pairBudget(r) {
     upper:Math.ceil(Math.log(.5)/logA)};
 }
 
+// Three rotations of the same unit wave, not a history from collapse.
+export function echoTides(x, y, z) {
+  return [(y*y-x*x)/2, (z*z-y*y)/2, x*y];
+}
+
+// Unit-tide outputs of band_prices(limiting_readings(X*X, 1), X). In the
+// small-window limit, reversing the tide exchanges the two threshold sweeps
+// and scaling it stretches the threshold axis by the same factor.
+const echoBanks = new Map([
+  [16, [.151446321781239, .079668575742313]],
+  [64, [.203117695851435, .065031930091817]],
+  [256, [.085180437475586, .023564043296111]],
+  [1024, [.100474012613416, .024153163686103]],
+  [2048, [.108244044114276, .025327899176677]],
+  [4096, [.167732602397046, .038507282728422]],
+]);
+
+export function echoCosts(scale, tides) {
+  const bank = echoBanks.get(scale);
+  if (!bank) throw new RangeError('no sweep for that band');
+  const [strict, flexible] = bank;
+  return {gaps:bank.map(rate => tides.map(v => v*rate)),
+    ratio:tides.some(v => v !== 0) ? flexible/strict : null};
+}
+
 // Count products of the two odd one-direction inverse gains. Include both
 // orders off the diagonal. No primality test or character table is used.
 export function groups(limit) {

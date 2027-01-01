@@ -1,4 +1,4 @@
-import {sprinkle, modes, groups, prices, scan, pairBudget} from './twins-model.js';
+import {sprinkle, modes, groups, prices, scan, pairBudget, echoTides, echoCosts} from './twins-model.js';
 
 const byId = id => document.getElementById(id);
 const pct = x => `${(100*x).toFixed(2)}%`;
@@ -103,6 +103,79 @@ byId('profile').setAttribute('d', trace.join(' '));
 for (const el of byId('windows').children) el.addEventListener('click', () => showWave(Number(el.value)));
 showWave(1);
 byId('windows').hidden = false;
+
+// Map the upper hemisphere orthographically. The opposite ray gives the
+// same tide; the ring represents the axis of two caps, not a single ray.
+function drawSkies() {
+  const ctx = Array.from(document.querySelectorAll('.globe canvas'), c => c.getContext('2d'));
+  const size = ctx[0].canvas.width;
+  const maps = ctx.map(c => c.createImageData(size, size));
+  const warm = [255,153,117], cool = [117,245,209], dark = [10,20,38];
+  for (let i = 0; i < size*size; i++) {
+    const x = 2*((i%size)+.5)/size-1, y = 1-2*(Math.floor(i/size)+.5)/size;
+    if (x*x+y*y > 1) continue;
+    echoTides(x, y, Math.sqrt(1-x*x-y*y)).forEach((tide, k) => {
+      const rgb = tide < 0 ? warm : cool, weight = 2*Math.abs(tide);
+      const {data} = maps[k];
+      for (let j = 0; j < 3; j++) data[4*i+j] = dark[j]+weight*(rgb[j]-dark[j]);
+      data[4*i+3] = 255;
+    });
+  }
+  ctx.forEach((c, i) => c.putImageData(maps[i], 0, 0));
+}
+
+const turn = byId('turn'), tilt = byId('tilt'), bank = byId('echo-bank');
+const presets = {x:[0, 0], y:[90, 0], diagonal:[45, Math.asin(1/Math.sqrt(3))*180/Math.PI]};
+const echoButtons = byId('echo-axis').children;
+let aim = 'diagonal';
+function signed(value) {
+  if (value === 0) return '0';
+  const magnitude = Math.abs(value);
+  const number = magnitude < .0001 ? magnitude.toExponential(1) : magnitude.toFixed(4);
+  return (value > 0 ? '+' : '−') + number;
+}
+function showEchoes() {
+  const sky = aim === 'sky';
+  for (const el of echoButtons) el.setAttribute('aria-pressed', String(el.value === aim));
+  for (const slider of [turn, tilt]) {
+    slider.disabled = sky;
+    const label = sky ? '—' : `${slider.valueAsNumber.toFixed(1)}°`;
+    byId(slider.id+'-angle').textContent = label;
+    slider.setAttribute('aria-valuetext', label);
+  }
+  const az = turn.valueAsNumber*Math.PI/180, up = tilt.valueAsNumber*Math.PI/180;
+  const x = Math.cos(az)*Math.cos(up), y = Math.sin(az)*Math.cos(up);
+  for (const ring of document.querySelectorAll('.globe span')) {
+    ring.hidden = sky;
+    ring.style.left = `${50*(1+x)}%`;
+    ring.style.top = `${50*(1-y)}%`;
+  }
+  const tides = echoTides(x, y, Math.sin(up)).map(t => sky || Math.abs(t) < 1e-14 ? 0 : t);
+  byId('echo-reading').textContent = sky ? 'Sky average: all three leading signals cancel.' :
+    'Signed tide: '+tides.map((t,i) => 'ABC'[i]+' '+signed(t)).join(' · ');
+  const {gaps, ratio} = echoCosts(Number(bank.value), tides);
+  document.querySelectorAll('.echo-cost td').forEach((cell, i) => {
+    cell.textContent = signed(gaps[Math.floor(i/3)][i%3]);
+  });
+  const result = byId('echo-ratio');
+  result.textContent = ratio === null ? 'No ratio: both cost gaps are zero.' : 'Flexible ÷ strict · nonzero gaps';
+  if (ratio !== null) {
+    const value = document.createElement('strong');
+    value.textContent = pct(ratio);
+    result.prepend(value);
+  }
+}
+function setAim(value) {
+  aim = value;
+  if (presets[aim]) [turn.value, tilt.value] = presets[aim];
+  showEchoes();
+}
+for (const el of echoButtons) el.addEventListener('click', () => setAim(el.value));
+for (const slider of [turn, tilt]) slider.addEventListener('input', () => setAim('custom'));
+bank.addEventListener('change', showEchoes);
+drawSkies();
+setAim(aim);
+byId('echo-demo').hidden = false;
 
 // Defer the much larger continuum scan until after the finite experiment.
 function plotScan() {

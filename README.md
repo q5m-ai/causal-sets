@@ -598,6 +598,20 @@ plane wave gives an explicit pair signal smaller than every power of the
 size; it is **not** a collapse simulation. Run `.venv/bin/python horizon_orders.py`
 and see the [checks](test_horizon_orders.py).
 
+[The radar echo spectrum](notes/echo-spectrum.md) joins these questions in
+one **marked** 3+1D experiment. Send and return comparisons on a clock,
+with directional selection, give paired modes sensitive to signed vacuum
+tides. Conditional on the cited arithmetic and branching inputs, each
+arithmetic line carries the same tidal history up to a known multiplier.
+The frequencies themselves do not distinguish futures. For a specified pair,
+any two post-crossing times in the common interval leave a shared blind
+axis; almost every triple leaves none. This is about ideal signed amplitudes,
+not three individual echoes. The draft also predicts a limiting ratio of
+0.22741 between two processing-cost contrasts, not a fraction of gravitational
+energy. Run
+`OPENBLAS_NUM_THREADS=1 .venv/bin/python echo_spectrum.py --scan` and see the
+[optical and spectral checks](test_echo_spectrum.py).
+
 This direction does not yet propose a fundamental rule. See:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
@@ -637,7 +651,9 @@ compares the detected frequencies with independent readings from Reciprocity.
 In [Signal twins](site/twins.html), switch between 256 and 4,096 dots and
 select **Sprinkle again**. The first experiment uses only the sampled order
 to measure the gap. The arithmetic panels below use the continuum formulas,
-not a fit to those dots. Serve over HTTP for the interactive controls.
+not a fit to those dots. At [Radar echoes](site/twins.html#echoes), try to
+find a common blind axis in three rotations of a local vacuum wave and
+compare two tensor error rules. Serve over HTTP for the interactive controls.
 
 ## Evidence and claim discipline
 
