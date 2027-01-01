@@ -647,6 +647,9 @@ into three parts and report only their relations to that event. Of the
 eight ways to combine the reports, only the original two are possible.
 The draft gives a typical-sample argument for large families like this,
 plus separate bounds on recognizing consistency and sampling the joint law.
+It also proposes a local transfer to regular vacuum crossings: the same old
+sample can be used for a fixed finite list of branches. The tied orders are
+within each metric; the argument does not select a metric.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python birth_choices.py --trials 12 --classes

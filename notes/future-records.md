@@ -25,8 +25,11 @@ is determined by its gravitational action?
 
 The earlier [tied minima](tied-births.md) were restricted choices, and the
 realizable version used very sparse futures. Neither restriction is made
-here. These are different finite histories **in the same flat metric**, not
-different vacuum solutions. Numerical checks below are finite tests, not
+here. Sections 1–6 compare finite histories **in the same flat metric**.
+[Section 7](#7-at-a-regular-vacuum-crossing) transfers the argument to a
+small laboratory at a regular horizon crossing, within each of finitely
+many smooth futures and for their mixture. Even there the multiplicity is
+of orders, not of vacuum solutions. Numerical checks are finite tests, not
 verification of the asymptotic arguments. No Lean, independent review or
 claim of priority.
 
@@ -94,7 +97,11 @@ second fixes every linear interval-count action. It even fixes the mean
 of any such action after independent uniform thinning of **the entire
 order**: given j interior events, conditional on retaining both ends the
 remaining number is binomial with j trials. This does not fix a realization
-of the thinning.
+of the thinning. Multiplying the reference probabilities by **any** positive
+function of this action leaves their conditional ratios at fixed H unchanged.
+Likewise an action-only phase is identical throughout a class. This says
+nothing about the relative weights of different classes or the typical H
+after reweighting.
 
 **Claim R1.** Put $`c=5\beta/3-a`$. If c is positive, for any fixed
 $`0\lt\epsilon\lt c`$, with probability tending to one there are at least
@@ -456,11 +463,17 @@ above a sample of 128 lower-half points found two positions for one new
 event. Both have 13 predecessors. The full interval histograms are
 **186, 26, 3, then zeros** in both cases; their original integer brackets
 are both 129. But the [lower-endpoint histograms](tied-births.md#2-proving-that-the-extensions-are-distinct-without-labels)
-differ. Of the eight ways to combine the three partial reports, both
-original triples are possible and **all six mixtures are impossible**.
+differ: in one case 11 of the 13 predecessors had no predecessors of
+their own and two had five each. In the other, ten had none and the
+remaining three had one, two and seven. Of the eight ways to combine the
+three partial reports, both original triples are possible and **all six
+mixtures are impossible**.
 This example was searched for, not a prevalence estimate. Unlike the
 [impossible single placements](tied-births.md#6-what-is-possible-in-one-fixed-spacetime),
-the new point need not follow the entire earlier sample.
+the new point need not follow the entire earlier sample. The regression
+recounts all intervals directly. A separate check using exact rational
+comparisons on the generated binary floating-point coordinates found the
+same counts and a contradiction on identifiable vertices in every mixture.
 
 **Two independent ordinary futures.** Take a waist cut and keep the old
 sample. Draw another upper half at the same new count. Mix part 1 from the
@@ -476,3 +489,147 @@ this diagnostic. Twelve trials per size give:
 
 These finite tests demonstrate the consistency check, not the asymptotic
 exponents, the typical equal-histogram claim or the arithmetic theorem.
+
+## 7. At a regular vacuum crossing
+
+Here is a local transfer argument. It needs a smooth crossing, not small
+curvature at a singularity. Apply it conditionally to **any fixed finite
+list** of the [common smooth patches](vacuum-continuations.md#3-why-the-reported-collapse-is-different)
+before arbitrary enlargement. The metrics agree on the old side. One can
+use the same old sample for all of them. We do not need equality of all
+their transverse derivatives, a change of tidal readings or a decoder for
+the branch. The sampling and counts in this section are **local** to the
+specified laboratory. Relations are ambient relations; the score counts
+only sampled events in the laboratory, not exterior events.
+
+**Claim R5.** There is a common sufficiently small **fixed** laboratory
+where the experiment below has the following properties, with probability
+tending to one. Use the **whole** interval histogram H. In each metric
+the observed order belongs to a family as in (R1) of size at least
+$`N^{N/8}`$. Each family keeps its own observed H and the common old
+positions. On the extracted lists the arithmetic bound (R3) holds with
+coefficient $`3/16`$ up to vanishing loss. The probability bound (R4) holds
+with coefficient $`1/8`$ up to vanishing loss, also for a mixture of these
+branches with a fixed prior independent of the old sample. For just the
+four action counts replace $`1/8`$ by $`9/8`$ and $`3/16`$ by $`27/16`$.
+These deliberately conservative constants have no invariant physical
+significance. No claim of matching H **between** metrics is required.
+
+**Common laboratory.** Straighten the regular sheet in common coordinates
+with Minkowski metric at the crossing. In scaled coordinates put that point
+at $`(t_0,0)`$ and the sheet at $`t-X^1=t_0`$, earlier side below it. Use
+the **coordinate** diamond D of §1. Choose $`-1\lt t_0\lt0`$ to leave
+three quarters of its flat volume on the new side, by continuity and
+reflection. Sample $`m=\lfloor3N/4\rfloor`$ new points and the remaining
+points on the old side independently by normalized physical volume in
+each region. This conditions on both counts, not a claim about their
+unconditional probabilities. The sheet is one-way, so P is an ideal.
+
+Choose a larger common chart with no exterior causal shortcuts as in
+[the crossing argument](horizon-orders.md#2-order-resolution-at-a-smooth-crossing).
+After dividing lengths by the scale, the metrics on fixed larger boxes are
+smoothly close to Minkowski as the scale decreases. Use larger convex
+normal neighborhoods encompassing the comparison geodesics. This is
+possible by the inverse function theorem for the exponential maps on a
+small original chart and strong causality, taking the minimum size over
+the finite list. The coordinate diamond itself need **not** be causally
+convex. Use a fixed compact B in the interior of the new region with
+relative physical volume greater than 0.995 in each metric; choose it
+first for the flat limit with strict slack, then shrink the laboratory.
+
+Every y in B has an exposed past null patch inside P in the flat limit.
+Old interior points near the lower tip precede y. Old interior points near
+the rim point $`(0,1,0,0)`$ are outside its causal past: the rim point is
+null to the upper tip and y strictly precedes that tip. The old region is
+convex in these coordinates, hence contains an open patch of the separating
+cone. Work on finitely many smaller patches by compactness. They persist
+under the smooth perturbation. We give the estimates needed at **arbitrarily
+small** witness scales below: a fixed small metric error compared with
+flat inequalities of size h would not suffice.
+
+**Moving the two witnesses.** In orthonormal normal coordinates based at
+the later tip y write an old point as
+$`\exp_y(-R,(R-d)n)`$. Use signed squared geodesic separation, negative
+for timelike. At zero offset, the derivative of this separation with respect
+to changing y to z while holding the old point fixed is
+$`2R\,g_y((1,-n),z-y)`$ to first order, expressing the variation in the
+y-frame. This is the geodesic first variation formula. As in §3 the open
+cap of covectors separates all displacement directions with a uniform
+margin. Swap tips for the other sign. The quadratic remainder is uniform;
+small offsets change the separation by at most a constant times their size.
+This gives the required exclusion from the second past for nearby tips.
+For separated pairs use the open differences in the flat limit and a
+finite cover, shrinking the laboratory again if needed.
+
+At the same direction the squared separation between the earlier and later
+witnesses, at radii $`R_1>R_2`$ with fixed gap, has expansion
+
+```math
+ -2(R_1-R_2)(d_1-d_2)+O(d_1^2+d_2^2).
+```
+
+Indeed they lie on the same null geodesic at zero offset. First variation
+there pairs the radial tangent with each endpoint perturbation, exactly as
+in flat space by the Gauss lemma for the exponential map. Angular first
+derivatives vanish there by the same lemma, so the additional Taylor cost
+is bounded by a constant times squared angle plus squared offsets. Normal
+coordinate densities are bounded above and below. Thus the angular cells,
+volumes, strict margins and polynomial net proof of §3 work without any
+scale-dependent choice of laboratory.
+
+**Old relabellings.** In §2 replace p by the relative volume of the strict
+past within the old laboratory. This is continuous by the zero volume of
+null boundaries and increases strictly from an interior point along any
+nonconstant causal segment in the chart: there is an open part of its
+neighborhood outside its past but inside the later past. This supplies
+both the separated-pair gap and distinct rank bins. Use the same normal
+coordinates now based at x for the strips. Densities stay comparable,
+so the membership probabilities remain bounded away from zero and one.
+The first variation argument applies here too. For a separated competitor
+not above x with uniform slack, choose the strips sufficiently near x.
+
+For clarity, the dirty-patch estimate needs a thin-interval bound. Take
+the auxiliary endpoint in x-normal coordinates at $`(-R-Cu,Rn)`$ for a
+sufficiently large fixed C; it precedes the whole radial range by uniform
+cone bounds. A point $`(-v,Z)`$ between it and x has
+$`0\le v\le R+Cu`$, $`|Z|\le v`$. Write $`s=v-n\cdot Z`$. Then
+
+```math
+ 2(R-v)s+c|Z-vn|^2\le C' u. \qquad\text{(R6)}
+```
+
+To see this, replace the auxiliary endpoint by $`(-R,Rn)`$ at a cost
+$`O(u)`$ in signed squared separation. Expand in Z about $`vn`$. The
+constant term is zero, the linear term is the displayed one by first
+variation along the generator, and the spatial Hessian is uniformly
+positive by smooth closeness to flat on the larger charts, including at
+the diagonal. The normal time is temporal there. It follows that
+$`|Z-vn|=O(\sqrt u)`$ and, for $`v\lt R`$,
+$`s\le C''u/(R-v)`$. Transverse area is $`O(u)`$ and the longitudinal
+width at most $`O(\sqrt u)`$, improved by the latter inequality. Integrating
+in v gives volume $`O(u^2\log(1/u))`$, which adds only logarithms to the
+dirty-patch union bound. In two angularly separated patches the first
+bound forces $`v=O(\sqrt u)`$, then $`s=O(u)`$ in both since R is bounded
+away from zero. This gives $`v=O(u)`$ as before. Thus the rigidity argument
+survives on the requisite old compact sets.
+
+**Rates and mixture.** Take $`\eta=1/120`$ in §3. With high probability
+at most $`N/100`$ of the new points lie outside B. In (R2) take
+$`k=m-2\lceil N/100\rceil`$. The negative exponent in units of
+$`N\log N`$ tends in the bound to
+$`(73/100)(79/30)-3/4>9/8`$. Subtracting the histogram cost leaves strict
+slack above $`1/8`$. Apply §§4–5. The same old sample works for the finite
+list by a union bound, without identifying the sets of tied alternatives
+across branches.
+
+For a mixture, the posterior mass of branches for which the conditional
+estimates fail tends to zero in probability by averaging over H. If a
+model has overlap bounded below with the conditional mixture, it must
+then have overlap bounded below with at least one good component: overlap
+with a sum of positive measures is at most the sum of the overlaps, and
+there are only finitely many components. Apply (R4) to that component.
+For the Boolean test, observed triples still supply ones and inconsistent
+mixtures of reports are impossible in **any** branch. No assertion about
+an atomless prior follows by this finite-list argument. The conclusion
+concerns the consistency of histories through a regular crossing, not
+which vacuum metric, if any, is realized.
