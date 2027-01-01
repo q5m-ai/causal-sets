@@ -612,6 +612,29 @@ energy. Run
 `OPENBLAS_NUM_THREADS=1 .venv/bin/python echo_spectrum.py --scan` and see the
 [optical and spectral checks](test_echo_spectrum.py).
 
+[Which vacuum futures can share one discrete past?](notes/vacuum-continuations.md)
+moves from detecting a future to asking whether it is admissible. In an
+ideal infinite plane wave, focusing can make even one more event impossible:
+there would be infinitely many old events between two events. Under the
+cited collapse estimates the shrinking end instead has finite volume, so the
+same sprinkled past works for all the smooth patch continuations considered.
+This does not choose one. An arithmetic tensor bound constrains rules that
+make separate regions share a new random choice through pairwise variables.
+
+[What can a new event depend on?](notes/causal-forks.md) returns to the
+**original discrete 4D BDG action**. With the past fixed it adds across
+unrelated future pieces, but a shared successor can introduce a genuine
+three-way interaction. The draft derives a sharp leading pair-index budget
+for an action sign test and exhibits many simultaneous triples on ordinary
+unmarked diamond orders. Legal births are not necessarily placements in
+one fixed embedding. Neither draft derives physical transition probabilities.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python causal_forks.py --trials 12
+OPENBLAS_NUM_THREADS=1 .venv/bin/python vacuum_continuations.py
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_causal_forks test_vacuum_continuations
+```
+
 This direction does not yet propose a fundamental rule. See:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
