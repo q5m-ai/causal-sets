@@ -588,6 +588,16 @@ about 3+1D. Run `OPENBLAS_NUM_THREADS=1 .venv/bin/python signal_twins.py --trial
 for the numerical checks, including independent fixed-count sprinklings.
 Neither this draft nor the external proofs have been verified here in Lean.
 
+[Two futures of the same past](notes/horizon-orders.md) takes a different
+3+1D input: the recently reported smooth vacuum continuations across a
+Cauchy horizon. Conditional on that construction, a specified pair becomes
+distinguishable from the full order at fixed diamond size, yet even a
+polynomial increase in event count cannot compensate for zooming in on the
+crossing. The draft relates this to two arithmetic tensor costs. A separate
+plane wave gives an explicit pair signal smaller than every power of the
+size; it is **not** a collapse simulation. Run `.venv/bin/python horizon_orders.py`
+and see the [checks](test_horizon_orders.py).
+
 This direction does not yet propose a fundamental rule. See:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
