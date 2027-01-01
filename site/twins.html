@@ -47,7 +47,7 @@
         <div>256 dots<strong>318 / 512</strong>correct · 62.1%</div>
         <div>4,096 dots<strong>510 / 512</strong>correct · 99.6%</div>
       </div>
-      <p>This is a simulation of <strong>two specific models</strong>, not a test on the real universe. The 6% cutoff is a choice, not a law of physics.</p>
+      <p>This is a simulation of <strong>two specific models</strong>, not a test on the real universe. The 6% cutoff is a choice, not a law of physics. For a different test in three space dimensions, <a href="#crossing">jump to the cosmic censorship question</a>.</p>
       <details>
         <summary>How can the computer do this without coordinates?</summary>
         <p>Each event receives the sum of the inputs from its past. We find the patterns that give the strongest outputs for the same input strength. The twins are the second and third strongest. We skip the strongest, which has no partner.</p>
@@ -93,7 +93,65 @@
         <p>The browser counts the odd products, calculates the rates from the two cosine integrals and scans a smooth window over inverse strength. The reference rate for a pair at 1/p is 256/(πp)⁴. The first graph shows fast minus slow, weighted by log p and normalized by the square root of the window scale.</p>
         <p>The repeat graph gives each fast pair sign −1, each slow pair +1, and raises this sign to the repeat number. Its strongest frequency is measured by a windowed scan from 1 to 20, without a zero table. The arithmetic tensor curve gives a prediction for the full set of frequencies. The finite scan is a consistency check, not a proof.</p>
       </details>
-      <p class="scope">Written derivation awaiting review. Not independently verified or checked in Lean. <a href="https://github.com/q5m-ai/causal-sets/blob/4f31d1273e8c85c4f885fd1aefcc5a6be3474ab0/notes/signal-twins.md">Read the mathematics ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/4f31d1273e8c85c4f885fd1aefcc5a6be3474ab0/signal_twins.py">Reproduce the test ↗</a></p>
+      <p class="scope">Written derivation awaiting review. Not independently verified or checked in Lean. <a href="https://github.com/q5m-ai/causal-sets/blob/67786df813d8cf4981961b66102e01797bd40b10/notes/signal-twins.md">Read the mathematics ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/4f31d1273e8c85c4f885fd1aefcc5a6be3474ab0/signal_twins.py">Reproduce the test ↗</a></p>
+    </section>
+    <section id="crossing" aria-labelledby="futures">
+      <div class="eyebrow">Cosmic censorship · 3 space + 1 time · Conditional result</div>
+      <h2 id="futures">Can dots tell two futures apart?</h2>
+      <p>A <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-390">recent series on gravitational collapse</a> reports something surprising. In its first paper the same past allows many different futures. At a smooth crossing called a <strong>Cauchy horizon</strong>, the past stops deciding which future comes next.</p>
+      <p>Imagine a small diamond that straddles the crossing. You’re given only the list of which dots can influence which others. If the reported construction holds, our draft predicts two very different outcomes for a chosen pair of futures:</p>
+      <div class="results">
+        <div><strong>Stay put</strong>Keep the diamond the same size. With enough dots, you can tell which future you’re in almost every time.</div>
+        <div><strong>Keep zooming in</strong>Halve the duration again and again. Even multiplying the dot count by a million each time, you eventually do no better than guessing.</div>
+      </div>
+      <p>This is a limit on <strong>any test using just those relationships</strong>. The futures differ, but near the crossing their differences shrink faster than any power of the duration.</p>
+      <details>
+        <summary>Is there one dot count that works for every pair of futures?</summary>
+        <p>No. Pick any limit on the number of dots. In the reported family we can find infinitely many different futures that give exactly the same probabilities for every possible order up to that limit. Raise the limit and the group of matching futures can change.</p>
+      </details>
+      <details>
+        <summary>Is this the same as seeing out of a black hole?</summary>
+        <p>No. An event horizon concerns whether light can escape to infinity. The sixth paper describes changing a late pulse while leaving the neighborhood of the falling emitters unchanged. In one case their light can still escape. In another it can’t. Even perfect information inside a small shared neighborhood can’t decide that global question.</p>
+      </details>
+      <h3>A wave you can almost miss</h3>
+      <p>Try a separate example in empty spacetime. One version stays flat. In the other, a gravitational wave begins very gently. Pick two dots at random and ask: can one influence the other? In the flat version the chance is exactly 10%. Zoom in on the wave’s arrival to see how small the difference gets.</p>
+      <figure>
+        <div class="panel">
+          <div class="toolbar"><strong>Size of the sampling window</strong>
+            <div id="windows" role="group" aria-label="Window size" hidden>
+              <button type="button" value="1" aria-pressed="true">Full</button>
+              <button type="button" value="0.75" aria-pressed="false">¾</button>
+              <button type="button" value="0.5" aria-pressed="false">½</button>
+            </div>
+          </div>
+          <div class="wave">
+            <div>
+              <svg viewBox="0 0 360 154" role="img" aria-labelledby="wave-title wave-desc">
+                <title id="wave-title">A smooth wavefront</title>
+                <desc id="wave-desc">The wave is zero before the center. It starts so gently that it agrees with flat space to every derivative at the center. The shaded region is the selected window.</desc>
+                <rect id="band" x="12" y="8" width="336" height="115" fill="#17384c" stroke="#72ddff" rx="3"/>
+                <path d="M180 8V123" stroke="#bdd0ea" stroke-dasharray="3 4"/>
+                <path d="M12 110H348" stroke="#72ddff" stroke-width="2"/>
+                <path id="profile" d="M12 110H180 C208 110 208 110 222 105.5 C253 92 287 55 348 20" fill="none" stroke="#ff9975" stroke-width="3"/>
+                <g fill="#d0e1f6" font-size="13"><text x="12" y="143">Before</text><text x="180" y="143" text-anchor="middle">Wave arrives</text><text x="348" y="143" text-anchor="end">After</text></g>
+              </svg>
+              <div class="wave-key">Wave strength along a light coordinate · shaded window</div>
+            </div>
+            <div class="wave-count" role="status">
+              <strong id="missing">7,868</strong> fewer related pairs per billion, on average
+              <span>Estimated range of independent pairs needed to guess correctly 75% of the time:</span>
+              <b id="budget">1.67 billion – 8.06 billion</b>
+            </div>
+          </div>
+        </div>
+        <figcaption>This is a local wave calculation, not a simulation of collapse. At half size the expected difference falls to just 15 pairs per billion. We count fresh pairs, not overlapping pairs from one large sample.</figcaption>
+      </figure>
+      <details>
+        <summary>What went into these bounds?</summary>
+        <p>The comparison uses equally likely models. We calculated the two-dot probabilities from the light cones of a vacuum plane wave. The range brackets the trial count for the best test using only those yes/no answers. It does not predict the cost of using every relationship between many dots.</p>
+        <p>Arithmetic tensor geometry gives a different way to read this statistical separation: from the cost of composing transformations that keep the two answer groups separate. It does not cause the wave or prove the collapse result.</p>
+      </details>
+      <p class="scope">Conditional research draft. We have not independently verified the collapse papers. <a href="https://github.com/q5m-ai/causal-sets/blob/67786df813d8cf4981961b66102e01797bd40b10/notes/horizon-orders.md">Read the argument ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/f30efca421a9576ce941c846b7173b64c1d5ca7a/horizon_orders.py">Reproduce the wave calculation ↗</a></p>
     </section>
   </main>
   <footer class="sitefoot wrap"><span>Causal Sets · An interactive research guide</span><span class="right"><a href="index.html">Home</a><a href="https://github.com/q5m-ai/causal-sets">GitHub ↗</a></span></footer>

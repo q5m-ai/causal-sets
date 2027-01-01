@@ -16,7 +16,9 @@ try {
     await page.goto(site.href);
     await at('#research a[href="twins.html"]').click();
     await fits();
-    assert.match(await at('.results').innerText(), /510 \/ 512/);
+    assert.match(await at('.results').first().innerText(), /510 \/ 512/);
+    assert.match(await at('#crossing').innerText(), /local wave calculation/);
+    assert.equal(await at('#budget').innerText(), '1.67 billion – 8.06 billion');
     if (javaScriptEnabled) {
       await at('#scan').waitFor({state:'visible'});
       assert.equal(await at('canvas').count(), 4);
@@ -44,8 +46,15 @@ try {
       assert.match(await at('#reading').innerText(), /6\.02117/);
       await at('#toggle').click();
       assert.equal(await at('#curve').getAttribute('d'), trace);
+      await at('#windows button[value="0.75"]').click();
+      assert.equal(await at('#missing').innerText(), '728');
+      assert.equal(await at('#budget').innerText(), '195 billion – 942 billion');
+      await at('#windows button[value="0.5"]').press('Enter');
+      assert.equal(await at('#missing').innerText(), '15');
+      assert.equal(await at('#budget').innerText(), '455 trillion – 2.19 quadrillion');
+      assert.equal(await at('#band').getAttribute('width'), '168');
     } else {
-      for (const box of ['#experiment','#group-demo','#scan']) assert.ok(!await at(box).isVisible());
+      for (const box of ['#experiment','#group-demo','#scan','#windows']) assert.ok(!await at(box).isVisible());
       assert.match(await at('main').innerText(), /81 times faster/);
     }
     await at('details').evaluateAll(nodes => nodes.forEach(d => d.open = true));

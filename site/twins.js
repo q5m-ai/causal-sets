@@ -1,4 +1,4 @@
-import {sprinkle, modes, groups, prices, scan} from './twins-model.js';
+import {sprinkle, modes, groups, prices, scan, pairBudget} from './twins-model.js';
 
 const byId = id => document.getElementById(id);
 const pct = x => `${(100*x).toFixed(2)}%`;
@@ -82,6 +82,27 @@ for (let n = 3; n <= 15; n += 2) {
 }
 select(15);
 byId('group-demo').hidden = false;
+
+function scaleName(count) {
+  const index = Math.min(2, Math.floor(Math.log10(count)/3)-3);
+  const unit = ['billion', 'trillion', 'quadrillion'][index];
+  return `${(count/10**(9+3*index)).toPrecision(3)} ${unit}`;
+}
+
+function showWave(r) {
+  const {missing, lower, upper} = pairBudget(r);
+  byId('missing').textContent = missing.toLocaleString('en-US');
+  byId('budget').textContent = `${scaleName(lower)} – ${scaleName(upper)}`;
+  byId('band').setAttribute('x', 180-168*r);
+  byId('band').setAttribute('width', 336*r);
+  for (const el of byId('windows').children) el.setAttribute('aria-pressed', String(Number(el.value) === r));
+}
+const trace = ['M12 110H180'];
+for (let i = 1; i <= 168; i++) trace.push(`L${180+i} ${110-90*Math.exp(1-168/i)}`);
+byId('profile').setAttribute('d', trace.join(' '));
+for (const el of byId('windows').children) el.addEventListener('click', () => showWave(Number(el.value)));
+showWave(1);
+byId('windows').hidden = false;
 
 // Defer the much larger continuum scan until after the finite experiment.
 function plotScan() {

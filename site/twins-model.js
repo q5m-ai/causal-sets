@@ -85,6 +85,22 @@ export function modes(ranks) {
     .sort((a, b) => b.gain-a.gain).slice(0, 3);
 }
 
+// Separate 3+1D vacuum plane wave, notes/horizon-orders.md §4. Numerical
+// probabilities from wave_diamond(r, amplitude=1, order=64), not collapse data.
+const wave = new Map([[1, .09999213234263302], [.75, .09999927207491269], [.5, .0999999849142199]]);
+
+export function pairBudget(r) {
+  const p = .1, q = wave.get(r);
+  if (q === undefined) throw new RangeError('no wave calculation for that window');
+  // Rationalize the root differences: the half-size affinity is within a
+  // few ulps of one. Never subtract its rounded value from one.
+  const loss = (p-q)**2/2 * ((Math.sqrt(p)+Math.sqrt(q))**-2 +
+    (Math.sqrt(1-p)+Math.sqrt(1-q))**-2);
+  const logA = Math.log1p(-loss);
+  return {missing:Math.round((p-q)*1e9), lower:Math.log(.75)/(2*logA),
+    upper:Math.ceil(Math.log(.5)/logA)};
+}
+
 // Count products of the two odd one-direction inverse gains. Include both
 // orders off the diagonal. No primality test or character table is used.
 export function groups(limit) {
