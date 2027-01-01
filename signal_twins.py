@@ -95,6 +95,16 @@ def separation_trials(count, trials=256, seed=20270101):
     return gaps
 
 
+def volterra_grid(order):
+    """Nodes, weights and the integrated Lagrange basis in weighted coordinates."""
+    nodes, weights = roots_legendre(order)
+    u, weights = (nodes+1)/2, weights/2
+    polynomials = legvander(nodes, order)
+    integrals = np.column_stack([u, (polynomials[:, 2:]-polynomials[:, :-2])/2])
+    volterra = np.sqrt(np.outer(weights, weights)) * (integrals @ polynomials[:, :-1].T)
+    return u, weights, volterra
+
+
 def continuum_gains(k, order=20):
     """Independent discretization by integrating Lagrange polynomials.
 
@@ -102,11 +112,7 @@ def continuum_gains(k, order=20):
     ones should be used. Check by increasing the quadrature order.
     """
     scale = _normalization(k)
-    nodes, weights = roots_legendre(order)
-    u, weights = (nodes+1)/2, weights/2
-    polynomials = legvander(nodes, order)
-    integrals = np.column_stack([u, (polynomials[:, 2:]-polynomials[:, :-2])/2])
-    volterra = np.sqrt(np.outer(weights, weights)) * (integrals @ polynomials[:, :-1].T)
+    u, _, volterra = volterra_grid(order)
     factor = np.sqrt(scale)/(1-k*np.outer(u, u).ravel())
     return svdvals(factor[:, None]*np.kron(volterra, volterra)*factor[None, :])
 
