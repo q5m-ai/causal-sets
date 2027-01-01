@@ -629,10 +629,18 @@ for an action sign test and exhibits many simultaneous triples on ordinary
 unmarked diamond orders. Legal births are not necessarily placements in
 one fixed embedding. Neither draft derives physical transition probabilities.
 
+[The same action, different next events](notes/tied-births.md) finds families
+of legal births with exponentially many tied minima of the original score.
+A parity check certifies that the resulting orders differ even without labels.
+The minima are **restricted to the tested decisions**, not global. The note
+separates an elementary proof of the ordinary tensor bound from the stronger
+arithmetic test allowing simultaneous numerical and divisibility errors.
+
 ```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python birth_choices.py --trials 12
 OPENBLAS_NUM_THREADS=1 .venv/bin/python causal_forks.py --trials 12
 OPENBLAS_NUM_THREADS=1 .venv/bin/python vacuum_continuations.py
-OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_causal_forks test_vacuum_continuations
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_birth_choices test_causal_forks test_vacuum_continuations
 ```
 
 This direction does not yet propose a fundamental rule. See:

@@ -10,8 +10,9 @@ the original gravitational action?
 - **Hidden pair variables can do it, but not arbitrarily cheaply.** With m
   independent triples of a specified kind, the sharp leading budget for the
   action sign below is **1.5 m** binary log-dimensions. Below that rate by
-  a fixed fraction even a small prediction advantage disappears. This part
-  uses a recent arithmetic tensor theorem.
+  a fixed fraction even a small prediction advantage disappears. We use a
+  recent arithmetic tensor theorem; [tied births](tied-births.md#4-which-pair-based-rules-can-encode-the-minimizing-histories)
+  gives an elementary alternative and the stronger simultaneous-error test.
 - **The triples occur without engineering the sprinkling.** The proposed
   maximum number grows as the three-quarter power of the event count in an
   ordinary flat diamond. We give an order-only definition, a packing argument
@@ -172,7 +173,7 @@ whole target into $`D_d=\sum_{r=1}^d e_r\otimes e_r\otimes e_r`$ with
 $`d=2^m`$. The unitaries preserve the cosine and can be absorbed into
 the local arrays of X.
 
-**Where the new mathematics enters.** Use *Arithmetic tensor geometry*,
+**Tensor proof.** Use *Arithmetic tensor geometry*,
 [Euclidean flats](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1279-L1281),
 [Correlation with shared labels](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2376-L2391)
 and [planar functional and sum rules](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L307)

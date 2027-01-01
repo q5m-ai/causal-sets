@@ -377,7 +377,10 @@ gives $`d r^3\le L2^{2R/3}`$. Average over P. On the target side the decoded
 table is within $`\epsilon`$ of agreement on average by coupling to the
 actual cell. Total variation contracts under local decoding, giving (V3).
 Using a raw Frobenius estimate on the unscaled probability law would miss
-concentrated errors.
+concentrated errors. The [projection argument for tied births](tied-births.md#4-which-pair-based-rules-can-encode-the-minimizing-histories)
+also proves the ordinary cosine bound, so (V3) does not require the full
+arithmetic theorem. The simultaneous-error extension there concerns
+multiplicities of histories, not the probability law here.
 
 Consequences for these specified models:
 

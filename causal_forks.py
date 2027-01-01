@@ -78,16 +78,21 @@ def _pack(layers, parents):
     return tuple(forks)
 
 
-def fork_witness(order, past):
-    """Disjoint clean triples at one ideal, greedy (ties can use row order)."""
+def _dense_front(order, past):
     order = _strict_order(order)
     past = _ideal(order, past)
     h = order[:, past].sum(axis=1)
     active = past & (h < 4)
     options = np.flatnonzero(~past & ~order[~past].any(axis=0))
-    return _pack({int(i): int(h[i]) for i in np.flatnonzero(active)},
-                 {int(c): frozenset(np.flatnonzero(active & order[:, c]).tolist())
-                  for c in options})
+    layers = {int(i): int(h[i]) for i in np.flatnonzero(active)}
+    parents = {int(c): frozenset(np.flatnonzero(active & order[:, c]).tolist())
+               for c in options}
+    return layers, parents
+
+
+def fork_witness(order, past):
+    """Disjoint clean triples at one ideal, greedy (ties can use row order)."""
+    return _pack(*_dense_front(order, past))
 
 
 def _diamond(n, seed):
@@ -123,7 +128,7 @@ def _front(points, side, limit, batch):
     return keep
 
 
-def _sparse_witness(points, batch=256):
+def _sparse_front(points, batch=256):
     layers = _front(points, -1, 4, batch)
     active = np.fromiter(layers, dtype=int)
     options = np.fromiter(_front(points, 1, 1, batch), dtype=int)
@@ -133,7 +138,11 @@ def _sparse_witness(points, batch=256):
         incidence = _before(points[active], points[block])
         for i, row in zip(block, incidence.T):
             parents[int(i)] = frozenset(active[row].tolist())
-    return _pack(layers, parents)
+    return layers, parents
+
+
+def _sparse_witness(points, batch=256):
+    return _pack(*_sparse_front(points, batch))
 
 
 def flat_counts(n, seed):
