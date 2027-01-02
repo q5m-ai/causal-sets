@@ -694,6 +694,41 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python selection_price.py
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_growth_selection test_growth_switches test_selection_price
 ```
 
+### Curvature and arithmetic measurements
+
+The following drafts test predictions of the [separate link-spectrum
+proposal](https://github.com/q5m-ai/causal-sets/pull/198). References to its
+analytic results (L and C) are **conditional inputs**, not verification of
+that proposal. The [finite link operators and continuum control](order_response.py)
+run locally without its frequency scan or any external checkout.
+
+[Held-out curvature measurements](notes/curvature-readout.md) distinguish
+strong expansion, but overestimate its size and **fail** to confirm the
+32/27 relative-mode prediction. In [a vacuum wave](notes/vacuum-links.md),
+two passes over the links give a proposed flatness test for plane waves.
+The finite comparison holds the old ideal, total event count and physical
+volume fixed. It measures a completed order, not the future from the past.
+
+[What a small diamond measures](notes/local-link-response.md) and
+[A finite arithmetic cost for a history](notes/arithmetic-history.md)
+ask the reverse question. In a smooth 4D setting, the draft proposes
+that a finite local mean of a specified arithmetic length per volume is
+**equivalent to vacuum Einstein with a possible cosmological constant**.
+The order of limits matters: admitting arbitrarily thin intervals before
+zooming would exclude vacuum waves. The cost and limits are additional
+postulates. The same first curvature information occurs in ordinary volume
+geometry; the arithmetic papers supply a cohomological interpretation and
+a test of what extra reports can conceal. No fundamental law is inferred.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python curvature_readout.py --size 8192 --trials 24
+.venv/bin/python vacuum_link_limit.py
+.venv/bin/python vacuum_links.py --matched --size 8192 --trials 16
+.venv/bin/python arithmetic_history.py --zeros 80
+.venv/bin/python -m unittest -v test_curvature_readout test_vacuum_links test_arithmetic_history
+```
+
 For the broader dynamics problem see:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
