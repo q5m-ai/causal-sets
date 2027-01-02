@@ -11,7 +11,7 @@ The price is a change of ensemble. **This is not ordinary Poisson
 sprinkling.** We construct local correlations; we do not explain their
 origin or infer that real matter is made of them. There is no field label
 in the measured order, but putting a free function in its law is substantive
-extra input. The balance calculation will use its
+extra input. The [balance calculation](arithmetic-balance.md) uses its
 measured value, not fit that function to curvature. Neither argument is a
 Lean proof or independently checked.
 
