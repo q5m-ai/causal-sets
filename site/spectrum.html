@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The missing frequencies · Causal Sets</title>
+  <meta name="description" content="Tune a pair of rough spacetime boundaries. See where the predicted oscillation in their mean action disappears, and compare those frequencies with zeta zeros.">
+  <link rel="canonical" href="https://causal-sets.q5m.ai/spectrum.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=spectrum">
+  <link rel="stylesheet" href="spectrum.css">
+  <script type="module" src="spectrum.js"></script>
+</head>
+<body>
+  <nav aria-label="Page navigation"><div class="wrap nav-inner">
+    <div class="brand"><a href="index.html">causal-sets<span>.q5m.ai</span></a></div>
+    <div class="nav-links"><a href="index.html">Home</a><a href="dimensions.html">Dimensions</a><a href="proof-spine.html">Proof spine</a><a href="reciprocity.html">Reciprocity</a><a href="spectrum.html" aria-current="page">Spectrum</a><a href="twins.html">Signal twins</a></div>
+  </div></nav>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Boundary spectrometer <span>·</span> 2+1D <span>·</span> Research draft</div>
+      <h1>The missing <em>frequencies</em></h1>
+      <p class="lede">Two shapes have equal volume and wall area but different repeating patterns. <strong>Tune to a dip</strong> to see a wave in their average score difference disappear. <a href="#ordinary">What happens without the pattern?</a></p>
+    </header>
+    <figure id="instrument" hidden aria-label="Interactive boundary spectrometer">
+      <div class="deck">
+        <div class="toolbar">
+          <div class="patterns" role="group" aria-label="Shelf pattern">
+            <button type="button" id="thirds" aria-pressed="true">⅓ · One side</button>
+            <button type="button" id="fifths" aria-pressed="false">⅖ − ⅕ · Two sides</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="tune"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h3l2-6 4 12 2-6h3"/></svg><span id="tune-label">Tune to dip</span></button>
+            <button type="button" id="detune">Detune</button>
+          </div>
+        </div>
+        <div class="scopes">
+          <div class="shapes">
+            <div class="label">Input <span>Magnified shelves</span></div>
+            <svg id="pair" viewBox="0 0 340 188" role="img" aria-label="Shelf details of the two regions with opposite width modulations"></svg>
+          </div>
+          <div class="signal">
+            <div class="label">Output <span>Scaled mean difference</span></div>
+            <div class="peak">Peak <strong id="peak"></strong><span id="badge"></span></div>
+            <svg id="wave" viewBox="0 0 520 122" preserveAspectRatio="none" role="img" aria-label="Wave in log density compared to a nearby frequency"></svg>
+            <div class="legend"><span>Prediction</span><span id="ghost"></span><span>Log density →</span></div>
+          </div>
+        </div>
+        <div class="dials">
+          <label for="frequency">Frequency γ <output id="frequency-value" for="frequency"></output>
+            <input type="range" id="frequency" min="4" max="26" step="0.000001" value="13.5" aria-describedby="instructions">
+          </label>
+          <label for="taper">Shelf taper b <output id="taper-value" for="taper"></output>
+            <input type="range" id="taper" min="2.2" max="3.8" step="0.01" value="3" aria-describedby="instructions">
+          </label>
+        </div>
+        <div class="atlas">
+          <div class="label">Phase map <span>Drag to explore the dark spots</span></div>
+          <div class="axes">
+            <div class="y-labels" aria-hidden="true"><span>2.2</span><span>b = 3</span><span>3.8</span></div>
+            <div class="map" id="map">
+              <canvas width="881" height="101" id="phase" role="img" aria-label="Phase of the mean response by shelf frequency and taper"></canvas>
+              <div class="guide"></div><div id="cursor"></div>
+              <div class="ticks" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div id="dips" role="group" aria-label="Tune to a detected minimum at taper three"></div>
+          <div class="loupe">
+            <div class="lens"><canvas width="101" height="101" id="closeup" role="img" aria-label="Close-up of the nearest dip"></canvas><span id="probe" hidden></span></div>
+            <div class="lens-caption"><span id="turns"></span><button id="orbit" type="button" aria-describedby="orbit-note">Orbit dip</button></div>
+          </div>
+        </div>
+        <p class="status" role="status" id="status"></p>
+      </div>
+      <figcaption id="instructions">Try a dip, then move the taper away from 3. <span id="orbit-note">Orbit the dip to see the wave shift by one cycle as the color winds around the dark center.</span> The dashed wave is a nearby frequency; the vertical scale adjusts for both traces together. These are <strong>large-density predictions</strong>, not measurements at finite density or results for individual sprinklings.</figcaption>
+    </figure>
+    <div id="fallback">
+      <h2>A wave falls silent</h2>
+      <svg viewBox="0 0 540 148" role="img" aria-label="At 13.5 the predicted oscillation is visible. At 14.134725 it is nearly flat.">
+        <path d="M14 52H526M14 118H526" stroke="#344868"/>
+        <path d="M14 52q16-42 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0M14 118H526" fill="none" stroke="#79efd4" stroke-width="3"/>
+        <g fill="white" font-size="15"><text x="14" y="21">13.5 · peak 0.00037119</text><text x="14" y="98">14.134725… · missing mode</text></g>
+      </svg>
+      <p>At taper 3, a one-third shelf pattern has predicted dips near 14.134725, 21.022040 and 25.010858. The traces above are schematic. Serve over HTTP with JavaScript to scan the geometry.</p>
+    </div>
+    <section id="ordinary" aria-labelledby="ordinary-title">
+      <div class="eyebrow">The control experiment · 3+1D</div>
+      <h2 id="ordinary-title">What if we leave out the pattern?</h2>
+      <p>Start a clock. Stop it later. Keep every event that could receive a signal from the first tick and send one back by the second. That region is called a <strong>causal diamond</strong>. Light sets its edges.</p>
+      <p>Each dot represents an event. The gravitational action is a score based on which events can influence others. Here’s how the average score changes as we add more dots.</p>
+      <div class="diamond-control">
+        <svg viewBox="0 0 210 226" role="img" aria-label="A causal diamond: signals spread out from the first tick, then have less and less time to get back by the second tick.">
+          <path d="M105 29 20 113 105 197 190 113Z" fill="#132e48" stroke="#70deff" stroke-width="2"/>
+          <path d="M105 29V197" stroke="#a6b9cd" stroke-dasharray="3 5"/>
+          <ellipse cx="105" cy="113" rx="85" ry="15" fill="#1a4854" fill-opacity=".65" stroke="#73f5d2" stroke-width="2"/>
+          <g fill="#fff"><circle cx="105" cy="29" r="4"/><circle cx="105" cy="197" r="4"/></g>
+          <g fill="#f5f9ff" text-anchor="middle" font-size="14"><text x="105" y="15">Second tick</text><text x="105" y="220">First tick</text><text x="105" y="118" fill="#a2ffe5">Rim</text></g>
+        </svg>
+        <table>
+          <caption>Average score divided by rim area</caption>
+          <thead><tr><th scope="col">Expected dots</th><th scope="col">Flat</th><th scope="col">Expanding</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>0.179<meter min="0" max="1.1" value="0.179" aria-hidden="true"></meter></td><td>0.186<meter min="0" max="1.1" value="0.186" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">10</th><td>0.436<meter min="0" max="1.1" value="0.436" aria-hidden="true"></meter></td><td>0.449<meter min="0" max="1.1" value="0.449" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">100</th><td>0.703<meter min="0" max="1.1" value="0.703" aria-hidden="true"></meter></td><td>0.733<meter min="0" max="1.1" value="0.733" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">1,000</th><td>0.866<meter min="0" max="1.1" value="0.866" aria-hidden="true"></meter></td><td>0.929<meter min="0" max="1.1" value="0.929" aria-hidden="true"></meter></td></tr>
+            <tr><th scope="row">10,000</th><td>0.945<meter min="0" max="1.1" value="0.945" aria-hidden="true"></meter></td><td>1.035<meter min="0" max="1.1" value="1.035" aria-hidden="true"></meter></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Expansion changes the score. But our calculation predicts <strong>no repeating wave in either model</strong>. Without the wave, there’s no special frequency where it disappears.</p>
+      <p>What if we measure how signals propagate instead? <a href="twins.html">Try Signal twins</a> in an unpatterned diamond with one space dimension.</p>
+      <details>
+        <summary>What was measured? Could a smaller wave be hiding?</summary>
+        <p>Each column shows a single diamond’s mean action divided by its rim area, not the difference between two patterned shapes. The chart uses three space dimensions and one time dimension. The flat calculation also works in the two space dimensions of the shelf experiment. The second model is de Sitter spacetime: the cosmic scale factor doubles between ticks. The values are numerical averages from the action formula, not five random samples.</p>
+        <p>Five readings alone cannot rule out a wave. A separate calculation predicts no repeating oscillation in log density at any power of the density in either model, even after subtracting leading terms. That does not rule out fluctuations in one sprinkling or settle what happens in nature. <a href="https://github.com/q5m-ai/causal-sets/blob/244858d458ef7292dc996023164b19e53b96822b/notes/ordinary-diamonds.md">Read the unreviewed calculation ↗</a></p>
+      </details>
+    </section>
+    <section aria-labelledby="why">
+      <div class="eyebrow">Reading the experiment</div>
+      <h2 id="why">Why those numbers?</h2>
+      <p>Each shape has a solid spine. Closer to time zero, its shelves get shorter and closer together. Whenever one shelf grows wider than its usual size, its partner grows narrower. Two extra blocks away from the shelves balance the volumes and areas.</p>
+      <p>The Benincasa–Dowker–Glaser (BDG) action counts intervals between pairs of events with signed weights. In this embedded setting the two endpoints must lie inside the shape, but the interval can extend beyond it. Changing how well a shape overlaps a shifted copy changes those counts. With the shelf open for <strong>one third</strong> of each cycle, the overlap calculation cancels every third harmonic. What remains contains the Riemann zeta function.</p>
+      <p>Change to <strong>two sides</strong> and the dips move. Now the overlap picks out a different function, the quadratic L-function for 5. The browser searches for both sets of dips from the shelf patterns, without a list of zeros.</p>
+      <details>
+        <summary>How to read the axes, phase and wave</summary>
+        <p>The diagrams show shelves 32–47 in the clock <i>t</i><sup>−1/3</sup>, with the future up. Shelf extensions use the same 32<sup>b</sup> magnification on both shapes. The spine and depth are schematic. The tabs, full spine and infinitely many smaller shelves lie outside this view. Shelves shrink on average as 1/<i>n</i><sup>b</sup>. The ripple is ±½ cos(4γ log <i>n</i>), as a fraction of that width. The left side, when present, reverses sign.</p>
+        <p>Frequency runs horizontally and taper vertically. Hue gives the phase of the predicted wave. Brightness shows the magnitude of the shelf sum after removing smooth nonzero factors that would hide the high frequencies. White rings mark numerical candidates. The close-up spans ±0.2 in frequency around the nearest candidate at the same taper range, with brightness boosted locally. A complete cycle of color around an isolated dark spot indicates a simple zero. The browser counts phase turns around small circles, not the number of black pixels.</p>
+        <p>The two areas give the same leading wall contribution. After it cancels, the diagram shows the predicted oscillatory term of the <strong>difference</strong> in embedded mean BDG actions divided by ρ<sup>σ/3</sup>, with σ = (5 − b)/4. The horizontal window spans six units of log ρ, with phase referenced to log ρ = 0. A flat line means this order vanishes, not that the full actions coincide.</p>
+      </details>
+    </section>
+    <section aria-labelledby="prediction" id="prediction-lab">
+      <div class="eyebrow">An independent check · Two-sided pattern</div>
+      <h2 id="prediction">Can the gaps predict another shape?</h2>
+      <p>The earlier <a href="reciprocity.html">Reciprocity experiment</a> used shelves that never shrink in width. The way its normalized action gap bends as we change roughness can be calculated in two ways: from those old shapes, or from the missing frequencies of the new, shrinking shelves.</p>
+      <div id="comparison" hidden>
+        <div class="comparison-head"><div><span>Bend recovered</span><strong id="fraction"></strong></div><button id="show-fifths" type="button">See these dips ↑</button></div>
+        <div id="meter" aria-hidden="true"></div>
+        <div class="key"><span>From dips <strong id="estimate"></strong></span><span>Old geometry <strong id="target"></strong></span></div>
+        <div class="collector"><label for="count">Dips included <output id="number" for="count"></output></label><input type="range" min="1" max="8" value="8" id="count"></div>
+        <p id="term" role="status"></p>
+      </div>
+      <p>The first dip alone accounts for about <strong>71%</strong> of the bend. All eight candidates between 4 and 26 account for <strong>98.45%</strong>. The model predicts more contributions beyond the window; it does not fit a curve through the result.</p>
+      <details>
+        <summary>What the new mathematics contributes</summary>
+        <p>The critical-line results predict that every exact dip in these two families lies at <strong>taper 3</strong>. The finite scan cannot prove that exclusion elsewhere. Synthetic arithmetic cohomology gives a second interpretation: each missing frequency γ contributes a weight exp(−uγ²) per turn to a first cohomology length. Integrating these weights with a positive kernel predicts the bend.</p>
+        <p>For the old geometry, the bend is twice the middle log gap minus the two outer log gaps, after removing known factors and completing the L-function. The three normalized values, computed independently in Python, are 0.98142166, 1.02041568 and 1.06077540. The browser adds −log(1 − ¼/(1 + γ²)²) per detected turn around each two-sided dip. The count and the turns are numerical estimates, not certified zeros.</p>
+      </details>
+      <p class="scope"><strong>Scope.</strong> This is a mathematical prediction for specially constructed boundaries in flat spacetime. It does not establish a universal spectrum of nature. The written derivation awaits independent review; it has not been verified in Lean.</p>
+      <div class="references"><a href="https://github.com/q5m-ai/causal-sets/blob/ae5962c0ae45e7fbdbe09b70dfefe27e99c1179f/notes/boundary-spectrum.md">Derivation and sources ↗</a><a href="https://github.com/q5m-ai/causal-sets/blob/ae5962c0ae45e7fbdbe09b70dfefe27e99c1179f/boundary_spectrum.py">Python experiment ↗</a></div>
+    </section>
+  </main>
+  <footer class="sitefoot wrap"><span>Causal Sets · An interactive research guide</span><span class="right"><a href="index.html">Home</a><a href="https://github.com/q5m-ai/causal-sets">GitHub ↗</a></span></footer>
+</body>
+</html>

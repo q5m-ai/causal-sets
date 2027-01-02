@@ -523,6 +523,30 @@ many spacelike caps give these examples **infinite perimeter**. The written
 argument and [numerical checks](test_timelike_reciprocity.py) do not change
 the regular-wall result.
 
+The [boundary spectrum draft](notes/boundary-spectrum.md) instead uses
+shrinking shelves with **finite perimeter** in flat 2+1 dimensions. Equal
+wall terms cancel. The proposed next oscillation in the difference of
+embedded means vanishes at zeros of zeta or a quadratic L-function, depending
+on the pattern. The recent critical-line results constrain the taper; a
+separate conditional interpretation via synthetic arithmetic cohomology
+links the missing modes to the earlier rough-boundary family. This is not a
+universal spectrum, a statement about individual sprinklings, or a new Lean
+proof. Run `.venv/bin/python boundary_spectrum.py` for the geometry-only
+scan and see the [finite checks](test_boundary_spectrum.py).
+
+[What happens without the pattern?](notes/ordinary-diamonds.md) A complementary
+written argument finds a strictly rising mean and no zeros in the log-density
+slope transform for flat causal diamonds. For diamonds in smooth conformally
+flat patches, and locally for short diamonds in smooth metrics, it excludes a
+persistent oscillation of the shelf type at any power of density. This is not
+a universal no-go claim. Run `.venv/bin/python diamond_spectrum.py` for the
+flat and expanding de Sitter controls and see the [tests](test_diamond_spectrum.py).
+
+**Research direction:** Test recent mathematics for predictions about the
+unchanged causal-set observable. Identify the step that needs the new result,
+then check it from the geometry without feeding in the predicted answer.
+Separate features of chosen boundaries from universal physical claims.
+
 ## Program 2 — dynamics and automaton-like growth
 
 The exploratory question is whether causal-set dynamics can be represented as
@@ -551,6 +575,42 @@ retain to recover the BDG action of a history from its two pieces. In a round fl
 diamond, the intervals straddling the widest slice contribute minus its rim
 area in the limit of the normalized **mean** action. The test reconstructs the
 finite-order correction from crossing links; it does not define an amplitude.
+
+[Signal twins](notes/signal-twins.md) asks what the order alone tells us
+about propagation. In an ordinary flat 1+1D diamond the continuum massless
+retarded response has equal-strength groups indexed by odd products. Gentle
+curvature separates the pairs at rates that distinguish the two odd residue
+classes modulo four. Using recent arithmetic tensor results as inputs, the
+draft derives a two-error cost for composing transformations within the tied
+groups and a spectral prediction for a weighted bias in their splitting.
+This is **not** the BDG action, an imposed boundary pattern, or a result
+about 3+1D. Run `OPENBLAS_NUM_THREADS=1 .venv/bin/python signal_twins.py --trials`
+for the numerical checks, including independent fixed-count sprinklings.
+Neither this draft nor the external proofs have been verified here in Lean.
+
+[Two futures of the same past](notes/horizon-orders.md) takes a different
+3+1D input: the recently reported smooth vacuum continuations across a
+Cauchy horizon. Conditional on that construction, a specified pair becomes
+distinguishable from the full order at fixed diamond size, yet even a
+polynomial increase in event count cannot compensate for zooming in on the
+crossing. The draft relates this to two arithmetic tensor costs. A separate
+plane wave gives an explicit pair signal smaller than every power of the
+size; it is **not** a collapse simulation. Run `.venv/bin/python horizon_orders.py`
+and see the [checks](test_horizon_orders.py).
+
+[The radar echo spectrum](notes/echo-spectrum.md) joins these questions in
+one **marked** 3+1D experiment. Send and return comparisons on a clock,
+with directional selection, give paired modes sensitive to signed vacuum
+tides. Conditional on the cited arithmetic and branching inputs, each
+arithmetic line carries the same tidal history up to a known multiplier.
+The frequencies themselves do not distinguish futures. For a specified pair,
+any two post-crossing times in the common interval leave a shared blind
+axis; almost every triple leaves none. This is about ideal signed amplitudes,
+not three individual echoes. The draft also predicts a limiting ratio of
+0.22741 between two processing-cost contrasts, not a fraction of gravitational
+energy. Run
+`OPENBLAS_NUM_THREADS=1 .venv/bin/python echo_spectrum.py --scan` and see the
+[optical and spectral checks](test_echo_spectrum.py).
 
 This direction does not yet propose a fundamental rule. See:
 
@@ -582,6 +642,18 @@ pulses, and build the predicted gap in their scaled embedded means one prime
 at a time. Serve the page over HTTP for the controls; the static example
 works without JavaScript. See the [draft argument](notes/timelike-reciprocity.md)
 for why these infinite-perimeter regions differ from ordinary smooth walls.
+
+In [Spectrum](site/spectrum.html), select **Tune to dip**, move the taper
+away from 3, then switch from one side to two. The browser scans translated
+shelf overlaps rather than importing a table of zeros. The final panel
+compares the detected frequencies with independent readings from Reciprocity.
+
+In [Signal twins](site/twins.html), switch between 256 and 4,096 dots and
+select **Sprinkle again**. The first experiment uses only the sampled order
+to measure the gap. The arithmetic panels below use the continuum formulas,
+not a fit to those dots. At [Radar echoes](site/twins.html#echoes), try to
+find a common blind axis in three rotations of a local vacuum wave and
+compare two tensor error rules. Serve over HTTP for the interactive controls.
 
 ## Evidence and claim discipline
 
