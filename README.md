@@ -742,6 +742,30 @@ export OPENBLAS_NUM_THREADS=1
 .venv/bin/python -m unittest -v test_curvature_readout test_vacuum_links test_arithmetic_history
 ```
 
+[Does arithmetic require the Einstein condition?](notes/propagation-tail.md)
+removes the assumed finite cost and interval cutoff from a **conditional**
+calculation. Compose two arithmetic readings of each interval. In the
+local limit the resulting profile decays at rate 1/4 outside Einstein
+vacuum, 3/4 in Einstein vacuum with nonzero cosmological constant, and
+vanishes in Ricci-flat geometry. The smooth-seam threshold in synthetic
+arithmetic cohomology is 1/2. But the arithmetic theory does not require
+the actual averaged profile to meet it.
+
+- [One consistent set of reports](notes/reporting-threshold.md): even
+  matching every arithmetic frequency in every size band can hide the
+  difference. Preserving the action on constants closes that loophole.
+- [The uncut cost](notes/uncut-cost.md) diverges even on flat samples.
+  [Enforcing the rule before the zoom](notes/arithmetic-gluing.md) can
+  still exclude vacuum waves. No physical law of closure is derived.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python microscopic_cost.py --trials 12
+.venv/bin/python propagation_tail.py
+.venv/bin/python arithmetic_gluing.py --zeros 80
+.venv/bin/python -W error -m unittest -v test_microscopic_cost test_propagation_tail test_arithmetic_gluing
+```
+
 For the broader dynamics problem see:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)

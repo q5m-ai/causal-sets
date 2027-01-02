@@ -20,6 +20,9 @@ the averaged middle operator is trace class, **and some smooth SAC seam
 has exactly that operator**. That last statement uses simultaneous positive
 interpolation at the entire arithmetic spectrum. It is why merely asking
 whether the spectral data are arithmetically admissible does not work.
+A [sharp consistency threshold](reporting-threshold.md) shows how much
+one more arithmetic reading must be allowed to change to preserve this
+loophole across **all** interval sizes at once.
 
 The distinction is between requiring the **specific profile produced by
 the order** to stay in a class under averaging and limits, and asking if
@@ -258,7 +261,9 @@ criterion is not an independent explanation of its physical necessity.
    It need not give the original masses, volume transport or causal
    responses. In particular the original infinite upper mass cannot be
    preserved by a smooth seam. This is a replacement, not an addition to
-   the observed profile.
+   the observed profile. [Even simultaneous nonnegative replacements](reporting-threshold.md#3-why-every-strictly-larger-allowance-works)
+   respecting subdivisions exist, with a sharp bound on the allowed
+   growth of the lower mass.
 2. **No compact replacement exists unless Ricci is zero.** This holds
    even for a signed replacement and even if we forget both masses.
    A transform calculation proves it below. With Part IV it means the
