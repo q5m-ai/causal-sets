@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal twins · Causal Sets</title>
+  <meta name="description" content="Can the order of events reveal curvature? Test paired signals in a diamond, then try to hide from three views of a gravitational wave.">
+  <link rel="canonical" href="https://causal-sets.q5m.ai/twins.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=spectrum">
+  <link rel="stylesheet" href="twins.css">
+  <script type="module" src="twins.js"></script>
+</head>
+<body>
+  <nav aria-label="Page navigation"><div class="wrap nav-inner">
+    <div class="brand"><a href="index.html">causal-sets<span>.q5m.ai</span></a></div>
+    <div class="nav-links"><a href="index.html">Home</a><a href="dimensions.html">Dimensions</a><a href="proof-spine.html">Proof spine</a><a href="reciprocity.html">Reciprocity</a><a href="spectrum.html">Spectrum</a><a href="twins.html" aria-current="page">Signal twins</a></div>
+  </div></nav>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Signal twins · 1 space + 1 time · Research draft</div>
+      <h1>Can dots reveal <em>curvature?</em></h1>
+      <p class="lede">Give a computer a list of which events could influence which others. Don’t tell it where they happened. Can it tell a flat universe from an expanding one?</p>
+      <p>Look for two signal patterns that get through equally well in flat spacetime. We call them <strong>twins</strong>. Curvature breaks the tie. So can random noise.</p>
+    </header>
+    <figure id="experiment" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <label>Dots per diamond <select id="count">
+            <option value="256">256</option><option value="1024">1,024</option>
+            <option value="4096" selected>4,096</option><option value="16384">16,384</option>
+          </select></label>
+          <button type="button" id="redraw">Sprinkle again</button>
+        </div>
+        <div class="cases" id="cases"></div>
+        <p id="report" role="status"></p>
+      </div>
+      <figcaption>Each diamond shows one input pattern on the same set of dots as its twin. Blue and orange mean opposite signs. A longer bar means more of that signal gets through. Try 256 dots, then increase the count and sprinkle again.</figcaption>
+    </figure>
+    <section aria-labelledby="noise">
+      <div class="eyebrow">One list at a time</div>
+      <h2 id="noise">How often did it get it right?</h2>
+      <p>After a pilot we fixed a simple rule: if the weaker twin falls more than 6% below the stronger one, guess expanding. We tried 256 fresh examples of each universe at each size.</p>
+      <div class="results">
+        <div>256 dots<strong>318 / 512</strong>correct · 62.1%</div>
+        <div>4,096 dots<strong>510 / 512</strong>correct · 99.6%</div>
+      </div>
+      <p>This is a simulation of <strong>two specific models</strong>, not a test on the real universe. The 6% cutoff is a choice, not a law of physics. For three space dimensions, jump to <a href="#crossing">cosmic censorship</a> or <a href="#echoes">the radar echo test</a>.</p>
+      <details>
+        <summary>How can the computer do this without coordinates?</summary>
+        <p>Each event receives the sum of the inputs from its past. We find the patterns that give the strongest outputs for the same input strength. The twins are the second and third strongest. We skip the strongest, which has no partner.</p>
+        <p>The simulation uses coordinates to generate and draw each diamond, but only the before/after relationships to calculate signal gains. The bars show gains relative to the strongest, on a common 0–50% scale. Colors show input values scaled per pattern. The signs can flip together without changing a gain.</p>
+        <p>We compare a flat diamond with an expanding de Sitter diamond (κ = ½). In the continuum their predicted twin gaps are 0% and 10.85%. The browser approximates the leading singular values by subspace iteration; the 512-trial totals use a separate Python solver. These are signals of a massless field, <strong>not the gravitational action</strong> in the earlier <a href="spectrum.html#ordinary">control experiment</a>.</p>
+      </details>
+    </section>
+    <section aria-labelledby="primes">
+      <div class="eyebrow">The continuum prediction</div>
+      <h2 id="primes">Where did the primes come from?</h2>
+      <p>In the flat diamond there are two independent light directions. Each contributes a strength of 1, ⅓, ⅕, ⅐, and so on. Multiply two strengths to get the strength of a pattern.</p>
+      <div class="group-demo" id="group-demo" hidden>
+        <div id="choices" role="group" aria-label="Choose inverse strength"></div>
+        <div id="products"></div>
+        <p id="explain" role="status"></p>
+      </div>
+      <p>For ⅓ there are just two ways: 1 × ⅓ and ⅓ × 1. For ⅑ there’s a third: ⅓ × ⅓. <strong>Exactly two ways</strong> picks out every odd prime and nothing else. No prime numbers were put into the spacetime.</p>
+      <p>The first surprise: under a tiny increase in curvature, the pairs at ⅕ and ⅐ split at the same initial relative rate. The pair at ⅓ splits <strong>81 times faster</strong>. This compares initial rates, not gaps at the finite curvature used above.</p>
+      <details>
+        <summary>What does arithmetic tensor geometry add?</summary>
+        <p>Each group of tied signals can be mixed internally. We ask how much mathematical information it takes to describe composing those mixes. The new two-error theorem gives a lower bound even if we allow both tiny average errors and errors divisible by a power of two.</p>
+        <p>Through the selected group, the normalized tensor price per copy is <strong id="exact">5.524</strong> bits with no average error and <strong id="lossy">5.447</strong> when a vanishing relative error is allowed. These are asymptotic spectral costs, not computer storage or physical entropy.</p>
+      </details>
+    </section>
+    <section aria-labelledby="hearing">
+      <div class="eyebrow">The arithmetic prediction</div>
+      <h2 id="hearing">A rhythm in how the twins split</h2>
+      <p>Some pairs separate faster than the reference rate for their strength, others slower. As we scan weaker signals, the fast group has a small predicted advantage in a weighted count. There’s also a rhythm in that count.</p>
+      <figure id="scan" hidden>
+        <div class="panel plot">
+          <div class="toolbar"><strong id="plot-title">Fast group’s weighted lead</strong><button id="toggle" type="button" aria-pressed="false">Include repeats</button></div>
+          <svg viewBox="0 0 730 150" preserveAspectRatio="none" role="img" aria-label="Fast minus slow, weighted and normalized, at 256 scales">
+            <path id="guide"/><path id="curve"/>
+          </svg>
+          <div class="axis"><span>20</span><span>Log inverse strength →</span><span>10,000</span></div>
+          <p id="reading" role="status"></p>
+        </div>
+        <figcaption>This plot uses the derived continuum formulas, not the random dots above. It scans groups through inverse strength 1,048,576. The horizontal axis is a scale, not time.</figcaption>
+      </figure>
+      <p>Add a mathematical repeat of each pair at powers of its inverse strength. The strongest rhythm we find is <strong>6.021</strong>. A separate arithmetic calculation predicts <strong>6.02095</strong> from a zero of the Dirichlet beta function. This isn’t a vibration in space.</p>
+      <details>
+        <summary>What is the comparison testing?</summary>
+        <p>The browser counts the odd products, calculates the rates from the two cosine integrals and scans a smooth window over inverse strength. The reference rate for a pair at 1/p is 256/(πp)⁴. The first graph shows fast minus slow, weighted by log p and normalized by the square root of the window scale.</p>
+        <p>The repeat graph gives each fast pair sign −1, each slow pair +1, and raises this sign to the repeat number. Its strongest frequency is measured by a windowed scan from 1 to 20, without a zero table. The arithmetic tensor curve gives a prediction for the full set of frequencies. The finite scan is a consistency check, not a proof.</p>
+      </details>
+      <p class="scope">Written derivation awaiting review. Not independently verified or checked in Lean. <a href="https://github.com/q5m-ai/causal-sets/blob/67786df813d8cf4981961b66102e01797bd40b10/notes/signal-twins.md">Read the mathematics ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/1ecfdcf1b225d5ac446f37c212c5f3bae95c6f45/signal_twins.py">Reproduce the test ↗</a></p>
+    </section>
+    <section id="crossing" aria-labelledby="futures">
+      <div class="eyebrow">Cosmic censorship · 3 space + 1 time · Conditional result</div>
+      <h2 id="futures">Can dots tell two futures apart?</h2>
+      <p>A <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-390">recent series on gravitational collapse</a> reports something surprising. In its first paper the same past allows many different futures. At a smooth crossing called a <strong>Cauchy horizon</strong>, the past stops deciding which future comes next.</p>
+      <p>Imagine a small diamond that straddles the crossing. You’re given only the list of which dots can influence which others. If the reported construction holds, our draft predicts two very different outcomes for a chosen pair of futures:</p>
+      <div class="results">
+        <div><strong>Stay put</strong>Keep the diamond the same size. With enough dots, you can tell which future you’re in almost every time.</div>
+        <div><strong>Keep zooming in</strong>Halve the duration again and again. Even multiplying the dot count by a million each time, you eventually do no better than guessing.</div>
+      </div>
+      <p>This is a limit on <strong>any test using just those relationships</strong>. The futures differ, but near the crossing their differences shrink faster than any power of the duration.</p>
+      <details>
+        <summary>Is there one dot count that works for every pair of futures?</summary>
+        <p>No. Pick any limit on the number of dots. In the reported family we can find infinitely many different futures that give exactly the same probabilities for every possible order up to that limit. Raise the limit and the group of matching futures can change.</p>
+      </details>
+      <details>
+        <summary>Is this the same as seeing out of a black hole?</summary>
+        <p>No. An event horizon concerns whether light can escape to infinity. The sixth paper describes changing a late pulse while leaving the neighborhood of the falling emitters unchanged. In one case their light can still escape. In another it can’t. Even perfect information inside a small shared neighborhood can’t decide that global question.</p>
+      </details>
+      <h3>A wave you can almost miss</h3>
+      <p>Try a separate example in empty spacetime. One version stays flat. In the other, a gravitational wave begins very gently. Pick two dots at random and ask: can one influence the other? In the flat version the chance is exactly 10%. Zoom in on the wave’s arrival to see how small the difference gets.</p>
+      <figure>
+        <div class="panel">
+          <div class="toolbar"><strong>Size of the sampling window</strong>
+            <div id="windows" role="group" aria-label="Window size" hidden>
+              <button type="button" value="1" aria-pressed="true">Full</button>
+              <button type="button" value="0.75" aria-pressed="false">¾</button>
+              <button type="button" value="0.5" aria-pressed="false">½</button>
+            </div>
+          </div>
+          <div class="wave">
+            <div>
+              <svg viewBox="0 0 360 154" role="img" aria-labelledby="wave-title wave-desc">
+                <title id="wave-title">A smooth wavefront</title>
+                <desc id="wave-desc">The wave is zero before the center. It starts so gently that it agrees with flat space to every derivative at the center. The shaded region is the selected window.</desc>
+                <rect id="band" x="12" y="8" width="336" height="115" fill="#17384c" stroke="#72ddff" rx="3"/>
+                <path d="M180 8V123" stroke="#bdd0ea" stroke-dasharray="3 4"/>
+                <path d="M12 110H348" stroke="#72ddff" stroke-width="2"/>
+                <path id="profile" d="M12 110H180 C208 110 208 110 222 105.5 C253 92 287 55 348 20" fill="none" stroke="#ff9975" stroke-width="3"/>
+                <g fill="#d0e1f6" font-size="13"><text x="12" y="143">Before</text><text x="180" y="143" text-anchor="middle">Wave arrives</text><text x="348" y="143" text-anchor="end">After</text></g>
+              </svg>
+              <div class="wave-key">Wave strength along a light coordinate · shaded window</div>
+            </div>
+            <div class="wave-count" role="status">
+              <strong id="missing">7,868</strong> fewer related pairs per billion, on average
+              <span>Estimated range of independent pairs needed to guess correctly 75% of the time:</span>
+              <b id="budget">1.67 billion – 8.06 billion</b>
+            </div>
+          </div>
+        </div>
+        <figcaption>This is a local wave calculation, not a simulation of collapse. At half size the expected difference falls to just 15 pairs per billion. We count fresh pairs, not overlapping pairs from one large sample.</figcaption>
+      </figure>
+      <details>
+        <summary>What went into these bounds?</summary>
+        <p>The comparison uses equally likely models. We calculated the two-dot probabilities from the light cones of a vacuum plane wave. The range brackets the trial count for the best test using only those yes/no answers. It does not predict the cost of using every relationship between many dots.</p>
+        <p>Arithmetic tensor geometry gives a different way to read this statistical separation: from the cost of composing transformations that keep the two answer groups separate. It does not cause the wave or prove the collapse result.</p>
+      </details>
+      <p class="scope">Conditional research draft. We have not independently verified the collapse papers. <a href="https://github.com/q5m-ai/causal-sets/blob/67786df813d8cf4981961b66102e01797bd40b10/notes/horizon-orders.md">Read the argument ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/f30efca421a9576ce941c846b7173b64c1d5ca7a/horizon_orders.py">Reproduce the wave calculation ↗</a></p>
+    </section>
+    <section id="echoes" aria-labelledby="echo-title">
+      <div class="eyebrow">Radar echoes · 3 space + 1 time · Conditional result</div>
+      <h2 id="echo-title">Can one direction miss every difference?</h2>
+      <p>Give the falling observer a clock and a direction to look. Send light out and record when each echo comes back. After compensating for the extra space at larger distances, compare the order of departures and returns. We get twins again. How they separate tells us how gravity stretches or squeezes things in that direction.</p>
+      <p>Scan from strong echo patterns to weak ones, and a rhythm appears. It’s a pattern across <strong>signal strengths, not time</strong>. The possible rhythms are the same in both futures. What changes is their strength and sign. Pick one rhythm and two futures from the <a href="#crossing">reported family</a>. Our prediction:</p>
+      <div class="results">
+        <div><strong>Any two times</strong>There’s always a direction where the echo reading is identical in both futures at both times.</div>
+        <div><strong>Three random times</strong>Choose the times independently. With probability one, no single direction hides the difference at all three.</div>
+      </div>
+      <p>Keep the axis steady as you fall. These are ideal readings just after the crossing, not three individual light pulses. They can distinguish a chosen pair, not predict which future happens.</p>
+      <h3>Try to hide all three signals</h3>
+      <p>Here’s a simpler example: three rotations of one local gravitational wave, each compared with flat space. <strong>Not three times from a collapse simulation.</strong> Aim at the same spot in all three maps. Can you get three zeros?</p>
+      <figure>
+        <div class="panel" id="echo-demo" hidden>
+          <div class="toolbar"><strong>Viewing direction</strong>
+            <div id="echo-axis" role="group" aria-label="Viewing direction presets">
+              <button type="button" value="x">X</button><button type="button" value="y">Y</button>
+              <button type="button" value="diagonal">Miss two</button><button type="button" value="sky">Average sky</button>
+            </div>
+          </div>
+          <div class="aim">
+            <label>Turn <input id="turn" type="range" min="0" max="360" step="any"><span id="turn-angle"></span></label>
+            <label>Tilt up <input id="tilt" type="range" min="0" max="90" step="any"><span id="tilt-angle"></span></label>
+          </div>
+          <div class="skies" aria-hidden="true">
+            <div><b>Wave A</b><div class="globe"><canvas width="300" height="300"></canvas><span></span></div></div>
+            <div><b>Wave B</b><div class="globe"><canvas width="300" height="300"></canvas><span></span></div></div>
+            <div><b>Wave C</b><div class="globe"><canvas width="300" height="300"></canvas><span></span></div></div>
+          </div>
+          <div class="wave-key">White ring = aim · orange − · dark 0 · mint +</div>
+          <p id="echo-reading" role="status"></p>
+          <div class="toolbar"><label for="echo-bank">Pairs of echo patterns</label>
+            <select id="echo-bank">
+              <option value="16">53</option><option value="64">563</option><option value="256">6,541</option>
+              <option value="1024">82,024</option><option value="2048">295,946</option><option value="4096">1,077,870</option>
+            </select>
+          </div>
+          <div class="echo-cost">
+            <table aria-label="Signed processing cost contrasts against flat space">
+              <thead><tr><th scope="col">Cost gap</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Strict</th><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Flexible</th><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <div id="echo-ratio" role="status"></div>
+          </div>
+        </div>
+        <figcaption>Aim equally along all three axes. A and B both read zero but C reads +⅓. There’s no direction that hides all three. Averaging over the entire sky cancels the leading signal instead. That’s a different measurement.</figcaption>
+      </figure>
+      <p>What if we process more pairs of echo patterns together? Compare two rules for how much error is allowed. For 53 pairs, the flexible rule gives <strong>52.61%</strong> of the strict rule’s nonzero gap. At just over a million pairs it gives <strong>22.96%</strong>. Our predicted limit is <strong>22.74%</strong>. That’s a ratio of processing costs <em>after subtraction</em>, not how much gravity survives.</p>
+      <details>
+        <summary>What are the maps and cost gaps measuring?</summary>
+        <p>Each disk shows the upper half of the sky. X points right, Y points up the page, and the center points straight out. Opposite directions give the same tide. The ring marks the axis of two opposing cones of echoes. Turn and tilt change all three views together.</p>
+        <p>The maps use the leading, short-window response of a constant-profile vacuum plane wave. Unlike the dot test at the top, this needs a marked clock and directional information. It’s not the gravitational action. Our separate light-path calculation checks the response for several directions.</p>
+        <p>Compare the shift of each pair’s center with its split. Across a range of thresholds, let pairs with a positive discrepancy mix, then do the same for negative discrepancies. Subtract the costs of composing these mixes and total the difference. The table shows the scaled result relative to flat space, using precomputed sweeps and the selected tide.</p>
+        <p>Both rules allow errors divisible by a power of two. The flexible rule also allows a relative error that tends to zero. The ratio comes from arithmetic tensor geometry and the predicted bias in the two kinds of splitting. The rhythm is across signal strengths, not clock time.</p>
+      </details>
+      <details>
+        <summary>Why three times? And why not just one?</summary>
+        <p>At one time, some directions stretch and others squeeze. There are directions between them with no difference. In three space dimensions, the zero sets for any two tidal differences must intersect. For a typical pair of times only a few common directions remain. The reported branching result says that each fixed direction only misses at isolated times after the crossing. A third time chosen at random avoids those remaining misses.</p>
+        <p>Fix the axis <em>before</em> choosing a random time, and even one ideal reading almost surely separates a specified pair. Three times protect against <em>every</em> choice of fixed axis at once. There’s no guarantee for noisy observations or for all possible futures at once.</p>
+      </details>
+      <p class="scope">Research draft, not independently verified. <a href="https://github.com/q5m-ai/causal-sets/blob/1ecfdcf1b225d5ac446f37c212c5f3bae95c6f45/notes/echo-spectrum.md#two-times-versus-three">Read the blind-direction argument ↗</a> · <a href="https://github.com/q5m-ai/causal-sets/blob/1ecfdcf1b225d5ac446f37c212c5f3bae95c6f45/echo_spectrum.py">Reproduce the calculation ↗</a></p>
+    </section>
+  </main>
+  <footer class="sitefoot wrap"><span>Causal Sets · An interactive research guide</span><span class="right"><a href="index.html">Home</a><a href="https://github.com/q5m-ai/causal-sets">GitHub ↗</a></span></footer>
+</body>
+</html>
