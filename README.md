@@ -794,6 +794,35 @@ export OPENBLAS_NUM_THREADS=1
 .venv/bin/python -W error -m unittest -v test_shared_clocks test_exposure_price test_link_spectrum
 ```
 
+[A candidate balance law](notes/arithmetic-balance.md) asks whether a
+single arithmetic length can generate *both* curvature and a source.
+Compare the link response in the two endpoints' scale units. Its leading
+Lorentz trace gives the Einstein–Hilbert and free scalar kinetic terms.
+**Stationarity is a new postulate.** The relative sign depends on the
+scale convention; this is not a derivation of matter from independent
+sprinkling or an identification with the BDG action.
+
+- [The thinning clock](notes/thinning-clock.md) varies independently of
+  the metric in a clustered, unmarked order. The first three layers work
+  in the proposed limit but gave unreliable finite estimates. A different
+  bounded-class test detected an imposed gradient after deletion.
+- [A sharp light-ray constraint](notes/null-excursion.md) limits the
+  change of that ratio on the middle affine third of an achronal null
+  segment to a factor of about 1.052 **in this model**. Smooth scalar
+  plane waves approach the bound. Consistent but nonstationary catalogues
+  can violate it.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python thinning_clock.py --trials 8
+.venv/bin/python thinning_clock.py --gradient --trials 12
+.venv/bin/python arithmetic_balance.py
+.venv/bin/python null_excursion.py
+.venv/bin/python -W error -m unittest -v test_thinning_clock test_arithmetic_balance test_null_excursion
+# Optional ball enclosures; does not change the project environment.
+uv run --no-project --with python-flint==0.8.0 python scripts/verify-balance.py
+```
+
 For the broader dynamics problem see:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
