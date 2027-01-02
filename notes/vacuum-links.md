@@ -22,13 +22,13 @@ respectively. Form
 ```math
  \begin{aligned}
  f&=B\mathbf1,\qquad g=B f,\qquad
- m_2=\overline{f^2},\quad m_4=\overline{g^2},\\
- Z&=\overline{\left[g-\frac{\pi^2}{3}
-   \left(2(\sqrt P-\sqrt Q)^2-\sqrt P-\sqrt Q\right)\right]^2}.
+ m_2=\langle f^2\rangle,\quad m_4=\langle g^2\rangle,\\
+ Z&=\left\langle\left[g-\frac{\pi^2}{3}
+   \left(2(\sqrt P-\sqrt Q)^2-\sqrt P-\sqrt Q\right)\right]^2\right\rangle.
  \end{aligned}\qquad\text{(V1)}
 ```
 
-Bars are event averages. The first two measurements are moments of the
+Angle brackets are event averages. The first two measurements are moments of the
 constant-source spectral measure. Z uses more than that measure: it checks
 **where** the two-pass response goes. It is not a fit. In a flat diamond
 with null coordinates $`0\lt u\lt v\lt1`$, the square roots of the two
@@ -206,12 +206,12 @@ $`e_i`$ therefore tend to zero also in mean fourth power by interpolation.
 Cauchy–Schwarz gives, up to constants,
 
 ```math
- \overline{|B_N e|^2}\le \frac1N\sum_j |e_j|^2
+ \langle |B_N e|^2\rangle\le \frac1N\sum_j |e_j|^2
      \left(\frac1N\sum_{i\sim j}d_i\right).
 ```
 
 The average square of the parenthesis is bounded by a constant times
-$`\overline{d^4}/N^2`$ by Cauchy–Schwarz on neighbors and
+$`\langle d^4\rangle/N^2`$ by Cauchy–Schwarz on neighbors and
 $`d_j d_i^2\le(d_j^3+2d_i^3)/3`$. Thus the expected error goes to zero.
 Finally the empirical past and future fractions are binomial averages
 conditional on the event; square roots are uniformly continuous. Use the
@@ -227,8 +227,8 @@ noise radii are $`A(1-d_i^2)`$ by the two-solution determinant identity.
 Thus on the earlier disk
 
 ```math
- \overline{A_s}=A/2,\qquad
- \overline{C_s}=1-\sum_i d_i^2\xi_i^2-A(1-\textstyle\sum_i d_i^2/4).
+ \mathbb E A_s=A/2,\qquad
+ \mathbb E C_s=1-\sum_i d_i^2\xi_i^2-A(1-\textstyle\sum_i d_i^2/4).
 ```
 
 Reverse indices and slacks for the later disk. This gives g as a quadratic
