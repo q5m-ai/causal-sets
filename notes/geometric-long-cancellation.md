@@ -68,7 +68,7 @@ reparameterizing an unknown volume function**. On a singular chart require:
    \begin{aligned}
    \Phi_{a,h,\zeta}^*d\mu_g
     &=a^{2\beta-\sigma}h^4 J(a,h,\zeta,\xi)\,d\lambda(\xi).
-   \end{aligned}\tag{GC1}
+   \end{aligned}\qquad\text{(GC1)}
    ```
 
    In fixed smooth ambient coordinate patches, Phi has uniform h derivative
@@ -96,7 +96,7 @@ reparameterizing an unknown volume function**. On a singular chart require:
    &0\lt\beta\lt3\lambda,\qquad
    \lambda=\beta-\sigma/2,\\
    &\nu+\beta-3\lambda>-1.
-   \end{aligned}\tag{GC2}
+   \end{aligned}\qquad\text{(GC2)}
    ```
 
 For regular charts omit a, use `e=h²`, pullback `e² J d lambda`, and smooth
@@ -130,7 +130,7 @@ on a smaller fixed wedge. Therefore the actual volume satisfies
 \begin{aligned}
 V_g(a,e,\zeta)&=e^2a^{-\sigma}H(a,e/a^\beta,\zeta),\\
 0\lt c&\le H\le C,&|\partial_E^jH|&\le C_j\quad(0\le j\le4).
-\end{aligned}\tag{GC3}
+\end{aligned}\qquad\text{(GC3)}
 ```
 
 This is a **derived** phase estimate. The outer contained subset gives
@@ -151,7 +151,7 @@ integration of j, as explicitly in RC10, not stipulated. Rescaling yields
 \left|a^\nu\frac{f-\sum_{i=1}^3 c_iw^i}{w^3}\right|
  &\le C a^{\nu+\beta-3\lambda},\\
 N(w)&=n_1w+n_2w^2+n_3w^3+o(w^3).
-\end{aligned}\tag{GC4}
+\end{aligned}\qquad\text{(GC4)}
 ```
 
 On the wedge use the uniform inverse; off it use the sublevel width and
@@ -259,7 +259,7 @@ t_*&=t_x+\tau(1/2+A)+rB_{\parallel},\\
 \mathbf x_*&=\mathbf x+r(1/2+A)n+\tau B_{\parallel}n
                         +\sqrt q\,B_{\perp},\\
 V_g(x,y)&=q^2\int_{D_0}\Omega(t_*,\mathbf x_*)^4\,dA\,dB.
-\end{aligned}\tag{GC5}
+\end{aligned}\qquad\text{(GC5)}
 ```
 
 Faithfulness is needed for the last equality. Long-null compactness keeps
@@ -302,7 +302,7 @@ of the two face functions and the temporal gap have leading forms
 &\alpha_-\,dx,\\
 &\alpha_+\,dx+\alpha_+(k)\,dr,\\
 &dt(k)\,dr,\qquad k=(1,n).
-\end{aligned}\tag{GC6}
+\end{aligned}\qquad\text{(GC6)}
 ```
 
 The two joint conormals are linearly independent and `dt(k)>0`; the rank is
@@ -346,7 +346,7 @@ For a concrete nonempty-joint member, choose `b>0`, `0<s<1`, and
 f(\mathbf x)&=\epsilon x_1,&h(\mathbf x)&=s(1-|\mathbf x|^2),\\
 M&=\{ |\mathbf x|\lt1,\ f-h/2\lt t\lt f+h/2\},&
 \Omega&=1+b|\mathbf x|^2.
-\end{aligned}\tag{GC7}
+\end{aligned}\qquad\text{(GC7)}
 ```
 
 The separate global causal envelopes `f ± s*(1-|x|²)_+/2` are strictly
@@ -367,7 +367,7 @@ dA_{\eta}&=\sqrt{A+\epsilon^2x_1^2}\,dS,\\
  &\longrightarrow
  \frac{2\pi}{s}(A+s^2)(1+b)^2
  -144\pi b s\left(\frac1{15}+\frac b{35}\right).
-\end{aligned}\tag{GC8}
+\end{aligned}\qquad\text{(GC8)}
 ```
 
 The angle varies with x1 when epsilon is nonzero. For the bulk use
