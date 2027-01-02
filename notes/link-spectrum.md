@@ -21,8 +21,10 @@ have been independently reviewed or Lean-checked. No priority claim.
 - A particular weighted Fourier transform in log **scale** has exact
   missing frequencies. They are not the eigenvalues above, frequencies of
   a clock, or zeros measured in finite data. In fact the finite data below
-  still have sizeable errors. Even the limiting signature does **not**
-  certify a spacetime or select a future (§6).
+  still have sizeable errors. The [curvature test](link-curvature.md)
+  predicts that turning on de Sitter curvature fills each fixed cancellation.
+  Even the limiting signature does **not** certify a spacetime or select a
+  future (§6).
 
 ## 1. Which spectrum?
 

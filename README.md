@@ -694,6 +694,27 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python selection_price.py
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_growth_selection test_growth_switches test_selection_price
 ```
 
+[The integers heard by a constant source](notes/link-spectrum.md) removes
+that selector. Give each event equal weight and subtract backward from
+forward propagation on the links of an ordinary 3+1D causal diamond.
+The draft predicts strengths 1, 1/2, 1/3, … in the flat limit and derives
+the same zeta cancellations by a different transform. With extra Gaussian
+probes this sector also reproduces the full joint noise law of the tensor
+model. It does not derive that model's choice of histories.
+
+[Curvature fills the missing frequencies](notes/link-curvature.md) predicts
+a nonzero first change at each fixed cancellation in a de Sitter family.
+Simulations up to 32,768 events show a change in the leading peak but **do
+not resolve the zeros** in the one-order frequency test. This concerns a
+source-weighted wave spectrum, not the gravitational action or a physical
+measurement.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python link_spectrum.py --trials 12 --large
+OPENBLAS_NUM_THREADS=1 .venv/bin/python wave_response.py --sample
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v test_link_spectrum test_wave_response
+```
+
 For the broader dynamics problem see:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)
