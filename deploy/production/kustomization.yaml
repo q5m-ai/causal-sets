@@ -5,7 +5,7 @@ resources:
 images:
 - name: ghcr.io/q5m-ai/causal-set-emergence
   newName: ghcr.io/q5m-ai/causal-set-emergence
-  digest: sha256:a9e4812ec54775bfd92c942199ef424b4c1499d1c1423cdb2d3641d911a3b1f1
+  digest: sha256:1bdd2dc0c250eef910f9a9dff23033c3cbbf960ec6305084f182ea2a7db33d62
 patches:
 - target:
     group: apps
@@ -16,4 +16,4 @@ patches:
     - op: add
       path: /spec/template/metadata/annotations
       value:
-        q5m.ai/release: a70b9ee5a17b170b4033da1c0d24188b446996cb
+        q5m.ai/release: 5541aeb0c6a92fa43e72f754766396cd9c6c45f0
