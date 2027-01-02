@@ -60,6 +60,7 @@ nav {
 .nav-inner {
   min-height: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
