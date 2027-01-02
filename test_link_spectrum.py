@@ -1,6 +1,7 @@
 import itertools
 import math
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -57,6 +58,29 @@ class LinkTests(unittest.TestCase):
             approx = np.linalg.solve(np.eye(16)+t*tri, np.eye(16)[0])
             self.assertLessEqual(abs(links.response(truncated, t)-direct),
                                  t*edges[15]*abs(approx[-1])+1e-14)
+
+    def test_nearly_split_chain_retry(self):
+        # This strict interior triggered STEMR nonconvergence on one LAPACK
+        # build. Force the failure portably, but use the real QR solver.
+        x = links._points(1024, [20270124, 1024, 7], 0.)
+        inside = _before(x[[172]], x)[0] & _before(x, x[[0]])[:, 0]
+        self.assertEqual(inside.sum(), 69)
+        a = links.link_operator(_before(x[inside], x[inside]))
+        edges = links.couplings(a, 69)
+        solver = links.eigh_tridiagonal
+
+        def retry(d, e, **options):
+            if not options:
+                raise np.linalg.LinAlgError('did not converge')
+            self.assertEqual(options['lapack_driver'], 'stev')
+            return solver(d, e, **options)
+
+        with patch.object(links, 'eigh_tridiagonal', side_effect=retry):
+            nodes, w = links.measure(edges)
+        self.assertEqual(len(w), len(edges)+1)
+        for t in [.5, 1., 2.]:
+            direct = np.linalg.solve(np.eye(69)+t*a.toarray(), np.ones(69)).mean()
+            self.assertAlmostEqual(w @ (1/(1+(t*nodes)**2)), direct, delta=1e-13)
 
     def test_link_count_signal(self):
         # Same total number of links and all higher interval counts; the

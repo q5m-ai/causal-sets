@@ -98,7 +98,13 @@ def couplings(skew, depth):
 
 def measure(edges):
     """Nodes and source masses of the Hermitian compression (both signs)."""
-    nodes, vecs = eigh_tridiagonal(np.zeros(len(edges)+1), edges)
+    diagonal = np.zeros(len(edges)+1)
+    try:
+        nodes, vecs = eigh_tridiagonal(diagonal, edges)
+    except np.linalg.LinAlgError:
+        # Some nearly split Krylov chains defeat STEMR. Retry the same
+        # tridiagonal by QR, without dropping small couplings or modes.
+        nodes, vecs = eigh_tridiagonal(diagonal, edges, lapack_driver='stev')
     return nodes, vecs[0]**2
 
 
