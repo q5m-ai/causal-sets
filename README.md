@@ -16,9 +16,45 @@ The first layer contains mathematical claims with explicit verification status.
 The second is a research agenda, not an assertion that an automaton model or a
 complete causal-set dynamics has been found.
 
-> **Research status:** private, unpublished, and not peer reviewed. Formal
-> verification checks the encoded statements; it does not establish novelty,
-> physical applicability, or assumptions that have not yet been formalized.
+> **Research status:** the repository is public; independent human mathematical
+> acceptance and manuscript publication are not established by that visibility.
+> Formal verification checks the encoded statements, not novelty or unencoded
+> physical applicability. No new launch or submission is recorded here.
+
+## Human-facing research review package
+
+Start with the [one-page account](research/README.md), then the
+[compact manuscript](research/manuscript.md), [WORKS / FAILS / UNKNOWN matrix](research/coverage.md),
+[expert reading packets](research/review.md), and [reproducible artifact](research/artifact.md).
+The [static review page](site/research.html) works without JavaScript and prints
+as a reading copy. Mathematical sources are pinned to integration commit
+`9e0068f91c219fe61984d20fdb3f6939eab907c4`, not the moving `main` branch.
+
+Priority scrutiny: the **written curved-4D complete-action obstruction** and
+**corrected universal flat dimension theorem**, with the positive curved
+subclasses kept distinct from a universal corrected theorem. The package is
+prepared, not launched or submitted; no independent human acceptance or full
+Lean certification is claimed. The pinned package predates the integration of
+#180, whose [phase freeze](notes/curved-three-d-phase-freeze.md) still leaves
+#177 unresolved. The bounded
+[experimental assessment returns B](research/experiments.md): a model-to-observable
+calculation is missing, not a new publication prerequisite or #24 closure condition.
+The [closeout assessment](notes/issue-24-finite-closeout.md) is also a dated
+snapshot. Its [aggregate attempt](notes/closeout-aggregate-attempt.md) does
+not supply the missing 3D estimate. Integrating these notes does not adopt a
+narrower acceptance criterion or close the general conjecture.
+Earlier dated source/issue receipts below retain their historical scope.
+
+**Proof inventory:** the [source-pinned mathematical/Lean coverage map](formal/PROOF_COVERAGE.md)
+separates checked restricted results, written-only manuscript claims, and
+unresolved mathematics. The [smooth one-tip mixed port](formal/MIXED_NULL_LIMIT.md)
+now derives the induced-area deterministic and original-law expected limits.
+The [complete-coverage acceptance contract](formal/FULL_COVERAGE_PLAN.md) keeps
+all remaining written claims and supporting results in scope; this milestone
+is not complete research coverage. The subsequent
+[supporting-producer delta](formal/MIXED_NULL_SUPPORT_CLAIMS.md) records weighted
+estimates, generator and cutoff responses, face geometry and explicit
+original-law moments/layers, while retaining the remaining obligations.
 
 ## Why “emergence”?
 
@@ -168,6 +204,68 @@ contacts, completely closing fibres, all components and positive-height critical
 points. The [actual 3D short formalization](formal/PILOT3_SHORT.md) separately
 proves the direct-origin short response, derivative-controlled remainder and
 intrinsic coefficient, at every sufficiently small fixed positive cutoff.
+
+The [5D/6D short-response decision](notes/dimension-five-six-short.md) derives
+actual dimension-specific bases, signed fractional/logarithmic responses,
+moving-endpoint remainder bounds and the independent intrinsic coefficient
+in writing. Its named C⁴ classes match the small-fixed-cutoff C4LongPilot56
+long result. It freezes bounded deterministic/expected assembly contracts
+and formal prerequisites, with **no new Lean theorem or general 5D/6D coverage**.
+The old C³ and broader #81/#24 obligations remain open.
+
+The [all-dimensional Minkowski proof](notes/all-dimensional-flat-limit.md)
+now derives actual short and long producers and global deterministic/expected
+limits for every integer dimension at least two in the Minkowski-embedded
+smooth G-SS core. Graph coordinates are derived, not assumed; no combined
+slope budget is imposed. Its finite-regularity bound grows with dimension.
+This is a **written theorem, not a new Lean result or independent review**.
+General flat-manifold coverage remains under #149; general-metric nonlocality
+remains under #151/#81.
+The [shared normalization and producer interface](notes/dimension-producer-interface.md)
+records both endpoint partitions, point-once allocation and signed cutoff
+conversion for #150/#151; it is not a general-metric theorem.
+
+The [first-cut cubic-torus continuation](notes/first-cut-flat-torus.md) proves
+in writing the complete deterministic and expected zero limits for every
+dimension at least two in the fixed band `L/2 < T < L/sqrt(2)`. It derives the
+at-most-two lift geometry, both projected overlaps and the complete matched
+long primitive. The actual odd-dimensional fractional overlap term is retained;
+its signed normalized response decays. The proof consumes the existing short
+theorem and separately discharges the generic dimension-indexed expectation
+hypotheses. This is **not arbitrary-flat coverage, a new Lean result or
+independent human review**; #149/#81/#24 remain open.
+
+The [general finite-lift reduction](notes/finite-lift-flat-reduction.md) derives
+faithful individual developed diamonds and exact physical interval-union/chart
+formulas for every flat G-SS region in every dimension at least two. It does
+not assume a globally injective developing map. Its critical-order comparison
+retains arbitrary multiplicity and self-overlap. It then derives the
+sum-volume primitive through cubic order and proves the complete deterministic
+and separate expected limits for **all flat G-SS geometries in 2D, 3D and 4D**.
+These are written results, not new Lean proofs or independent review.
+
+The subsequent [flat holonomy continuation](notes/flat-holonomy-obstruction.md)
+derives a fully matched quartic logarithm for an admissible compact flat
+reflection quotient. With the complete physical interval union and short
+point cancellation restored, its action has a nonzero limit in **dimension
+six** and diverges positively in **every dimension at least seven**, despite
+an independently zero target. The actual measured-order bridge transfers
+this complete-action obstruction to expectation separately. This is a
+**written negative resolution**, not a new Lean theorem or human-reviewed
+result. The subsequent [Klein-bottle contact](notes/flat-klein-bottle-obstruction.md)
+derives a fully matched fractional term at dimension five's critical order:
+a complete nonzero limit in **dimension five** and positive divergence in
+**every dimension at least six**. Thus the written dimension coverage is
+exhaustive: general positive coverage in 2D–4D, and existence of admissible
+counterexamples in every dimension at least five. The
+[corrected FLAT theorem and proof audit](notes/corrected-flat-theorem.md)
+state the sharp quantifiers and assess #149's original complete-action
+negative-resolution route. Classifying every individual higher-dimensional
+response is open research, not an additional condition of that route.
+**Flat 4D G-SS coverage is general in writing**; the earliest general curved-4D
+obstacle is the actual long-interval response through cut/conjugate contacts,
+owned by #151/#81. No original scope or observable is changed; independent
+human review and any justified formalization remain outstanding.
 
 The subsequent [smooth 3D assembly and coverage audit](formal/PILOT3_LIMIT.md)
 combines both actual producers at one common fixed positive cutoff, then uses
@@ -355,6 +453,14 @@ unrestricted-conjecture result, or sample-wise convergence is claimed.
 
 ### Fixed-null mixed estimates and written expected-action assembly
 
+**Research-package handoff:** [PR #184's integration scope](notes/null-research-handoff.md)
+is to preserve the scoped written results, diagnostics and blocker dossier,
+not to complete #156/#81/#24. This line of investigation has stopped in favor
+of another approach. Preparing the package for review or merge does not change
+the original theorem acceptance, resolve the blocked crosswalk entries, or
+supply independent mathematical review. The detailed results below retain
+their stated scopes and verification status.
+
 The [fixed-null mixed pilot](notes/null-mixed-estimates.md) derives the signed
 unit joint coefficient directly for a smooth spacelike lower face beneath a
 null cone. Its conventional proof gives an explicit weighted near-cone bound,
@@ -367,9 +473,121 @@ proves the complete region/stratum geometry and global induced-area limit,
 then uses an exact positive-density Poisson identity to obtain the expected-action
 limit. Independent finite-order and positive-layer quadrature regressions
 check the normalization without defining expectation from the reduced action.
-This is a written proof, not a new Lean-checked mixed-region theorem or an
-independently reviewed result. Arbitrary null/mixed boundaries, curved and
-dimensional extensions, and sample-wise convergence remain open.
+That note records a written argument. The subsequent
+[Lean port](formal/MIXED_NULL_LIMIT.md) supplies the core unweighted deterministic
+and original-law expected limits for its entire smooth class, with independent
+induced joint geometry. Its weighted asymptotic/tip estimates and other
+ancillary statements are not all ported; independent human review remains
+separate. The later [dimensional cone-ending proof](notes/null-cone-dimensions.md)
+extends its stated flat cone class to every integer dimension at least two;
+it does not prove arbitrary null/mixed geometry.
+
+The [complete conformally curved single-cone theorem](notes/conformal-cone-limit.md)
+now proves the **whole #169 4D class**: every smooth globally strict-Lipschitz
+floor of #84 and every fixed smooth positive spacetime-dependent conformal
+factor on its causal enclosure. An actual future-endpoint cone-ball reduction
+resolves the characteristic contacts without spacelike generator arguments.
+Matched short/null remainders derive the physical point cancellation and the
+independent curvature-plus-induced-SN-area target, with all generator, floor,
+tip, cutoff and ordered-partition terms restored. The original-law expectation
+is transferred separately afterward. This is a **written proof and finite
+diagnostics, not a new Lean theorem or independent human acceptance**.
+The [regular curved two-tip theorem](notes/conformal-two-tip-limit.md) (#178)
+adds the complete union/lens response for its **whole regular 4D conformal
+class**, with arbitrary non-axial floor and spacetime factor. Its floor/phase
+inverse retains translated closing tangencies; the matched short proof derives
+SN flux and retains nonzero weighted crease/generator endpoints. Actual
+weighted interval/pair valuation and CC cap hypotheses give full assembly,
+then separate original-law expectation. This is written, not Lean-checked or
+independently accepted.
+The subsequent [general past-front theorem NF-d](notes/regular-null-front-limit.md)
+extends the mechanism to **every dimension at least two**, with a smooth
+strictly spacelike floor and explicit regular null-contact geometry in
+conformally Minkowski spacetime. It includes arbitrary finite tip multiplicity
+and dependent cone intersections, with full pair/layer inclusion–exclusion,
+complete deterministic assembly and separate original-law expectation.
+The [all-null product obstruction NP](notes/null-product-focusing-obstruction.md)
+derives a complete positive divergent action in 7D, including the actual null
+endpoint masks, focal matching, independent short target and point cancellation.
+Both are written research, not new Lean results or independent acceptance.
+The [joint tangency theorem TC-d](notes/null-tangency-matching.md) subsequently
+resolves arbitrary two-sheet floor/crease tangencies by closing-first signed
+phase matching, including infinitely flat gaps and positive-area coincidences.
+It completes deterministic assembly and expectation, deriving a twice-screen
+union-coincidence term rather than assuming all extra strata vanish.
+[The original #156 crosswalk](notes/null-mixed-required-coverage.md#8-original-contract-reconciliation-after-the-general-front-attempt)
+still recommends **STILL BLOCKED**: general moving-null singular contacts and
+the corrected intrinsic theorem remain unproved. Read the
+[proof spine](notes/null-proof-spine.md) and
+[source audit](notes/null-closure-audit.md).
+A proved obstruction to local-finite-jet repairs is not a universal replacement.
+The [Cartesian continuation NX](notes/null-cartesian-pushforward.md) derives
+the compact smooth-sheet long pushforward, its geometric nonlocal term and
+signed remainder, retaining finite higher-sheet masks. The subsequent
+[complete gluing argument NG](notes/null-complete-gluing.md) audits those inputs
+and writes the full point/pair decomposition before estimating. A two-normal
+signed identity and joint diagonal/end resolution complete finite conformal
+null polyhedra and the **whole** round bicone, not merely NX13's collar; the
+latter has an independently derived nonlocal correction in odd dimensions.
+[DL](notes/null-two-dimensional-gluing.md) computes the real two-dimensional
+logarithms, adjoining cross partners and conformal vertex matching.
+[FL](notes/null-floor-level-matching.md) handles all finite smooth-sheet
+strict-floor contacts jointly, deriving their one/two/zero screen traces.
+The [singular-end reconstruction SE/IF](notes/null-singular-end-audit.md)
+author-checks those estimates, resolves arbitrary opposite-front exits in the
+flat common-tip class by complete signed fibre integration, and derives a
+fixed-width intrinsic focal threshold including its physical closing boundary.
+It also computes the actual seven-halves transition coefficient, retaining both
+matched tails above threshold. [The curved common-tip response CS](notes/curved-common-tip-response.md)
+now resolves that **same** cusp at density `A(t)=1+t*t`: complete signed
+partner integration gives curvature plus conformal outer-screen area, with
+no additional shared-generator or end charge. Its nonexponential profile,
+whole matching tail and uniform tube estimate extend to arbitrary smooth
+positive spacetime density in the three-dimensional common-tip class.
+[The intrinsic-union continuation IU](notes/intrinsic-union-continuation.md)
+then resolves the actual spherical interval jointly through focal and closing
+transitions, proving its complete growth plus finite term with uniform o(1)
+error. A separate derivative-free logarithmic-ramp identity applies to general
+physical unions without requiring a classical expansion. Its general geometric
+critical trace remains unproved: the exact next specialist question is stated,
+not assumed as parent admissibility. These are restricted written results,
+not a corrected general theorem or independent acceptance.
+[The geometric critical-trace attempt GT](notes/geometric-critical-trace.md)
+states the exact normalized full-tail obligation and pursues three distinct
+routes. Count-free clock control gives an actual coarea density and its first
+coefficient; a density-jet replacement is proved negligible at complete critical
+order. The remaining signed scale increment still lacks its geometric trace:
+these gains do not prove the corrected general theorem. Nonlocal-correction
+attempts retain the spherical and CS adversaries without assuming their structure.
+[The integrated independent investigation IN](notes/independent-null-investigation.md)
+provides an inverse-free complete pairing for arbitrary closed-Y null suspensions.
+[The matching continuation SM](notes/null-suspension-matching.md) now recovers its
+point, bulk and screen from four signed moments, with a uniform local-reference
+error and exact auxiliary-cutoff recombination. It completes the local-width
+suspension theorem, all widths in d=2,3, and, by a different signed integration,
+derives a finite extra charge in a flat all-null 5D quotient without
+conjugate points; higher
+dimensions have complete-action growth.
+[The complementary-trace continuation CT](notes/null-complementary-trace.md)
+then proves a critical triangle-phase replacement for arbitrary closed Y,
+extracts the flat fold's geometric trace measure, and sharpens the existing
+6D suspension to growth plus its independent finite term with o(1) error.
+A separate anchored signed transport criterion retains all four homogeneous
+modes and the physical closing cap; smooth-test convergence alone is not enough.
+The arbitrary-Y complementary response and corrected general theorem remain
+unproved. Neither CT's sufficient norm criterion nor GT's scale increment is
+a necessary acceptance condition. Finite diagnostics do not certify these
+geometric remainders or supply independent acceptance.
+[The general-theorem attempt GA](notes/null-general-theorem-attempt.md) returns
+**outcome C**, not another partial asymptotic theorem. It records the candidate
+before testing compact minimizing-path geometry, signed conservation/valuation,
+and a correlation-preserving operator formulation. None constructs the general
+contact response or proves its critical error. The dossier distinguishes that
+failure from a mathematical impossibility result and specifies the exact
+geometric result still needed, including the nonproduct extension.
+#156/#81/#24, #177 and #94/#86 remain open; #185 stays deferred. No scope change
+is enacted.
+No sample-wise or spacelike-to-null singular-limit conclusion is implied.
 
 ### Independent-face enlargement
 
@@ -546,6 +764,233 @@ flat and expanding de Sitter controls and see the [tests](test_diamond_spectrum.
 unchanged causal-set observable. Identify the step that needs the new result,
 then check it from the geometry without feeding in the predicted answer.
 Separate features of chosen boundaries from universal physical claims.
+
+### General metrics and dimension-dependent obstructions
+
+The [#133 general-metric/atlas feasibility gate](notes/general-metric-atlas-gate.md)
+compares the [controlled curved pilot](notes/curved-assembly.md) with explicit nonpolynomial, compact-quotient and
+non-conformally-flat focusing tests. It supplies written bounded interfaces,
+a thin flat-torus slab calculation and a precise focusing-route obstruction,
+with separate regressions and follow-up contracts. It supplies **no new Lean
+verification or general-metric/atlas coverage theorem**; #81/#24 remain open.
+
+The subsequent [#138 thin flat-torus formal port](formal/THIN_TORUS_LIMIT.md)
+proves the actual quotient-slab deterministic zero limit and, separately, its
+original-Poisson-law expected limit for every fixed positive height below half
+the period. Checked interval lifts and geometric volume, full-partner pair
+integration, the derived logarithmic phase and exact point cancellation retain
+seams and both endpoint measures. The acceptance map records the integrated
+validation boundary and strictly nonzero finite-density regressions. This
+bounded flat-quotient result does not extend to curved atlases or sample-wise
+convergence and does not complete #81/#24 or independent human review.
+
+The [#139 sphere-circle focusing producer](notes/sphere-circle-focusing.md)
+now derives the actual endpoint-averaged antipodal-neighborhood density in
+writing. An exact circle/time reduction retains transverse separations and
+closing time contacts; a summable primitive jet proves signed cut-neighborhood
+cancellation without a smooth phase inverse through the focusing transition.
+The exact short/off-cut complement remains explicit and requires a matched
+producer. This is not a complete-action limit or counterexample, a new Lean
+result, or independent human review; #81/#24 remain open.
+
+The [#152 sphere-circle complement proof](notes/sphere-circle-complements.md)
+derives the actual 4D short response and signed off-cut long cancellation for
+that same fixed slab. It retains long-circle nearly-null partners, both endpoint
+measures, the moving time contacts and every F20 boundary. An actual analytic
+phase inverse and summable density remainders produce the physical-point
+cancellation and independently normalized curvature coefficient, with one fixed
+compatible cutoff. Together with #139's accepted cut primitive and the excess
+tail, these are written sector outputs for #153's complete assembly and separate
+expectation transfer—not a new Lean theorem, independent human acceptance, or
+general coverage under #81/#24.
+
+The subsequent [#153 complete sphere-circle assembly](notes/sphere-circle-assembly.md)
+proves the written full deterministic limit for that fixed 4D geometry and
+then transfers it through #137's checked selected-order, original-Poisson-law
+bridge. All four F20 pair sectors, both endpoint measures and every boundary
+are restored, with the physical point exactly once. The result equals the
+independently contracted `320*pi` curvature bulk; the joint is empty. This
+completes this focusing example, not general metric/dimension coverage, a
+compiled asymptotic proof or independent human review. #81/#24/#86/#94 and
+sample-wise convergence remain separate.
+
+The [partial #151 globalization work](notes/full-partner-globalization.md)
+proves the written manifold measurability/locality and exact full-partner atlas
+identities, plus weighted long cancellation for thin flat-torus slabs in every
+dimension. It retains the accepted 4D focusing estimate and its full complement.
+The [7D continuation](notes/seven-dimensional-focusing-obstruction.md) derives a
+**written complete-action obstruction** to the all-dimensional finite G-SS
+target: a matched caustic term survives actual short point cancellation.
+Its sign has an exact rational certificate. General caustic classification,
+independent human review and corrected umbrella assembly remain outstanding;
+PR #159 stays draft, with no new Lean result or issue closure.
+
+The [#136 nonpolynomial short/assembly proof](notes/nonpolynomial-short-limit.md)
+consumes that gate's actual long estimate for `Omega(t)=1/(1-t)`. It derives
+the signed full/face/corner estimates for smooth original two-face regions
+inside `abs(t)<1/2`, retaining both endpoint measures, moving diagonal strips,
+both spacetime-face fluxes and the compensating joint flux. It then proves
+the complete deterministic bulk-plus-joint limit and applies #93's genuine
+expectation equality. This is **written analysis with executable regressions**,
+not a compiled curved limit or independent human review. The general-metric,
+other-dimension/stratum and sample-wise gaps under #81/#24 remain open.
+
+The [#150 general-metric short derivation](notes/general-metric-short.md) and
+[actual signed-remainder proof](notes/general-metric-short-remainders.md) now
+supply the written short producers on the general smooth G-SS core, in every
+physical dimension. Actual null-tube rescaling derives the interval phase and
+full-cone remainder; exact moving-source flattenings prove the entire face and
+joint comparisons, including every diagonal contact, both face fluxes and joint
+compensation. The fixed temporal cutoff and its signed local conversion remain
+compatible with #149/#151. This is **written analysis with regressions**, not a
+compiled proof or independent human review. The general nonlocal long producer
+and full-action/expectation assembly remain with #151/#81; #24 stays open.
+
+The [general curved-4D continuation](notes/curved4-physical-response.md) derives
+the actual physical clock pushforward without a geodesic branch list and
+bounds its small-volume long sublevels. It audits consumption of S30 and
+explores signed dilation estimates weaker than a cubic jet. The
+[focal-geometry follow-up](notes/curved4-focal-research.md) derives the first
+whole-primitive coefficient from general geometry and realizes a quartic
+focus in an explicit curved G-SS metric, where absolute cubic domination
+fails. A separately [regenerated certificate](notes/curved4-focal-certificate.md)
+proves the fully matched model coefficient positive. The
+[physical classification](notes/curved4-focal-globalization.md) and
+[complete-action argument](notes/curved4-complete-action-obstruction.md) then
+supply uniform two-subtracted matching, the closing/overlap layers and the
+whole regular complement. The resulting **written curved-4D obstruction**
+has negative rho-to-power-3/14 action growth against the independent zero
+target, with the same cutoff and physical point restored once. Expectation
+is transferred separately; no sample-wise result follows. This is not a
+Lean proof or independent mathematical acceptance, which remains #94/#86.
+The original G-SS scope and broader #151/#81/#24 ownership are unchanged.
+
+The [corrected curved-4D theorem](notes/curved4-corrected-convergence.md)
+proves a **written positive limit for every smooth positive time/circle
+conformal factor on the focusing sphere-circle slab**. It derives the actual
+weighted interval and both-measure pushforward, straightens closing fibres,
+and proves a summable critical remainder before restoring the entire action
+and separately transferring expectation. This is an infinite-dimensional,
+non-conformally-flat class that retains antipodal focusing, not an assumption
+that the long response vanishes. Its geometric summability threshold explains
+why the quartic obstruction escapes. General metrics, other strata/dimensions
+and sample-wise limits remain #151/#81/#24; independent acceptance and formal
+verification remain #94/#86. No predecessor proof or audit receipt is changed.
+
+The [#151 acceptance crosswalk and corrected-coverage ledger](notes/issue-151-resolution.md)
+assesses the original **negative-resolution alternative**, rather than claiming
+that the restricted positive family proves a universal theorem. It links every
+acceptance clause to its actual source, records the #165 proof audit, and keeps
+the unresolved corrected general-curved theorem explicitly with **#81** (not
+only a closed child), required null/mixed work with #154–#156, the selected
+formal torus task with #138, and final scrutiny/formalization with #94/#86.
+Earlier delivery-time issue-status statements above are historical; #81/#24
+remain open and their stronger completion criteria are unchanged.
+
+The [sphere-dependent extension under #81](notes/sphere-dependent-conformal-limit.md)
+removes #165's angular restriction in writing: every smooth positive factor on
+the same focusing slab has the complete canonical action limit and a separate
+actual-measure Poisson transfer. Its signed sphere-point map retains both
+orientations; the rescaled angular motion yields the integrable critical
+remainder instead of assuming weighted cancellation from causal invariance.
+The [geometric sufficient-condition continuation](notes/geometric-long-cancellation.md)
+derives cancellation from resolved **physical interval point maps**, endpoint
+abundance and moving-contact control. It also proves the faithful conformal-
+diamond-cover case with general spacelike faces, ordered partitions and a
+nonempty variable-angle joint example with independently calculated bulk and
+joint. The [non-conformal stability theorem PW-4](notes/nonconformal-plane-wave-limit.md)
+then derives the complete limit for smooth symmetric positive-definite
+transverse-matrix plane-wave profiles with fixed global positive lower and finite
+upper bounds, and ambient-contained G-SS regions. Exact quadratic path minimization supplies
+the whole physical interval; the divided-volume formula is uniform through
+both tips and the parallel-null collar. Actual spacelike face/cutoff contacts,
+nonempty variable-angle joints, both measures and the separate original-law
+expectation are retained. Stability is within that metric class, **not** under
+arbitrary perturbations; it does not claim uniform RPL point-map bounds where
+only the exact phase argument is proved.
+
+These are written results, not universal coverage, new Lean proofs or
+independent acceptance. The consolidated [scope, proof dependencies and
+adversarial estimate audit](notes/nonconformal-plane-wave-limit.md) separate
+proved results from the remaining intrinsic whole-interval containment and
+simultaneous singular-contact blocker. Curved 3D, broader corrected
+metric/dimension coverage and the separately owned null/mixed branch
+remain unresolved; the subsequent complete curved 2D result is recorded below. #164's proof and certificate are unchanged; final human
+scrutiny remains #94/#86, and #81/#24 stay open.
+
+The [curved-3D response](notes/curved-three-d-response.md) derives the actual
+physical-union primitive and its first subtraction for the original smooth
+core. Its **restricted** FCDC-3 theorem proves the complete deterministic and
+separate original-law expectation limit under a faithful whole-interval
+conformal-cover condition, with independent curvature and variable-angle curve
+joint. The [focal continuation](notes/curved-three-d-focusing.md) additionally
+proves the complete zero limit for one genuinely curved compact 3D slab with
+quartic conjugacy, two-route cuts and physical endpoint overlaps. It uses the
+3D kernel, not the 4D obstruction's coefficient. The original arbitrary-metric
+3D critical remainder remains **UNKNOWN under #177/#81**. These are written
+arguments and diagnostics, not new Lean proofs or independent acceptance;
+#94/#86 retain scrutiny. The independent #175 curved-2D worker is not a premise.
+The [signed-matching continuation](notes/curved-three-d-matching.md) derives a
+weaker averaged criterion and smooth one-screen angular control without a
+finite analytic contact classification. Uniform physical-union matching when
+the quartic coefficient vanishes remains unproved; this adds no complete-class
+coverage or counterexample and retains the original #177/#81 quantifiers.
+The subsequent [cluster audit](notes/curved-three-d-clusters.md) establishes a
+uniform 9/5 physical-volume bound for the phase-bad sector, including flat and
+losing near-minimizers, and a joint weighted contact estimate. The remaining
+blocker is aggregate signed matching of the phase-good active Morse clusters,
+with both tips, physical overlaps, all masks and both subtractions restored.
+Its compatible accumulating-well diagnostic is not a spacetime counterexample.
+The [whole-union continuation](notes/curved-three-d-union.md) now derives
+count-free tip-overlap control, a resolved physical Morse model and a global
+cut threshold from the actual null Hamiltonian. It produces an aggregate
+opening coefficient and a summable cut-graph budget, but not the critical
+extra half-order with changing competitors and simultaneous moving masks.
+The original complete deterministic/expected conclusion remains **UNKNOWN**;
+coalescing-well and singular-curvature controls diagnose failed inferences,
+not admitted complete-action counterexamples.
+The [critical continuation](notes/curved-three-d-critical.md) states the exact
+weighted ramp/signed obligation and both subtraction tails, derives a
+two-sided ordinary-cut budget, and constructs fixed admitted metrics realizing
+the circular arrival envelope and singular cut curvature at a point source.
+Their complete all-source actions are not computed. The remaining gap is a
+uniform weighted aggregate opening/contact numerator estimate, not the
+existence of a cut budget; every original acceptance item remains mapped
+without narrowing #177 or claiming its deterministic/expected conclusion.
+The [final phase freeze and specialist handoff](notes/curved-three-d-phase-freeze.md)
+records two unsuccessful final approaches and one exact unproved lemma for
+signed increments of the complete unit-weight physical ramp. This avoids
+requiring arbitrary-weight expansions or a classical second coefficient;
+it does not prove the missing limit. The research phase is complete, **not
+#177**. Specialist review is recommended before further autonomous work.
+
+The [intrinsic Hadamard optical theorem HO-4](notes/hadamard-optical-limit.md)
+adds written 4D coverage for every ambient-contained G-SS region in an
+ultrastatic spacetime whose spatial geometry is complete, simply connected
+and nonpositively curved. Whole-interval comparison and a resolved two-cone
+rescaling control both tips, the near-null regime and moving face/cutoff
+contacts; the critical signed remainder is derived, not assumed from unique
+geodesics. The complete canonical action and separate original-law expectation
+reach the independent curvature-plus-joint target. Genuinely variable-curvature,
+non-conformally-flat members with nonempty variable-angle joints are included.
+The [source-backed WORKS / FAILS / UNKNOWN ledger](notes/intrinsic-coverage-ledger.md)
+preserves all integrated successes and complete counterexamples, and keeps
+broader curved 3D, metric/dimension and null/mixed obligations with #81 and
+#156. This is not a new Lean proof, universal replacement conjecture or
+human acceptance; #94/#86 and #81/#24 remain open.
+
+The [complete curved 2D theorem C2](notes/curved-two-d-limit.md), addressing
+#175's original quantifiers, adds written coverage for **every smooth 2D
+G-SS member**. Global null coordinates are derived on the causal cover;
+physical route unions retain both endpoint overlaps, both measures and all
+moving face/cutoff contacts. A geometrically derived quadratic primitive
+remainder gives the genuine 2D signed long response. At one fixed cutoff,
+S30 restores the whole curvature-plus-counting-joint action with the point
+once, then the original-law expectation transfers separately. Compact-Cauchy
+slabs and all joint endpoints are included; no conformal-chart, small-width
+or unique-interval assumption is added. The argument and finite diagnostics
+are not new Lean verification or independent expert acceptance. The bounded
+#175 task is closed; #81/#24 and #94/#86 remain open.
 
 ## Program 2 — dynamics and automaton-like growth
 
@@ -799,7 +1244,11 @@ to:
 - canonical, path-integral, and stochastic quantization;
 - the continuum-limit calculation studied in this repository.
 
-Open it directly, or serve only the site directory:
+The separate [offline automata lab](site/causal-automata.html) compares two
+rules on the same dependency graph. Select an event to distinguish possible
+from actual influence. The lattice is supplied, not emergent.
+
+Open the pages directly, or serve only the site directory:
 
 ```sh
 python3 -m http.server 8000 --directory site
@@ -862,6 +1311,33 @@ physics.
 - `notes/curved-assembly.md`, `curved_assembly.py` — written controlled conformal
   4D bulk-and-joint deterministic/expected theorem and separate finite
   certificates; not a new Lean continuum-limit theorem or general curved result.
+- `notes/null-complete-gluing.md`, `notes/null-two-dimensional-gluing.md`,
+  `notes/null-floor-level-matching.md` — complete signed gluing at their stated
+  scopes; `null_complete_gluing.py` and its tests are finite diagnostics only.
+- `notes/null-singular-end-audit.md` — author reconstruction, complete flat
+  common-tip singular-end theorem and intrinsic focal closing threshold;
+  `null_singular_ends.py` and its tests are finite diagnostics, not certificates.
+- `notes/curved-common-tip-response.md` — complete SE6 curved cusp and 3D
+  conformal common-tip theorem, signed profile mass/tail and critical remainder;
+  `curved_cusp_response.py` and its tests are finite diagnostics only.
+- `notes/intrinsic-union-continuation.md` — two intrinsic-union methods, complete
+  spherical growth/finite remainder and the exact general filtered-trace gap;
+  `intrinsic_union_response.py` and its tests are finite diagnostics only.
+- `notes/geometric-critical-trace.md` — exact trace obligation, whole-clock coarea,
+  critical density-jet stability and three routes with the general gap retained;
+  `geometric_trace_diagnostics.py` and its tests are finite diagnostics only.
+- `notes/independent-null-investigation.md` — complete cap transport and
+  inverse-free suspension pairing, including the lost homogeneous-data warning;
+  `null_suspension.py` and its tests are finite diagnostics only.
+- `notes/null-suspension-matching.md` — arbitrary-Y origin matching, complete
+  local-width theorem and a flat 5D nonlocal charge with physical-union assembly;
+  `null_suspension_matching.py` and its tests are finite diagnostics only.
+- `notes/null-general-theorem-attempt.md` — outcome-C construction-failure dossier:
+  candidate general statement, three structural attempts and exact missing geometry.
+- `notes/null-complementary-trace.md` — critical conditional-triangle replacement,
+  the flat 6D growth/finite remainder and anchored signed transport with its
+  still-unproved general estimate; `null_complementary_trace.py` and its tests
+  are finite diagnostics only.
 - `notes/references.md` — sources, attribution, and novelty boundaries.
 - `notes/emergence-roadmap.md` — synthesis of conceptual learnings and next questions.
 - `notes/fay-dowker-interview-notes.md` — provisional viewing notes and study prompts.
