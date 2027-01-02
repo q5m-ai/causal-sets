@@ -753,6 +753,34 @@ export OPENBLAS_NUM_THREADS=1
 .venv/bin/python -W error -m unittest -v test_microscopic_cost test_propagation_tail test_arithmetic_gluing
 ```
 
+[Can synchronized measurements remove the assumption?](notes/shared-clocks.md)
+Two arithmetic phases run at the **same** scale give a beat. Beats tending
+to zero determine the whole positive profile, without assuming either
+arithmetic mass. Yet any finite set of references, even compared with all
+zeta lines, can be fooled at any fixed finite size resolution. This uses
+positive interpolation with an extra moment correction. Agreement identifies
+the actual signal; it does **not** force it to be a smooth seam.
+
+- [The exposure price](notes/exposure-price.md) of a specified calibration
+  has a sharp logarithmic penalty off Einstein if an interval must be
+  selected before a random event. Reveal the event first, or require one
+  common probe field on every overlap, and the penalty disappears.
+- [One history](notes/same-history.md) supports the common readings even
+  off Einstein. A finite-order calculation separates catalogue density
+  from the number of calibration draws.
+- [Vacuum waves and measurement budgets](notes/wave-exposure.md) gives a
+  simultaneous local regime after dense sampling, and a proposed sharp
+  crossover in a controlled plane wave. This is not a law selecting a
+  physical continuation.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python shared_clocks.py
+.venv/bin/python exposure_price.py --trials 8
+.venv/bin/python wave_exposure.py
+.venv/bin/python -W error -m unittest -v test_shared_clocks test_exposure_price test_order_response
+```
+
 For the broader dynamics problem see:
 
 - [Emergence and dynamics: current learnings and roadmap](notes/emergence-roadmap.md)

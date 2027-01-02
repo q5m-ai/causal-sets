@@ -9,24 +9,30 @@ from arithmetic_history import order_signal, packet, tangent
 from order_response import link_operator
 
 
-def compositions(order, frequencies, n=256):
-    """Small-order mixed entries, twice forward and forward/back. No small-size cut."""
+def interval_signals(order):
+    """Strict interior IDs, log inverse volume and reading for every nonempty pair."""
     order = np.asarray(order)
     link_operator(order)  # check strictness and transitivity
-    size = len(order)
-    z = np.asarray(frequencies, dtype=float)
-    if size < 2 or z.ndim != 1 or not np.isfinite(z).all():
-        raise ValueError('need at least two events and a finite vector of real frequencies')
-    forward = np.zeros(len(z), complex)
-    back = np.zeros(len(z))
+    if len(order) < 2:
+        raise ValueError('need at least two events')
     for i, j in zip(*np.nonzero(order)):
         inside = np.flatnonzero(order[i] & order[:, j])
         if len(inside):
-            lag = log(size/len(inside))
-            f = order_signal(order[np.ix_(inside, inside)])
-            line = np.exp(1j*lag*z)*packet(f, z, n)
-            forward += line**2
-            back += abs(line)**2
+            yield inside, log(len(order)/len(inside)), order_signal(order[np.ix_(inside, inside)])
+
+
+def compositions(order, frequencies, n=256):
+    """Small-order mixed entries, twice forward and forward/back. No small-size cut."""
+    z = np.asarray(frequencies, dtype=float)
+    if z.ndim != 1 or not np.isfinite(z).all():
+        raise ValueError('need a finite vector of real frequencies')
+    forward = np.zeros(len(z), complex)
+    back = np.zeros(len(z))
+    for _, lag, f in interval_signals(order):
+        line = np.exp(1j*lag*z)*packet(f, z, n)
+        forward += line**2
+        back += abs(line)**2
+    size = len(order)
     return np.array([forward, back])/(size*(size-1))
 
 

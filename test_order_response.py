@@ -1,5 +1,6 @@
 import math
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -48,6 +49,29 @@ class OperatorTests(unittest.TestCase):
             self.assertGreater(mass[-1], 0.)
             a, b, c = nodes[-2:-5:-1]
             self.assertAlmostEqual((3*c-a)/(2*b-a), ratio, delta=6e-7)
+
+    def test_nearly_split_chain_retry(self):
+        # This strict interior triggered STEMR nonconvergence on one LAPACK
+        # build. Force the failure portably, but use the real QR solver.
+        x = _diamond(1024, [20270124, 1024, 7])
+        inside = _before(x[[172]], x)[0] & _before(x, x[[0]])[:, 0]
+        self.assertEqual(inside.sum(), 69)
+        a = response.link_operator(_before(x[inside], x[inside]))
+        edges = response.couplings(a, 69)
+        solver = response.eigh_tridiagonal
+
+        def retry(d, e, **options):
+            if not options:
+                raise np.linalg.LinAlgError('did not converge')
+            self.assertEqual(options['lapack_driver'], 'stev')
+            return solver(d, e, **options)
+
+        with patch.object(response, 'eigh_tridiagonal', side_effect=retry):
+            nodes, w = response.measure(edges)
+        self.assertEqual(len(w), len(edges)+1)
+        for t in [.5, 1., 2.]:
+            direct = np.linalg.solve(np.eye(69)+t*a.toarray(), np.ones(69)).mean()
+            self.assertAlmostEqual(w @ (1/(1+(t*nodes)**2)), direct, delta=1e-13)
 
     def test_domains(self):
         for a in (np.eye(2), np.eye(2, dtype=bool), np.zeros((0, 0), bool),
